@@ -19,7 +19,7 @@
 
 using namespace QComicBook;
 
-ImgSink::ImgSink(int cacheSize): cbname(QString()), cbfullname(QString()), QObject()
+ImgSink::ImgSink(int cacheSize): QObject(), cbname(QString()), cbfullname(QString())
 {
 	cache = new ImgCache(cacheSize);
 }

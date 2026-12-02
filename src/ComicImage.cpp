@@ -25,9 +25,9 @@ using namespace QComicBook;
 ComicImage::ComicImage(PageViewBase *parent)
     : QGraphicsItem()
     , m_view(parent)
+    , m_pixmap(0)
     , m_sourceSize(0, 0)
     , m_scaledSize(0, 0)
-    , m_pixmap(0)
 {
 }
 

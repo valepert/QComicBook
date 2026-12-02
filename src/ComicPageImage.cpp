@@ -28,9 +28,9 @@ using namespace QComicBook;
 ComicPageImage::ComicPageImage(PageViewBase *parent, int w, int h, int pageNum, bool twoPages)
     : ComicImage(parent)
     , m_pageNum(pageNum)
-    , m_twoPages(twoPages)
     , pageSize(w, h)
     , estimated(true)
+    , m_twoPages(twoPages)
 {
     m_image[0] = m_image[1] = NULL;
 }

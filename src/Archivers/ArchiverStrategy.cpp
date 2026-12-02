@@ -16,9 +16,9 @@
 using namespace QComicBook;
 
 ArchiverStrategy::ArchiverStrategy(const QString &name, const FileSignature &sig)
-    : name(name)
+    : signature(sig)
+    , name(name)
     , supported(false)
-    , signature(sig)
 {
 }
 

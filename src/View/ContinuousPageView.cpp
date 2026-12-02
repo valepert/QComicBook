@@ -27,9 +27,9 @@ using namespace QComicBook;
 
 ContinuousPageView::ContinuousPageView(QWidget *parent, int physicalPages, const ViewProperties& props)
     : PageViewBase(parent, physicalPages, props)
+    , m_requestedPage(-1)
     , m_firstVisible(-1)
     , m_firstVisibleOffset(0)
-    , m_requestedPage(-1)
 {
     _DEBUG;
 

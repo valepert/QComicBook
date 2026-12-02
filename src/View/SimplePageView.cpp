@@ -30,8 +30,8 @@ const int SimplePageView::EXTRA_WHEEL_SPIN = 3;
 SimplePageView::SimplePageView(QWidget *parent, int physicalPages, const ViewProperties& props)
     : PageViewBase(parent, physicalPages, props)
     , wheelupcnt(0), wheeldowncnt(0)
-    , m_currentPage(0) //??
     , imgLabel(NULL)
+    , m_currentPage(0) //??
 {
     _DEBUG;
 

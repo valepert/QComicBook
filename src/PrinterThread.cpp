@@ -20,12 +20,12 @@ using namespace QComicBook;
 
 PrinterThread::PrinterThread(QSharedPointer<ImgSink> sink, QSharedPointer<QPrinter> printer, QAbstractPrintDialog::PrintRange range, int from, int to)
     : QThread()
-    , m_sink(sink)
+    , m_abort(false)
     , m_printer(printer)
+    , m_sink(sink)
     , m_range(range)
     , m_from(from)
     , m_to(to)
-    , m_abort(false)
 {
     if (range == QAbstractPrintDialog::AllPages)
     {
