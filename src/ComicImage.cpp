@@ -190,8 +190,6 @@ void ComicImage::paint(QPainter *painter, const QStyleOptionGraphicsItem *opt, Q
 
 void ComicImage::requestRedraw(const QSize& requestedSize, const QTransform &rotationMatrix)
 {
-    ViewProperties &props(m_view->properties());
-
     ImageTransformJob *j = createRedrawJob();
     if (j)
     {

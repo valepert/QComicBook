@@ -176,8 +176,6 @@ void ContinuousPageView::disposeOrRequestPages()
     const int vy1 = verticalScrollBar()->value();
     const int vy2 = vy1 + viewport()->height();
 
-    int y = 0;
-
     m_firstVisible = -1;
     m_firstVisibleOffset = 0.0f;
 

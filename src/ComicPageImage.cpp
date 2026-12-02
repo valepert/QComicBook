@@ -160,7 +160,6 @@ void ComicPageImage::redrawImages()
     const int pages = numOfPages();
 
     int totalWidth, totalHeight;
-    ViewProperties &props = view()->properties();
 
     if (pages == 0) // images not set or disposed, use last known or estimated size
     {
