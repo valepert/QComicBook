@@ -88,7 +88,7 @@ void ContinuousPageView::jobCompleted(const ImageJobResult &result)
     }
 }
 
-void ContinuousPageView::scrollbarRangeChanged(int min, int max)
+void ContinuousPageView::scrollbarRangeChanged(int /*min*/, int /*max*/)
 {
     _DEBUG;
     //

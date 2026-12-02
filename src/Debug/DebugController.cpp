@@ -19,7 +19,7 @@
 
 namespace QComicBook {
 
-DebugController::DebugController(QObject *parent):
+DebugController::DebugController(QObject * /*parent*/):
     m_debugContinuousView(NULL),
     m_debugMemory(NULL)
 {

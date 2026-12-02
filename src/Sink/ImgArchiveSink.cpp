@@ -201,11 +201,11 @@ void ImgArchiveSink::close()
 	archivename = QString();
 }
 
-void ImgArchiveSink::infoExited(int code, QProcess::ExitStatus exitStatus)
+void ImgArchiveSink::infoExited(int /*code*/, QProcess::ExitStatus /*exitStatus*/)
 {
 }
 
-void ImgArchiveSink::extractExited(int code, QProcess::ExitStatus exitStatus)
+void ImgArchiveSink::extractExited(int /*code*/, QProcess::ExitStatus /*exitStatus*/)
 {
 	//
 	// fix permissions of files; this is needed for ace archives as unace

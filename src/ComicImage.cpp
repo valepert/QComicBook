@@ -176,7 +176,7 @@ void ComicImage::recalcScaledSize()
     update();
 }
 
-void ComicImage::paint(QPainter *painter, const QStyleOptionGraphicsItem *opt, QWidget *widget)
+void ComicImage::paint(QPainter *painter, const QStyleOptionGraphicsItem *opt, QWidget * /*widget*/)
 {
     if (m_pixmap)
     {

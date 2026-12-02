@@ -38,7 +38,7 @@ bool ThumbnailItem::isLoaded() const
 	return loaded;
 }
 
-void ThumbnailItem::setThumbnail(const Thumbnail *t)
+void ThumbnailItem::setThumbnail(const Thumbnail * /*t*/)
 {
 }
 

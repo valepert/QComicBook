@@ -53,7 +53,7 @@ void Lens::setZoom(double ratio)
 	// TODO force redraw
 }
 
-void Lens::paint(QPainter *painter, const QStyleOptionGraphicsItem *opt, QWidget *widget)
+void Lens::paint(QPainter *painter, const QStyleOptionGraphicsItem *opt, QWidget * /*widget*/)
 {
     _DEBUG;
     if (m_pixmap)

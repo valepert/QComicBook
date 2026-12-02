@@ -143,13 +143,13 @@ void PageViewBase::mouseMoveEvent(QMouseEvent *e)
     }
 }
 
-void PageViewBase::mousePressEvent(QMouseEvent *e)
+void PageViewBase::mousePressEvent(QMouseEvent * /*e*/)
 {
         if (!smallcursor)
                 setCursor(Qt::PointingHandCursor);
 }
 
-void PageViewBase::mouseReleaseEvent(QMouseEvent *e)
+void PageViewBase::mouseReleaseEvent(QMouseEvent * /*e*/)
 {
         lx = -1;
 	ly = -1;

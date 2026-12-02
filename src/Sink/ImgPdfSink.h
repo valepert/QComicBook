@@ -30,11 +30,11 @@ namespace QComicBook
 			void close();
 			QImage image(unsigned int num, int &result);
 			int numOfImages() const;
-			QString getName(int maxlen = 50) { return ""; }
+			QString getName(int /*maxlen*/ = 50) { return ""; }
 			QString getFullName() const { return ""; }
-			QString getFullFileName(int page) const { return ""; }
+			QString getFullFileName(int /*page*/) const { return ""; }
 			QStringList getDescription() const { return QStringList(); }
-			bool timestampDiffers(int page) const { return false; }
+			bool timestampDiffers(int /*page*/) const { return false; }
 			bool hasModifiedFiles() const { return false; }
 			bool supportsNext() const { return false; }
 			QString getNext() const { return ""; }

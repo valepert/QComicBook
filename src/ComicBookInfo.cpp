@@ -63,7 +63,7 @@ void ComicBookInfo::setupDescriptionTabs(const ImgSink &sink)
 	}
 }
 
-void ComicBookInfo::setupGeneralTab(ImgSink &sink)
+void ComicBookInfo::setupGeneralTab(ImgSink & /*sink*/)
 {
 	/*QWidget *w = new QWidget(this);
 	QVBoxLayout *l = new QVBoxLayout(w);
