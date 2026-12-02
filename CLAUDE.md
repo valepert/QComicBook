@@ -58,6 +58,9 @@ There is no unit test suite. Checks run in GitHub Actions:
   `.cbt`.
 - `.github/workflows/macos.yml` builds on macOS 15, opens sample `.cbr`,
   `.cb7` and `.cbt` comics, and builds the `.dmg`.
+- `.github/workflows/freebsd.yml` builds on FreeBSD 14 and 15 in a virtual
+  machine, checks the installed files and translations, and runs the Linux
+  smoke tests plus the sample comics, with the packages the FreeBSD port uses.
 
 The smoke tests start the app with a comic, wait a few seconds, check that it
 is still running, and count the pages extracted into `TMPDIR`. Run the same
@@ -89,3 +92,6 @@ Tags are plain `X.Y.Z` (no `v`). For a release:
 The macOS workflow then checks that the tag matches `VERSION` and is on
 `master`, and creates a draft GitHub Release with the `.dmg` and the ChangeLog
 entry as notes.
+
+The FreeBSD port `graphics/qcomicbook` builds each release from the tag's
+source tarball and checks its checksum: never move or delete a published tag.
