@@ -24,9 +24,7 @@ namespace QComicBook
     {
     public:
         Page();
-        Page(const Page &p);
         Page(int number, const QImage &image);
-        ~Page();
 
         QImage getImage() const;
         int getNumber() const;

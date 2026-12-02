@@ -19,19 +19,9 @@ Page::Page()
 {
 }
 
-Page::Page(const Page &p)
-{
-    m_number = p.m_number;
-    m_image = p.m_image;
-}
-
 Page::Page(int number, const QImage &image)
     : m_number(number),
       m_image(image)
-{
-}
-
-Page::~Page()
 {
 }
 

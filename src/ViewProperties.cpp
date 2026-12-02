@@ -21,6 +21,7 @@ ViewProperties::ViewProperties()
 }
 
 ViewProperties::ViewProperties(const ViewProperties &props)
+    : QObject()
 {
     m_data = props.m_data;
 }
