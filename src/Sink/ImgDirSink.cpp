@@ -163,7 +163,7 @@ QImage ImgDirSink::image(unsigned int num, int &result)
 	const int imgcnt = imgfiles.count();
 	QImage im;
 
-	if (num < imgcnt)
+	if (num < static_cast<unsigned int>(imgcnt))
 	{
 		const QString fname = imgfiles[num];
 		listmtx.unlock();

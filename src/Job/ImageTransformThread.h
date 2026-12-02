@@ -21,7 +21,7 @@
 namespace QComicBook 
 {
     class ImageTransformJob;
-    class ImageJobResult;
+    struct ImageJobResult;
 
     class ImageTransformThread: public QThread
     {

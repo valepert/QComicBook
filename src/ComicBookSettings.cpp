@@ -68,14 +68,14 @@ const EnumMap<Size> ComicBookSettings::size2string[] = {
 	{"fitheight", FitHeight},
 	{"wholepage", WholePage},
 	{"bestfit",   BestFit},
-	{QString()}
+	{QString(), {}}
 };
 
 const EnumMap<ViewType> ComicBookSettings::viewtype2string[] = {
 	{"simple",  Simple},
 	{"continuous", Continuous},
 	{"frame", Frame},
-	{QString()}
+	{QString(), {}}
 };
 
 ComicBookSettings& ComicBookSettings::instance()
