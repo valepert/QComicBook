@@ -66,6 +66,11 @@ ADD_DEPENDENCIES(qcomicbook translations)
 TARGET_LINK_LIBRARIES(qcomicbook Qt6::Widgets Qt6::PrintSupport)
 TARGET_LINK_LIBRARIES(qcomicbook ${POPPLER_LINK_LIBRARIES})
 
+# the build has no warnings with these; keep it that way
+IF(CMAKE_CXX_COMPILER_ID MATCHES "GNU|Clang")
+	TARGET_COMPILE_OPTIONS(qcomicbook PRIVATE -Wall -Wextra -Wpedantic)
+ENDIF()
+
 IF(APPLE)
 	SET_TARGET_PROPERTIES(qcomicbook PROPERTIES
 		OUTPUT_NAME QComicBook
