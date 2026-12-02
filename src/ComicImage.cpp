@@ -134,7 +134,7 @@ void ComicImage::recalcScaledSize()
         pixmapWidth = static_cast<int>(static_cast<double>(totalWidth) * hRatio);
         pixmapHeight = viewH;
     }
-    else if (size == WholePage)
+    else // WholePage
     {
         const double ratio = std::min(wRatio, hRatio);
         pixmapWidth = static_cast<int>(static_cast<double>(ratio) * totalWidth);
