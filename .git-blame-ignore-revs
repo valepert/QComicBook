@@ -1,0 +1,5 @@
+# Commits that only change formatting, skipped by git blame.
+# Use locally with: git config blame.ignoreRevsFile .git-blame-ignore-revs
+
+# Format the code with clang-format
+3352b65f256be3ab25ddb4b60b214b05abc9cc78
