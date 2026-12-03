@@ -20,6 +20,4 @@ ArchiverHint::ArchiverHint(const QString &message, Severity severity)
     sev = severity;
 }
 
-ArchiverHint::~ArchiverHint()
-{
-}
+ArchiverHint::~ArchiverHint() { }

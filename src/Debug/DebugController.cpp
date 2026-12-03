@@ -19,9 +19,8 @@
 
 namespace QComicBook {
 
-DebugController::DebugController(QObject * /*parent*/):
-    m_debugContinuousView(NULL),
-    m_debugMemory(NULL)
+DebugController::DebugController(QObject * /*parent*/)
+    : m_debugContinuousView(NULL), m_debugMemory(NULL)
 {
     m_timer = new QTimer(this);
     connect(m_timer, SIGNAL(timeout()), this, SLOT(timerTimeout()));
@@ -44,24 +43,20 @@ void DebugController::setView(PageViewBase *view)
 void DebugController::showDebugContinuousView()
 {
     QComicBookDebug(
-        delete m_debugContinuousView;
-        m_debugContinuousView = new ContinuousPageViewDebug();
-        connect(m_debugContinuousView, SIGNAL(destroyed(QObject *)), this, SLOT(debugWindowDestroyed(QObject *)));
-        if (m_view) {
-            m_debugContinuousView->setView(dynamic_cast<ContinuousPageView *>(m_view.data()));
-        }
-        m_debugContinuousView->show();
-    );
+            delete m_debugContinuousView; m_debugContinuousView = new ContinuousPageViewDebug();
+            connect(m_debugContinuousView, SIGNAL(destroyed(QObject *)), this,
+                    SLOT(debugWindowDestroyed(QObject *)));
+            if (m_view) {
+                m_debugContinuousView->setView(dynamic_cast<ContinuousPageView *>(m_view.data()));
+            } m_debugContinuousView->show(););
 }
 
 void DebugController::showDebugMemory()
 {
-    QComicBookDebug(
-        delete m_debugMemory;
-        m_debugMemory = new MemoryDebug();
-        connect(m_debugMemory, SIGNAL(destroyed(QObject *)), this, SLOT(debugWindowDestroyed(QObject *)));
-        m_debugMemory->show();
-    );
+    QComicBookDebug(delete m_debugMemory; m_debugMemory = new MemoryDebug();
+                    connect(m_debugMemory, SIGNAL(destroyed(QObject *)), this,
+                            SLOT(debugWindowDestroyed(QObject *)));
+                    m_debugMemory->show(););
 }
 
 void DebugController::debugWindowDestroyed(QObject *object)
@@ -82,7 +77,7 @@ void DebugController::autoRefreshEvery1sec()
 
 void DebugController::autoRefreshEvery5sec()
 {
-     m_timer->start(5 * 1000);
+    m_timer->start(5 * 1000);
 }
 
 void DebugController::autoRefreshEvery30sec()
@@ -94,7 +89,7 @@ void DebugController::disableAutoRefresh()
 {
     m_timer->stop();
 }
-    
+
 void DebugController::timerTimeout()
 {
     if (m_debugMemory) {
@@ -105,4 +100,4 @@ void DebugController::timerTimeout()
     }
 }
 
-}
+} // namespace QComicBook

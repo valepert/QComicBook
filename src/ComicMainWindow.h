@@ -27,125 +27,124 @@ class QAction;
 #include <QActionGroup>
 class QPrinter;
 
-namespace QComicBook
+namespace QComicBook {
+class ImgSink;
+class ComicBookSettings;
+class PageViewBase;
+class ThumbnailsWindow;
+class Bookmarks;
+class StatusBar;
+class PageLoaderThread;
+class Page;
+class ThumbnailLoaderThread;
+class RecentFilesMenu;
+class PrinterThread;
+class FrameDetectThread;
+class DebugController;
+
+//! The main window of QComicBook.
+class ComicMainWindow : public QMainWindow, private Ui::ComicMainWindow
 {
-	class ImgSink;
-	class ComicBookSettings;
-	class PageViewBase;
-	class ThumbnailsWindow;
-	class Bookmarks;
-	class StatusBar;
-	class PageLoaderThread;
-	class Page;
-	class ThumbnailLoaderThread;
-	class RecentFilesMenu;
-	class PrinterThread;
-	class FrameDetectThread;
-        class DebugController;
+    Q_OBJECT
 
-	//! The main window of QComicBook.
-	class ComicMainWindow: public QMainWindow, private Ui::ComicMainWindow
-	{
-		Q_OBJECT
+private:
+    QSharedPointer<ImgSink> sink;
+    QPointer<PageViewBase> view;
+    QPointer<ThumbnailsWindow> thumbswin;
+    QSharedPointer<Bookmarks> bookmarks;
+    StatusBar *statusbar;
+    ComicBookSettings *cfg;
+    int currpage; //!<current page number
 
-		private:
-			QSharedPointer<ImgSink> sink;
-			QPointer<PageViewBase> view;
-			QPointer<ThumbnailsWindow> thumbswin;
-			QSharedPointer<Bookmarks> bookmarks;
-			StatusBar *statusbar;
-			ComicBookSettings *cfg;
-			int currpage; //!<current page number
-					
-			bool savedToolbarState;
-			RecentFilesMenu *menuRecentFiles;
-			QAction *actionToggleThumbnails;
-			QAction *actionExitFullScreen;
-			QActionGroup *zoomgrp;
-			QLabel *pageinfo; //!<page info displayed in right-click context menu
-			QString lastdir; //!<last opened directory for Open File/Directory dialog
-			PageLoaderThread *pageLoader;
-			ThumbnailLoaderThread *thumbnailLoader;
-			QSharedPointer<QPrinter> printer;
-			PrinterThread *printThread;
-			FrameDetectThread *frameDetect;
+    bool savedToolbarState;
+    RecentFilesMenu *menuRecentFiles;
+    QAction *actionToggleThumbnails;
+    QAction *actionExitFullScreen;
+    QActionGroup *zoomgrp;
+    QLabel *pageinfo; //!<page info displayed in right-click context menu
+    QString lastdir; //!<last opened directory for Open File/Directory dialog
+    PageLoaderThread *pageLoader;
+    ThumbnailLoaderThread *thumbnailLoader;
+    QSharedPointer<QPrinter> printer;
+    PrinterThread *printThread;
+    FrameDetectThread *frameDetect;
 
 #ifdef DEBUG
-                        DebugController *debugController;
+    DebugController *debugController;
 #endif
-                        		
-		protected:
-			virtual void dragEnterEvent(QDragEnterEvent *e);
-			virtual void dropEvent(QDropEvent *e);
-			virtual void keyPressEvent(QKeyEvent *e);
-			virtual void closeEvent(QCloseEvent *e);
 
-			bool confirmExit();
-			void enableComicBookActions(bool f=true);
-			void saveSettings();
+protected:
+    virtual void dragEnterEvent(QDragEnterEvent *e);
+    virtual void dropEvent(QDropEvent *e);
+    virtual void keyPressEvent(QKeyEvent *e);
+    virtual void closeEvent(QCloseEvent *e);
 
-			void setupContextMenu();
-			void setupComicImageView();
-			void applyFullscreenSettings();
+    bool confirmExit();
+    void enableComicBookActions(bool f = true);
+    void saveSettings();
 
-		protected slots:
-			void pageLoaded(const Page &page);
-			void pageLoaded(const Page &page1, const Page &page2);
-			void sinkReady(const QString &path);
-			void sinkError(int code);
-			void updateCaption();
-			void recentSelected(const QString &fname);
-			void bookmarkSelected(QAction *action);
-			void thumbnailsWindowShown();
-			void repairDockLayout();
-			void savePageAs();
-			void reconfigureDisplay();
-			void currentPageChanged(int n);
-			void setPageSize(QAction *action);
-			void setLensZoom(QAction *action);
-			void showLens(bool f);
-			void changeViewType(QAction *action);
-			void printingFinished();
-			void showAboutQt();
+    void setupContextMenu();
+    void setupComicImageView();
+    void applyFullscreenSettings();
 
-		public slots:
-			void firstPage();
-			void lastPage();
-			void nextPage();
-			void nextFrame();
-			void prevFrame();
-			void prevPage();
-			void prevPageBottom();
-			void forwardPages();
-			void backwardPages();
-			void jumpToPage(int n, bool force=false);
-			void exitFullscreen();
-			void browseDirectory();
-			void browseArchive();
-			void open(const QString &path, int page=0);
-			void openNext();
-			void openPrevious();
-			void showAbout();
-			void showInfo();
-			void showSysInfo();
-			void showConfigDialog();
-			void showJumpToPage(const QString &number=QString());
-			void closeSink();
-			void setBookmark();
-			void removeBookmark();
-			void openBookmarksManager();
-			void toggleScrollbars(bool f);
-			void toggleTwoPages(bool f);
-			void toggleFullScreen();
-			void toggleContinousView(bool f);
-			void toggleJapaneseMode(bool f);
-			void reloadPage();
-			void openPrintDialog();
+protected slots:
+    void pageLoaded(const Page &page);
+    void pageLoaded(const Page &page1, const Page &page2);
+    void sinkReady(const QString &path);
+    void sinkError(int code);
+    void updateCaption();
+    void recentSelected(const QString &fname);
+    void bookmarkSelected(QAction *action);
+    void thumbnailsWindowShown();
+    void repairDockLayout();
+    void savePageAs();
+    void reconfigureDisplay();
+    void currentPageChanged(int n);
+    void setPageSize(QAction *action);
+    void setLensZoom(QAction *action);
+    void showLens(bool f);
+    void changeViewType(QAction *action);
+    void printingFinished();
+    void showAboutQt();
 
-		public:
-			ComicMainWindow(QWidget *parent);
-			virtual ~ComicMainWindow();
-	};
-}
+public slots:
+    void firstPage();
+    void lastPage();
+    void nextPage();
+    void nextFrame();
+    void prevFrame();
+    void prevPage();
+    void prevPageBottom();
+    void forwardPages();
+    void backwardPages();
+    void jumpToPage(int n, bool force = false);
+    void exitFullscreen();
+    void browseDirectory();
+    void browseArchive();
+    void open(const QString &path, int page = 0);
+    void openNext();
+    void openPrevious();
+    void showAbout();
+    void showInfo();
+    void showSysInfo();
+    void showConfigDialog();
+    void showJumpToPage(const QString &number = QString());
+    void closeSink();
+    void setBookmark();
+    void removeBookmark();
+    void openBookmarksManager();
+    void toggleScrollbars(bool f);
+    void toggleTwoPages(bool f);
+    void toggleFullScreen();
+    void toggleContinousView(bool f);
+    void toggleJapaneseMode(bool f);
+    void reloadPage();
+    void openPrintDialog();
+
+public:
+    ComicMainWindow(QWidget *parent);
+    virtual ~ComicMainWindow();
+};
+} // namespace QComicBook
 
 #endif

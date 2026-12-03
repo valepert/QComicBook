@@ -15,23 +15,22 @@
 
 #include <QDebug>
 
-namespace QComicBook
+namespace QComicBook {
+class JobKey
 {
-    class JobKey
-    {
-    public:
-        JobKey();
-        JobKey(int subsystem, int uniqKey);
-        int getSubsystem() const;
-        int getKey() const;
-   
-        bool operator==(const JobKey &other) const;
+public:
+    JobKey();
+    JobKey(int subsystem, int uniqKey);
+    int getSubsystem() const;
+    int getKey() const;
 
-    private:
-        int m_subsys;
-        int m_key;
-    };
-}
+    bool operator==(const JobKey &other) const;
+
+private:
+    int m_subsys;
+    int m_key;
+};
+} // namespace QComicBook
 
 QDebug operator<<(QDebug dbg, const QComicBook::JobKey &job);
 

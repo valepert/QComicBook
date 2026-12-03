@@ -17,35 +17,30 @@
 
 using namespace QComicBook;
 
-StatusBar::StatusBar(QWidget *parent, bool elms): QStatusBar(parent), page(NULL), imginfo(NULL), name(NULL), pbar(NULL)
+StatusBar::StatusBar(QWidget *parent, bool elms)
+    : QStatusBar(parent), page(NULL), imginfo(NULL), name(NULL), pbar(NULL)
 {
-	if (elms)
-	{
-		createInfoElements();
-		setPage(0, 0);
-	}
+    if (elms) {
+        createInfoElements();
+        setPage(0, 0);
+    }
 }
 
-StatusBar::~StatusBar()
-{
-}
+StatusBar::~StatusBar() { }
 
 void StatusBar::createInfoElements()
 {
-    if (!page)
-    {
+    if (!page) {
         page = new QLabel(this);
         page->setMinimumWidth(120);
         addWidget(page, 0);
     }
-    if (!imginfo)
-    {
+    if (!imginfo) {
         imginfo = new QLabel(this);
         imginfo->setMinimumWidth(140);
         addWidget(imginfo, 1);
     }
-    if (!name)
-    {
+    if (!name) {
         name = new QLabel(this);
         addWidget(name, 2);
     }
@@ -56,20 +51,17 @@ void StatusBar::createInfoElements()
 
 void StatusBar::removeInfoElements()
 {
-    if (page)
-    {
+    if (page) {
         removeWidget(page);
         delete page;
         page = NULL;
-	}
-    if (imginfo)
-    {
+    }
+    if (imginfo) {
         removeWidget(imginfo);
         delete imginfo;
         imginfo = NULL;
     }
-    if (name)
-    {
+    if (name) {
         removeWidget(name);
         delete name;
         name = NULL;
@@ -78,29 +70,27 @@ void StatusBar::removeInfoElements()
 
 void StatusBar::createProgressBar()
 {
-    if (!pbar)
-	{
+    if (!pbar) {
         pbar = new QProgressBar(this);
-		//pbar->setPercentageVisible(false);
-		pbar->setFixedHeight(12); //this is a bit ugly... gives chance the
-		addWidget(pbar, 1);
-		pbar->show();
-	}
+        //pbar->setPercentageVisible(false);
+        pbar->setFixedHeight(12); //this is a bit ugly... gives chance the
+        addWidget(pbar, 1);
+        pbar->show();
+    }
 }
 
 void StatusBar::removeProgressBar()
 {
-	if (pbar)
-	{
-		removeWidget(pbar);
-		delete pbar;
-		pbar = NULL;
-	}
+    if (pbar) {
+        removeWidget(pbar);
+        delete pbar;
+        pbar = NULL;
+    }
 }
 
 void StatusBar::setShown(bool v)
 {
-    if(v)
+    if (v)
         show();
     else
         hide();
@@ -108,71 +98,63 @@ void StatusBar::setShown(bool v)
 
 void StatusBar::clear()
 {
-	setPage(0, 0);
-	setImageInfo(NULL, NULL);
-	setName(QString());
+    setPage(0, 0);
+    setImageInfo(NULL, NULL);
+    setName(QString());
 }
 
 void StatusBar::setPage(int n, int total)
 {
-    if (!page)
-    {
+    if (!page) {
         removeProgressBar();
-		createInfoElements();
-	}
-	page->setText(tr("Page") + " " + QString::number(n) + " / " + QString::number(total));
+        createInfoElements();
+    }
+    page->setText(tr("Page") + " " + QString::number(n) + " / " + QString::number(total));
 }
 
 void StatusBar::setImageInfo(const Page *img1, const Page *img2)
 {
-	if (!imginfo)
-	{
-		removeProgressBar();
-		createInfoElements();
-	}
-	QString txt;
-	if (img1)
-            txt = QString::number(img1->getImage().width()) + "x" + QString::number(img1->getImage().height()) + " ";
-	if (img2)
-            txt += QString::number(img2->getImage().width()) + "x" + QString::number(img2->getImage().height());
-	imginfo->setText(txt);
+    if (!imginfo) {
+        removeProgressBar();
+        createInfoElements();
+    }
+    QString txt;
+    if (img1)
+        txt = QString::number(img1->getImage().width()) + "x"
+                + QString::number(img1->getImage().height()) + " ";
+    if (img2)
+        txt += QString::number(img2->getImage().width()) + "x"
+                + QString::number(img2->getImage().height());
+    imginfo->setText(txt);
 }
 
 void StatusBar::setName(const QString &n)
 {
-	if (!name)
-	{
-		removeProgressBar();
-		createInfoElements();
-	}
-	name->setText(n);
+    if (!name) {
+        removeProgressBar();
+        createInfoElements();
+    }
+    name->setText(n);
 }
 
 void StatusBar::setProgress(int n, int total)
 {
-	if (n >= total)
-	{
-		if (pbar)
-		{
-			//
-			// remove progressbar, create and show informative elements
-			removeProgressBar();
-			createInfoElements();
-		}
-	}
-	else
-	{
-		if (!pbar)
-		{
-			//
-			// create progressbar, remove informative elements
-			removeInfoElements();
-			createProgressBar();
-		}
-		//pbar->setProgress(n, total);
-		pbar->setMaximum(total);
-		pbar->setValue(n);
-
-	}
+    if (n >= total) {
+        if (pbar) {
+            //
+            // remove progressbar, create and show informative elements
+            removeProgressBar();
+            createInfoElements();
+        }
+    } else {
+        if (!pbar) {
+            //
+            // create progressbar, remove informative elements
+            removeInfoElements();
+            createProgressBar();
+        }
+        //pbar->setProgress(n, total);
+        pbar->setMaximum(total);
+        pbar->setValue(n);
+    }
 }
-

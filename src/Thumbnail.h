@@ -17,38 +17,36 @@
 #include <QByteArray>
 #include <QMetaType>
 
-namespace QComicBook
+namespace QComicBook {
+class Thumbnail
 {
-	class Thumbnail
-	{
-		private:
-			int num;
-			QByteArray hash;
-			QImage img;
-			static int thwidth, thheight; //default thumbnail width and height
-			static QByteArray getScrambledName(const QString &in);
+private:
+    int num;
+    QByteArray hash;
+    QImage img;
+    static int thwidth, thheight; //default thumbnail width and height
+    static QByteArray getScrambledName(const QString &in);
 
-		public:
-			Thumbnail();
-			Thumbnail(int n, const QString &comicbookName);
-			Thumbnail(int n, const QImage &i);
-			Thumbnail(const Thumbnail &t);
-			~Thumbnail();
+public:
+    Thumbnail();
+    Thumbnail(int n, const QString &comicbookName);
+    Thumbnail(int n, const QImage &i);
+    Thumbnail(const Thumbnail &t);
+    ~Thumbnail();
 
-			int page() const;
-			const QImage& image() const;
-			bool tryLoad();
-			bool fromOriginalImage(const QString &fname);
-			bool save();
-			void setImage(const QImage &i);
-			QString getFullPath() const;
+    int page() const;
+    const QImage &image() const;
+    bool tryLoad();
+    bool fromOriginalImage(const QString &fname);
+    bool save();
+    void setImage(const QImage &i);
+    QString getFullPath() const;
 
-			static int maxWidth();
-			static int maxHeight();
-	};
-}
+    static int maxWidth();
+    static int maxHeight();
+};
+} // namespace QComicBook
 
 Q_DECLARE_METATYPE(QComicBook::Thumbnail)
 
 #endif
-

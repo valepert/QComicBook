@@ -26,18 +26,14 @@
 using namespace QComicBook;
 
 ComicPageImage::ComicPageImage(PageViewBase *parent, int w, int h, int pageNum, bool twoPages)
-    : ComicImage(parent)
-    , m_pageNum(pageNum)
-    , pageSize(w, h)
-    , estimated(true)
-    , m_twoPages(twoPages)
+    : ComicImage(parent), m_pageNum(pageNum), pageSize(w, h), estimated(true), m_twoPages(twoPages)
 {
     m_image[0] = m_image[1] = NULL;
 }
 
 ComicPageImage::~ComicPageImage()
 {
-	deletePages();
+    deletePages();
 }
 
 QSize ComicPageImage::estimatedSize() const
@@ -47,8 +43,7 @@ QSize ComicPageImage::estimatedSize() const
 
 void ComicPageImage::deletePages()
 {
-    for (int i=0; i<2; i++)
-    {
+    for (int i = 0; i < 2; i++) {
         delete m_image[i];
         m_image[i] = NULL;
     }
@@ -75,8 +70,7 @@ void ComicPageImage::setImage(const Page &img1, const Page &img2)
 
 Page ComicPageImage::getPage(int n)
 {
-    if (n>=0 && n<2 && m_image[n])
-    {
+    if (n >= 0 && n < 2 && m_image[n]) {
         return *m_image[n];
     }
     throw std::runtime_error("Invalid page index");
@@ -87,7 +81,7 @@ void ComicPageImage::dispose()
     ComicImage::dispose();
     deletePages();
 }
-		
+
 bool ComicPageImage::isDisposed() const
 {
     return ComicImage::isDisposed() || (m_image[0] == NULL);
@@ -97,8 +91,7 @@ void ComicPageImage::setEstimatedSize(int w, int h)
 {
     if (estimated) // update size only if we have estimated size, otherwise we know last real size
     {
-        if (pageSize.width() != w || pageSize.height() != h)
-        {
+        if (pageSize.width() != w || pageSize.height() != h) {
             pageSize = QSize(w, h);
             redrawImages();
         }
@@ -120,23 +113,19 @@ bool ComicPageImage::hasTwoPages() const
     return m_twoPages;
 }
 
-ImageTransformJob* ComicPageImage::createRedrawJob()
+ImageTransformJob *ComicPageImage::createRedrawJob()
 {
     _DEBUG;
     PageRedrawJob *j = NULL;
-    if (m_image[0])
-    {
+    if (m_image[0]) {
         j = new PageRedrawJob();
         j->setKey(JobKey(PAGE_REDRAW, m_image[0]->getNumber()));
         j->setSourceSize(getSourceSize());
         j->setViewProperties(view()->properties().getProperties());
 
-        if (m_image[1])
-        {
+        if (m_image[1]) {
             j->setImage(*m_image[0], *m_image[1]);
-        }
-        else
-        {
+        } else {
             j->setImage(*m_image[0]);
         }
     }
@@ -146,8 +135,7 @@ ImageTransformJob* ComicPageImage::createRedrawJob()
 bool ComicPageImage::jobCompleted(const ImageJobResult &result)
 {
     _DEBUG << result.key;
-    if (m_image[0] && result.key.getKey() == m_image[0]->getNumber())
-    {
+    if (m_image[0] && result.key.getKey() == m_image[0]->getNumber()) {
         _DEBUG << "job for page" << m_image[0]->getNumber();
         redraw(result.image);
         return true;
@@ -165,26 +153,22 @@ void ComicPageImage::redrawImages()
     {
         totalWidth = pageSize.width();
         totalHeight = pageSize.height();
-    }
-    else if (pages == 1)
-    {
+    } else if (pages == 1) {
         totalWidth = m_image[0]->width();
         totalHeight = m_image[0]->height();
-    }
-    else // 2 pages
+    } else // 2 pages
     {
         totalWidth = m_image[0]->width() + m_image[1]->width();
         totalHeight = std::max(m_image[0]->height(), m_image[1]->height());
     }
-    
+
     setSourceSize(totalWidth, totalHeight);
 }
 
 int ComicPageImage::numOfPages() const
 {
     int n;
-    for (n=0; n<2; n++)
-    {
+    for (n = 0; n < 2; n++) {
         if (!m_image[n])
             break;
     }
@@ -194,4 +178,4 @@ int ComicPageImage::numOfPages() const
 void ComicPageImage::propsChanged()
 {
     redrawImages();
-} 
+}

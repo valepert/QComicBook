@@ -61,17 +61,20 @@
 using namespace QComicBook;
 using namespace Utility;
 
-ComicMainWindow::ComicMainWindow(QWidget *parent): QMainWindow(parent), currpage(0)
+ComicMainWindow::ComicMainWindow(QWidget *parent)
+    : QMainWindow(parent),
+      currpage(0)
 #ifdef DEBUG
-                                                 , debugController(new DebugController(this))
+      ,
+      debugController(new DebugController(this))
 #endif
 {
     setupUi(this);
     updateCaption();
     setAttribute(Qt::WA_DeleteOnClose);
-    
+
     cfg = &ComicBookSettings::instance();
-    
+
     printer = QSharedPointer<QPrinter>(new QPrinter());
 
     pageLoader = new PageLoaderThread();
@@ -103,7 +106,7 @@ ComicMainWindow::ComicMainWindow(QWidget *parent): QMainWindow(parent), currpage
     viewTypeActions->addAction(actionSimpleView);
     viewTypeActions->addAction(actionFrameView);
     connect(viewTypeActions, SIGNAL(triggered(QAction *)), this, SLOT(changeViewType(QAction *)));
-       
+
     actionExitFullScreen = new QAction(QString(), this);
     actionExitFullScreen->setShortcut(tr("Escape"));
     addAction(actionExitFullScreen);
@@ -126,18 +129,18 @@ ComicMainWindow::ComicMainWindow(QWidget *parent): QMainWindow(parent), currpage
     connect(actionForwardPage, SIGNAL(triggered(bool)), this, SLOT(forwardPages()));
     connect(actionFirstPage, SIGNAL(triggered(bool)), this, SLOT(firstPage()));
     connect(actionLastPage, SIGNAL(triggered(bool)), this, SLOT(lastPage()));
-    connect(actionBackwardPage, SIGNAL(triggered(bool)), this, SLOT(backwardPages())); 
+    connect(actionBackwardPage, SIGNAL(triggered(bool)), this, SLOT(backwardPages()));
     connect(actionQuit, SIGNAL(triggered(bool)), this, SLOT(close()));
     connect(actionFullscreen, SIGNAL(triggered(bool)), this, SLOT(toggleFullScreen()));
-    connect(actionPreviousPage, SIGNAL(triggered(bool)), this, SLOT(prevPage()));   
-    connect(actionMangaMode, SIGNAL(toggled(bool)), this, SLOT(toggleJapaneseMode(bool)));        
+    connect(actionPreviousPage, SIGNAL(triggered(bool)), this, SLOT(prevPage()));
+    connect(actionMangaMode, SIGNAL(toggled(bool)), this, SLOT(toggleJapaneseMode(bool)));
     connect(actionTwoPages, SIGNAL(toggled(bool)), this, SLOT(toggleTwoPages(bool)));
     connect(actionNextFrame, SIGNAL(triggered(bool)), this, SLOT(nextFrame()));
     connect(actionPreviousFrame, SIGNAL(triggered(bool)), this, SLOT(prevFrame()));
 
     //
     // Statusbar
-    statusbar = new StatusBar(this);      
+    statusbar = new StatusBar(this);
     setStatusBar(statusbar);
     connect(actionToggleStatusbar, SIGNAL(toggled(bool)), statusbar, SLOT(setVisible(bool)));
     actionToggleStatusbar->setChecked(cfg->showStatusbar());
@@ -164,7 +167,8 @@ ComicMainWindow::ComicMainWindow(QWidget *parent): QMainWindow(parent), currpage
     // File menu
     menuRecentFiles = new RecentFilesMenu(tr("Recently opened"), this, 10);
     menuFile->insertMenu(actionOpenNext, menuRecentFiles);
-    connect(menuRecentFiles, SIGNAL(selected(const QString &)), this, SLOT(recentSelected(const QString &)));
+    connect(menuRecentFiles, SIGNAL(selected(const QString &)), this,
+            SLOT(recentSelected(const QString &)));
     connect(menuRecentFiles, SIGNAL(cleanupRequest()), menuRecentFiles, SLOT(removeAll()));
     connect(actionClose, SIGNAL(triggered()), this, SLOT(closeSink()));
 
@@ -194,86 +198,106 @@ ComicMainWindow::ComicMainWindow(QWidget *parent): QMainWindow(parent), currpage
     connect(actionToggleScrollbars, SIGNAL(toggled(bool)), this, SLOT(toggleScrollbars(bool)));
     actionToggleScrollbars->setChecked(cfg->scrollbarsVisible());
     connect(actionConfigure, SIGNAL(triggered()), this, SLOT(showConfigDialog()));
-    menuSettings->insertAction(actionToggleStatusbar, toolBar->toggleViewAction());    
+    menuSettings->insertAction(actionToggleStatusbar, toolBar->toggleViewAction());
 
     //
     // Help menu
     connect(actionShowSystemInfo, SIGNAL(triggered()), this, SLOT(showSysInfo()));
     connect(actionShowAbout, SIGNAL(triggered()), this, SLOT(showAbout()));
-    connect(actionAboutQt, SIGNAL(triggered()),  this, SLOT(showAboutQt()));
+    connect(actionAboutQt, SIGNAL(triggered()), this, SLOT(showAboutQt()));
 
     //
     // Debug menu
-    QComicBookDebug(
-        QMenu *debugMenu = new QMenu(tr("Debug"), this);
-        QAction *actionDebugContinuousView = new QAction(tr("Continuous View"), this);
+    QComicBookDebug(QMenu *debugMenu = new QMenu(tr("Debug"), this);
+                    QAction *actionDebugContinuousView = new QAction(tr("Continuous View"), this);
 
-        connect(actionDebugContinuousView, SIGNAL(triggered()), debugController, SLOT(showDebugContinuousView()));
-        debugMenu->addAction(actionDebugContinuousView);
-        menubar->insertMenu(menuHelp->menuAction(), debugMenu);
+                    connect(actionDebugContinuousView, SIGNAL(triggered()), debugController,
+                            SLOT(showDebugContinuousView()));
+                    debugMenu->addAction(actionDebugContinuousView);
+                    menubar->insertMenu(menuHelp->menuAction(), debugMenu);
 
-        QAction *actionDebugMemory = new QAction(tr("Memory"), this);
-        connect(actionDebugMemory, SIGNAL(triggered()), debugController, SLOT(showDebugMemory()));
-        debugMenu->addAction(actionDebugMemory);
+                    QAction *actionDebugMemory = new QAction(tr("Memory"), this);
+                    connect(actionDebugMemory, SIGNAL(triggered()), debugController,
+                            SLOT(showDebugMemory()));
+                    debugMenu->addAction(actionDebugMemory);
 
-        debugMenu->addSeparator();
-        
-        QActionGroup *debugRefreshGroup = new QActionGroup(this);
+                    debugMenu->addSeparator();
 
-        QAction *actionDebugDisableRefresh = new QAction(tr("Disable auto-refresh"), this);
-        actionDebugDisableRefresh->setCheckable(true);
-        actionDebugDisableRefresh->setChecked(true);
-        connect(actionDebugDisableRefresh, SIGNAL(triggered()), debugController, SLOT(disableAutoRefresh()));
-        debugMenu->addAction(actionDebugDisableRefresh);
-        debugRefreshGroup->addAction(actionDebugDisableRefresh);
+                    QActionGroup *debugRefreshGroup = new QActionGroup(this);
 
-        QAction *actionDebugRefresh1s = new QAction(tr("Refresh every 1s."), this);
-        actionDebugRefresh1s->setCheckable(true);
-        connect(actionDebugRefresh1s, SIGNAL(triggered()), debugController, SLOT(autoRefreshEvery1sec()));
-        debugMenu->addAction(actionDebugRefresh1s);
-        debugRefreshGroup->addAction(actionDebugRefresh1s);
+                    QAction *actionDebugDisableRefresh =
+                            new QAction(tr("Disable auto-refresh"), this);
+                    actionDebugDisableRefresh->setCheckable(true);
+                    actionDebugDisableRefresh->setChecked(true);
+                    connect(actionDebugDisableRefresh, SIGNAL(triggered()), debugController,
+                            SLOT(disableAutoRefresh()));
+                    debugMenu->addAction(actionDebugDisableRefresh);
+                    debugRefreshGroup->addAction(actionDebugDisableRefresh);
 
-        QAction *actionDebugRefresh5s = new QAction(tr("Refresh every 5s."), this);
-        actionDebugRefresh5s->setCheckable(true);
-        connect(actionDebugRefresh5s, SIGNAL(triggered()), debugController, SLOT(autoRefreshEvery5sec()));
-        debugMenu->addAction(actionDebugRefresh5s);
-        debugRefreshGroup->addAction(actionDebugRefresh5s);
+                    QAction *actionDebugRefresh1s = new QAction(tr("Refresh every 1s."), this);
+                    actionDebugRefresh1s->setCheckable(true);
+                    connect(actionDebugRefresh1s, SIGNAL(triggered()), debugController,
+                            SLOT(autoRefreshEvery1sec()));
+                    debugMenu->addAction(actionDebugRefresh1s);
+                    debugRefreshGroup->addAction(actionDebugRefresh1s);
 
-        QAction *actionDebugRefresh30s = new QAction(tr("Refresh every 30s."), this);
-        actionDebugRefresh30s->setCheckable(true);
-        connect(actionDebugRefresh30s, SIGNAL(triggered()), debugController, SLOT(autoRefreshEvery30sec()));
-        debugMenu->addAction(actionDebugRefresh30s);
-        debugRefreshGroup->addAction(actionDebugRefresh30s);
+                    QAction *actionDebugRefresh5s = new QAction(tr("Refresh every 5s."), this);
+                    actionDebugRefresh5s->setCheckable(true);
+                    connect(actionDebugRefresh5s, SIGNAL(triggered()), debugController,
+                            SLOT(autoRefreshEvery5sec()));
+                    debugMenu->addAction(actionDebugRefresh5s);
+                    debugRefreshGroup->addAction(actionDebugRefresh5s);
 
-        menubar->insertMenu(menuHelp->menuAction(), debugMenu);
-    );
+                    QAction *actionDebugRefresh30s = new QAction(tr("Refresh every 30s."), this);
+                    actionDebugRefresh30s->setCheckable(true);
+                    connect(actionDebugRefresh30s, SIGNAL(triggered()), debugController,
+                            SLOT(autoRefreshEvery30sec()));
+                    debugMenu->addAction(actionDebugRefresh30s);
+                    debugRefreshGroup->addAction(actionDebugRefresh30s);
+
+                    menubar->insertMenu(menuHelp->menuAction(), debugMenu););
 
     QAction *which = actionOriginalSize;
-    switch (cfg->pageSize())
-    {
-        case FitWidth:  which = actionFitWidth; break;
-        case FitHeight: which = actionFitHeight; break;
-        case BestFit:   which = actionBestFit; break;
-        case WholePage: which = actionWholePage; break;
-        case Original:  which = actionOriginalSize; break;
+    switch (cfg->pageSize()) {
+    case FitWidth:
+        which = actionFitWidth;
+        break;
+    case FitHeight:
+        which = actionFitHeight;
+        break;
+    case BestFit:
+        which = actionBestFit;
+        break;
+    case WholePage:
+        which = actionWholePage;
+        break;
+    case Original:
+        which = actionOriginalSize;
+        break;
     }
     which->setChecked(true);
 
     which = actionContinuousView;
-    switch (cfg->viewType())
-    {
-    	case Simple: which = actionSimpleView; break;
-	case Continuous: which = actionContinuousView; break;
-	case Frame: which = actionFrameView; break;
+    switch (cfg->viewType()) {
+    case Simple:
+        which = actionSimpleView;
+        break;
+    case Continuous:
+        which = actionContinuousView;
+        break;
+    case Frame:
+        which = actionFrameView;
+        break;
     }
     which->setChecked(true);
-    
+
     //
     // copy all menu actions; this is needed for fullscreen mode if menubar is hidden
     addActions(menuBar()->actions());
     addAction(actionScrollRight);
     addAction(actionScrollLeft);
-    addAction(actionScrollRightFast);;
+    addAction(actionScrollRightFast);
+    ;
     addAction(actionScrollLeftFast);
     addAction(actionScrollUp);
     addAction(actionScrollDown);
@@ -281,26 +305,26 @@ ComicMainWindow::ComicMainWindow(QWidget *parent): QMainWindow(parent), currpage
     addAction(actionScrollDownFast);
     addAction(actionJumpDown);
     addAction(actionJumpUp);
-    
+
     lastdir = cfg->lastDir();
     menuRecentFiles->set(cfg->recentlyOpened());
-    
+
     cfg->restoreDockLayout(this);
     cfg->restoreGeometry(this);
 
-    if (isFullScreen())
-    {
-    	applyFullscreenSettings();
+    if (isFullScreen()) {
+        applyFullscreenSettings();
     }
 
     //connect(cfg, SIGNAL(displaySettingsChanged(const QString &)), this, SLOT(reconfigureDisplay())); ??
     enableComicBookActions(false);
-    
+
     pageLoader->start();
     frameDetect->start();
 
     thumbnailLoader = new ThumbnailLoaderThread();
-    connect(thumbnailLoader, SIGNAL(thumbnailLoaded(const Thumbnail &)), thumbswin, SLOT(setThumbnail(const Thumbnail &)));
+    connect(thumbnailLoader, SIGNAL(thumbnailLoaded(const Thumbnail &)), thumbswin,
+            SLOT(setThumbnail(const Thumbnail &)));
     thumbnailLoader->start();
 }
 
@@ -308,25 +332,23 @@ ComicMainWindow::~ComicMainWindow()
 {
     ImageTransformThread::get()->stop();
 
-    if (cfg->cacheThumbnails())
-    {
+    if (cfg->cacheThumbnails()) {
         ImgDirSink::removeThumbnails(cfg->thumbnailsAge());
     }
 
-    saveSettings();        
-    
+    saveSettings();
+
     frameDetect->stop();
     pageLoader->stop();
     thumbnailLoader->stop();
     pageLoader->wait();
     thumbnailLoader->wait();
-    
+
     printer.clear();
     delete pageLoader;
     delete thumbnailLoader;
-    
-    if (sink)
-    {
+
+    if (sink) {
         sink.clear();
     }
 }
@@ -340,7 +362,7 @@ void ComicMainWindow::setupContextMenu()
     pageinfo->setFrameStyle(QFrame::Box | QFrame::Raised);
     QWidgetAction *actionPageInfo = new QWidgetAction(this);
     actionPageInfo->setDefaultWidget(pageinfo);
-    
+
     cmenu->addAction(actionNextPage);
     cmenu->addAction(actionPreviousPage);
     cmenu->addSeparator();
@@ -365,8 +387,7 @@ void ComicMainWindow::setupComicImageView()
 {
     _DEBUG;
     const int n = (sink != NULL ? sink->numOfImages() : 0);
-    if (view)
-    {
+    if (view) {
         _DEBUG << "disconnecting old view";
         view->disconnect();
         pageLoader->disconnect();
@@ -379,36 +400,34 @@ void ComicMainWindow::setupComicImageView()
     actionPreviousFrame->setDisabled(true);
     actionTwoPages->setDisabled(false);
     actionMangaMode->setDisabled(!cfg->twoPagesMode());
-    switch (cfg->viewType())
-    {
-	case Continuous:
-            view = QPointer<PageViewBase>(new ContinuousPageView(this, n, props));
-            QComicBookDebug(
-                debugController->setView(dynamic_cast<ContinuousPageView *>(view.data()));
-                );
-            frameDetect->clear();
-            break;
-	case Simple:
-            view = QPointer<PageViewBase>(new SimplePageView(this, n, props));
-            frameDetect->clear();
-            break;
-        case Frame: {
-            FrameView *frameView = new FrameView(this, n, props);
-            view = QPointer<PageViewBase>(frameView);
-            actionNextFrame->setDisabled(false);
-            actionPreviousFrame->setDisabled(false);
-            actionTwoPages->setDisabled(true);
-            actionMangaMode->setDisabled(false);
-            //
-            // connect frame processing thread
-            connect(pageLoader, SIGNAL(pageLoaded(const Page &)), frameDetect, SLOT(process(const Page &)));
-            connect(frameDetect, SIGNAL(framesReady(const ComicFrameList &)), frameView, SLOT(setFrames(const ComicFrameList &)));
-            }
-            break;
+    switch (cfg->viewType()) {
+    case Continuous:
+        view = QPointer<PageViewBase>(new ContinuousPageView(this, n, props));
+        QComicBookDebug(debugController->setView(dynamic_cast<ContinuousPageView *>(view.data())););
+        frameDetect->clear();
+        break;
+    case Simple:
+        view = QPointer<PageViewBase>(new SimplePageView(this, n, props));
+        frameDetect->clear();
+        break;
+    case Frame: {
+        FrameView *frameView = new FrameView(this, n, props);
+        view = QPointer<PageViewBase>(frameView);
+        actionNextFrame->setDisabled(false);
+        actionPreviousFrame->setDisabled(false);
+        actionTwoPages->setDisabled(true);
+        actionMangaMode->setDisabled(false);
+        //
+        // connect frame processing thread
+        connect(pageLoader, SIGNAL(pageLoaded(const Page &)), frameDetect,
+                SLOT(process(const Page &)));
+        connect(frameDetect, SIGNAL(framesReady(const ComicFrameList &)), frameView,
+                SLOT(setFrames(const ComicFrameList &)));
+    } break;
     default:
         break;
     }
-    
+
     //
     // the central widget stays the same: replacing it after a dock layout
     // was restored leaves the new view without room next to the docks
@@ -417,7 +436,7 @@ void ComicMainWindow::setupComicImageView()
     view->setFocus();
 
     reconfigureDisplay();
-    
+
     connect(actionPageTop, SIGNAL(triggered(bool)), view, SLOT(scrollToTop()));
     connect(actionPageBottom, SIGNAL(triggered(bool)), view, SLOT(scrollToBottom()));
     connect(actionScrollRight, SIGNAL(triggered(bool)), view, SLOT(scrollRight()));
@@ -425,27 +444,29 @@ void ComicMainWindow::setupComicImageView()
     connect(actionScrollRightFast, SIGNAL(triggered(bool)), view, SLOT(scrollRightFast()));
     connect(actionScrollLeftFast, SIGNAL(triggered(bool)), view, SLOT(scrollLeftFast()));
     connect(actionScrollUp, SIGNAL(triggered(bool)), view, SLOT(scrollUp()));
-    connect(actionScrollDown, SIGNAL(triggered(bool)), view, SLOT(scrollDown()));       
-    connect(actionScrollUpFast, SIGNAL(triggered(bool)), view, SLOT(scrollUpFast()));        
+    connect(actionScrollDown, SIGNAL(triggered(bool)), view, SLOT(scrollDown()));
+    connect(actionScrollUpFast, SIGNAL(triggered(bool)), view, SLOT(scrollUpFast()));
     connect(actionScrollDownFast, SIGNAL(triggered(bool)), view, SLOT(scrollDownFast()));
-    connect(actionRotateRight, SIGNAL(triggered(bool)), view, SLOT(rotateRight()));        
+    connect(actionRotateRight, SIGNAL(triggered(bool)), view, SLOT(rotateRight()));
     connect(actionRotateLeft, SIGNAL(triggered(bool)), view, SLOT(rotateLeft()));
     connect(actionNoRotation, SIGNAL(triggered(bool)), view, SLOT(resetRotation()));
     connect(actionJumpDown, SIGNAL(triggered()), view, SLOT(jumpDown()));
     connect(actionJumpUp, SIGNAL(triggered()), view, SLOT(jumpUp()));
     connect(actionLens, SIGNAL(triggered(bool)), this, SLOT(showLens(bool)));
-    
+
     connect(view, SIGNAL(bottomReached()), this, SLOT(nextPage()));
     connect(view, SIGNAL(topReached()), this, SLOT(prevPageBottom()));
-        
+
     connect(view, SIGNAL(doubleClick()), this, SLOT(nextPage()));
     view->enableScrollbars(cfg->scrollbarsVisible());
 
     connect(view, SIGNAL(currentPageChanged(int)), this, SLOT(currentPageChanged(int)));
-    connect(pageLoader, SIGNAL(pageLoaded(const Page&)), view, SLOT(setImage(const Page&)));
-    connect(pageLoader, SIGNAL(pageLoaded(const Page&, const Page&)), view, SLOT(setImage(const Page&, const Page&)));
+    connect(pageLoader, SIGNAL(pageLoaded(const Page &)), view, SLOT(setImage(const Page &)));
+    connect(pageLoader, SIGNAL(pageLoaded(const Page &, const Page &)), view,
+            SLOT(setImage(const Page &, const Page &)));
     connect(view, SIGNAL(pageReady(const Page &)), this, SLOT(pageLoaded(const Page &)));
-    connect(view, SIGNAL(pageReady(const Page &, const Page &)), this, SLOT(pageLoaded(const Page &, const Page &)));
+    connect(view, SIGNAL(pageReady(const Page &, const Page &)), this,
+            SLOT(pageLoaded(const Page &, const Page &)));
     connect(view, SIGNAL(requestPage(int)), pageLoader, SLOT(request(int)));
     connect(view, SIGNAL(requestTwoPages(int)), pageLoader, SLOT(requestTwoPages(int)));
     connect(view, SIGNAL(cancelPageRequest(int)), pageLoader, SLOT(cancel(int)));
@@ -453,9 +474,8 @@ void ComicMainWindow::setupComicImageView()
 
     setupContextMenu();
 
-    if (sink) 
-    {
-         jumpToPage(currpage, true);
+    if (sink) {
+        jumpToPage(currpage, true);
     }
 
     showLens(actionLens->isChecked());
@@ -466,106 +486,103 @@ void ComicMainWindow::applyFullscreenSettings()
     savedToolbarState = toolBar->toggleViewAction()->isChecked() || toolBar->isVisible();
 
     if (cfg->fullScreenHideMenu())
-	menuBar()->hide();
+        menuBar()->hide();
     if (cfg->fullScreenHideStatusbar())
-	statusbar->hide();
-    if (cfg->fullScreenHideToolbar())
-    {
-	toolBar->toggleViewAction()->setChecked(false);
-	toolBar->hide();
+        statusbar->hide();
+    if (cfg->fullScreenHideToolbar()) {
+        toolBar->toggleViewAction()->setChecked(false);
+        toolBar->hide();
     }
 }
 
 void ComicMainWindow::enableComicBookActions(bool f)
 {
-        //
-        // file menu
-        const bool x = f && sink && sink->supportsNext();
-        actionClose->setEnabled(f);
-        actionShowInfo->setEnabled(f);
-        actionOpenNext->setEnabled(x);
-        actionOpenPrevious->setEnabled(x);
-	actionSavePageAs->setEnabled(x);
-        actionPrint->setEnabled(x);
+    //
+    // file menu
+    const bool x = f && sink && sink->supportsNext();
+    actionClose->setEnabled(f);
+    actionShowInfo->setEnabled(f);
+    actionOpenNext->setEnabled(x);
+    actionOpenPrevious->setEnabled(x);
+    actionSavePageAs->setEnabled(x);
+    actionPrint->setEnabled(x);
 
-        //
-        // view menu
-        actionRotateRight->setEnabled(f);
-        actionRotateLeft->setEnabled(f);
-        actionNoRotation->setEnabled(f);
-        actionLens->setEnabled(f);
+    //
+    // view menu
+    actionRotateRight->setEnabled(f);
+    actionRotateLeft->setEnabled(f);
+    actionNoRotation->setEnabled(f);
+    actionLens->setEnabled(f);
 
-        //
-        // lens
-        zoomgrp->setEnabled(f);
-        action200->setEnabled(f);
-        action300->setEnabled(f);
-        action400->setEnabled(f);
-        action800->setEnabled(f);
+    //
+    // lens
+    zoomgrp->setEnabled(f);
+    action200->setEnabled(f);
+    action300->setEnabled(f);
+    action400->setEnabled(f);
+    action800->setEnabled(f);
 
-        //
-        // navigation menu
-	actionLastPage->setEnabled(f);
-	actionFirstPage->setEnabled(f);
-        actionJumpToPage->setEnabled(f);
-        actionNextPage->setEnabled(f);
-        actionPreviousPage->setEnabled(f);
-        actionBackwardPage->setEnabled(f);
-        actionForwardPage->setEnabled(f);
-        actionPageTop->setEnabled(f);
-        actionPageBottom->setEnabled(f);
-	actionNextFrame->setEnabled(f && actionFrameView->isChecked());
-	actionPreviousFrame->setEnabled(f && actionFrameView->isChecked());
+    //
+    // navigation menu
+    actionLastPage->setEnabled(f);
+    actionFirstPage->setEnabled(f);
+    actionJumpToPage->setEnabled(f);
+    actionNextPage->setEnabled(f);
+    actionPreviousPage->setEnabled(f);
+    actionBackwardPage->setEnabled(f);
+    actionForwardPage->setEnabled(f);
+    actionPageTop->setEnabled(f);
+    actionPageBottom->setEnabled(f);
+    actionNextFrame->setEnabled(f && actionFrameView->isChecked());
+    actionPreviousFrame->setEnabled(f && actionFrameView->isChecked());
 
-        //
-        // bookmarks menu
-        actionSetBookmark->setEnabled(f);
-        actionRemoveBookmark->setEnabled(f);
+    //
+    // bookmarks menu
+    actionSetBookmark->setEnabled(f);
+    actionRemoveBookmark->setEnabled(f);
 }
 
 void ComicMainWindow::dragEnterEvent(QDragEnterEvent *e)
 {
-	if (e->mimeData()->hasUrls())
-		e->acceptProposedAction();
+    if (e->mimeData()->hasUrls())
+        e->acceptProposedAction();
 }
 
 void ComicMainWindow::dropEvent(QDropEvent *e)
 {
-	const QList<QUrl> urls = e->mimeData()->urls();
-	if (!urls.isEmpty())
-		open(urls.at(0).toLocalFile(), 0);
+    const QList<QUrl> urls = e->mimeData()->urls();
+    if (!urls.isEmpty())
+        open(urls.at(0).toLocalFile(), 0);
 }
 
 void ComicMainWindow::keyPressEvent(QKeyEvent *e)
 {
-        if ((e->key()>=Qt::Key_1) && (e->key()<=Qt::Key_9))
-        {
-                e->accept();
-                showJumpToPage(e->text());
-        }
-        else
-                QMainWindow::keyPressEvent(e);
+    if ((e->key() >= Qt::Key_1) && (e->key() <= Qt::Key_9)) {
+        e->accept();
+        showJumpToPage(e->text());
+    } else
+        QMainWindow::keyPressEvent(e);
 }
 
 void ComicMainWindow::closeEvent(QCloseEvent *e)
 {
-        return (!cfg->confirmExit() || confirmExit()) ? e->accept() : e->ignore();
+    return (!cfg->confirmExit() || confirmExit()) ? e->accept() : e->ignore();
 }
 
 bool ComicMainWindow::confirmExit()
 {
-        return QMessageBox::question(this, tr("Leave QComicBook?"), tr("Do you really want to quit QComicBook?"), QMessageBox::Yes, QMessageBox::No) == QMessageBox::Yes;
+    return QMessageBox::question(this, tr("Leave QComicBook?"),
+                                 tr("Do you really want to quit QComicBook?"), QMessageBox::Yes,
+                                 QMessageBox::No)
+            == QMessageBox::Yes;
 }
 
 void ComicMainWindow::thumbnailsWindowShown()
 {
-    if (sink)
-    {
+    if (sink) {
         int max = sink->numOfImages();
-        for (int i=0; i<max; i++)
-        {
-            if (!thumbswin->view()->isLoaded(i))
-            {
+        for (int i = 0; i < max; i++) {
+            if (!thumbswin->view()->isLoaded(i)) {
                 thumbnailLoader->request(i);
             }
         }
@@ -577,25 +594,19 @@ void ComicMainWindow::repairDockLayout()
     //
     // dock layouts saved by older versions may leave the page view almost
     // no room next to the thumbnails window; give the view its room back
-    if (thumbswin->isFloating())
-    {
+    if (thumbswin->isFloating()) {
         return;
     }
     const Qt::DockWidgetArea area = dockWidgetArea(thumbswin);
-    if (area == Qt::LeftDockWidgetArea || area == Qt::RightDockWidgetArea)
-    {
-        if (viewStack->width() < width() / 4)
-        {
+    if (area == Qt::LeftDockWidgetArea || area == Qt::RightDockWidgetArea) {
+        if (viewStack->width() < width() / 4) {
             _DEBUG << "thumbnails window too wide, resizing";
-            resizeDocks({thumbswin.data()}, {width() / 4}, Qt::Horizontal);
+            resizeDocks({ thumbswin.data() }, { width() / 4 }, Qt::Horizontal);
         }
-    }
-    else if (area == Qt::TopDockWidgetArea || area == Qt::BottomDockWidgetArea)
-    {
-        if (viewStack->height() < height() / 4)
-        {
+    } else if (area == Qt::TopDockWidgetArea || area == Qt::BottomDockWidgetArea) {
+        if (viewStack->height() < height() / 4) {
             _DEBUG << "thumbnails window too high, resizing";
-            resizeDocks({thumbswin.data()}, {height() / 4}, Qt::Vertical);
+            resizeDocks({ thumbswin.data() }, { height() / 4 }, Qt::Vertical);
         }
     }
 }
@@ -628,24 +639,16 @@ void ComicMainWindow::toggleJapaneseMode(bool f)
 void ComicMainWindow::setPageSize(QAction *action)
 {
     Size size;
-    
-    if (action == actionFitWidth)
-    {
+
+    if (action == actionFitWidth) {
         size = FitWidth;
-    }
-    else if (action == actionFitHeight)
-    {
+    } else if (action == actionFitHeight) {
         size = FitHeight;
-    }
-    else if (action == actionBestFit)
-    {
+    } else if (action == actionBestFit) {
         size = BestFit;
-    }
-    else if (action == actionWholePage)
-    {
+    } else if (action == actionWholePage) {
         size = WholePage;
-    }
-    else //actionOriginalSize
+    } else //actionOriginalSize
     {
         size = Original;
     }
@@ -655,25 +658,22 @@ void ComicMainWindow::setPageSize(QAction *action)
 
 void ComicMainWindow::setLensZoom(QAction *action)
 {
-	if (view)
-	{
-		view->setLensZoom(action->data().toDouble());
-	}	
+    if (view) {
+        view->setLensZoom(action->data().toDouble());
+    }
 }
 
 void ComicMainWindow::showLens(bool f)
 {
-	QAction *lzoom = zoomgrp->checkedAction();
-	if (view && lzoom)
-	{
-		view->showLens(f, lzoom->data().toDouble());
-	}
+    QAction *lzoom = zoomgrp->checkedAction();
+    if (view && lzoom) {
+        view->showLens(f, lzoom->data().toDouble());
+    }
 }
 
 void ComicMainWindow::reloadPage()
 {
-    if (sink)
-    {
+    if (sink) {
         jumpToPage(currpage, true);
     }
 }
@@ -681,18 +681,16 @@ void ComicMainWindow::reloadPage()
 void ComicMainWindow::updateCaption()
 {
     QString c = "QComicBook";
-    if (sink)
-    {
+    if (sink) {
         c += " - " + sink->getName();
     }
     setWindowTitle(c);
 }
 
-void ComicMainWindow::recentSelected(const QString &fname) 
+void ComicMainWindow::recentSelected(const QString &fname)
 {
     QFileInfo finfo(fname);
-    if (!finfo.exists())
-    {
+    if (!finfo.exists()) {
         menuRecentFiles->remove(fname);
     }
     open(fname, 0);
@@ -701,8 +699,7 @@ void ComicMainWindow::recentSelected(const QString &fname)
 void ComicMainWindow::pageLoaded(const Page &page)
 {
     _DEBUG << page.getNumber();
-    if (currpage == page.getNumber())
-    {
+    if (currpage == page.getNumber()) {
         statusbar->setImageInfo(&page);
     }
 }
@@ -710,8 +707,7 @@ void ComicMainWindow::pageLoaded(const Page &page)
 void ComicMainWindow::pageLoaded(const Page &page1, const Page &page2)
 {
     _DEBUG << page1.getNumber() << ", " << page2.getNumber();
-    if (currpage == page1.getNumber() || currpage == page2.getNumber())
-    {
+    if (currpage == page1.getNumber() || currpage == page2.getNumber()) {
         statusbar->setImageInfo(&page1, &page2);
     }
 }
@@ -719,156 +715,169 @@ void ComicMainWindow::pageLoaded(const Page &page1, const Page &page2)
 void ComicMainWindow::sinkReady(const QString &path)
 {
     _DEBUG;
-	statusbar->setShown(actionToggleStatusbar->isChecked() && !(isFullScreen() && cfg->fullScreenHideStatusbar())); //applies back user's statusbar&toolbar preferences
-	//toolbar->setShown(actiontoggleToolbar->isOn() && !(isFullScreen() && cfg->fullScreenHideToolbar()));
+    statusbar->setShown(
+            actionToggleStatusbar->isChecked()
+            && !(isFullScreen()
+                 && cfg->fullScreenHideStatusbar())); //applies back user's statusbar&toolbar preferences
+    //toolbar->setShown(actiontoggleToolbar->isOn() && !(isFullScreen() && cfg->fullScreenHideToolbar()));
 
-        menuRecentFiles->add(path);
+    menuRecentFiles->add(path);
 
-        enableComicBookActions(true);
-        updateCaption();
-        statusbar->setName(sink->getFullName());
+    enableComicBookActions(true);
+    updateCaption();
+    statusbar->setName(sink->getFullName());
 
-        view->setNumOfPages(sink->numOfImages()); //FIXME
-        thumbswin->view()->setPages(sink->numOfImages());
+    view->setNumOfPages(sink->numOfImages()); //FIXME
+    thumbswin->view()->setPages(sink->numOfImages());
 
-        //
-        // request thumbnails for all pages
-        if (thumbswin->isVisible())
-        {
-            thumbnailLoader->request(0, sink->numOfImages());
-        }
-        
-        jumpToPage(currpage, true);
+    //
+    // request thumbnails for all pages
+    if (thumbswin->isVisible()) {
+        thumbnailLoader->request(0, sink->numOfImages());
+    }
 
-	const bool hasdesc = (sink->getDescription().count() > 0);
-	actionShowInfo->setDisabled(!hasdesc);
+    jumpToPage(currpage, true);
 
-        if (hasdesc && cfg->autoInfo())
-                showInfo();
+    const bool hasdesc = (sink->getDescription().count() > 0);
+    actionShowInfo->setDisabled(!hasdesc);
+
+    if (hasdesc && cfg->autoInfo())
+        showInfo();
 }
 
 void ComicMainWindow::sinkError(int code)
 {
-	statusbar->setShown(actionToggleStatusbar->isChecked() && !(isFullScreen() && cfg->fullScreenHideStatusbar())); //applies back user's statusbar&toolbar preferences
-	//toolbar->setShown(actiontoggleToolbar->isOn() && !(isFullScreen() && cfg->fullScreenHideToolbar()));
+    statusbar->setShown(
+            actionToggleStatusbar->isChecked()
+            && !(isFullScreen()
+                 && cfg->fullScreenHideStatusbar())); //applies back user's statusbar&toolbar preferences
+    //toolbar->setShown(actiontoggleToolbar->isOn() && !(isFullScreen() && cfg->fullScreenHideToolbar()));
 
-        QString msg;
-        switch (code)
-        {
-                case SINKERR_EMPTY: msg = tr("no images found"); break;
-                case SINKERR_UNKNOWNFILE: msg = tr("unknown archive"); break;
-                case SINKERR_ACCESS: msg = tr("can't access directory"); break;
-                case SINKERR_NOTFOUND: msg = tr("file/directory not found"); break;
-                case SINKERR_NOTSUPPORTED: msg = tr("archive not supported"); break;
-                case SINKERR_ARCHEXIT: msg = tr("archive extractor exited with error"); break;
-                default: break;
-        }
-        QMessageBox::critical(this, tr("QComicBook error"), tr("Error opening comicbook") + ": " + msg, 
-                        QMessageBox::Ok, QMessageBox::NoButton);
-        closeSink();
+    QString msg;
+    switch (code) {
+    case SINKERR_EMPTY:
+        msg = tr("no images found");
+        break;
+    case SINKERR_UNKNOWNFILE:
+        msg = tr("unknown archive");
+        break;
+    case SINKERR_ACCESS:
+        msg = tr("can't access directory");
+        break;
+    case SINKERR_NOTFOUND:
+        msg = tr("file/directory not found");
+        break;
+    case SINKERR_NOTSUPPORTED:
+        msg = tr("archive not supported");
+        break;
+    case SINKERR_ARCHEXIT:
+        msg = tr("archive extractor exited with error");
+        break;
+    default:
+        break;
+    }
+    QMessageBox::critical(this, tr("QComicBook error"), tr("Error opening comicbook") + ": " + msg,
+                          QMessageBox::Ok, QMessageBox::NoButton);
+    closeSink();
 }
 
 void ComicMainWindow::browseDirectory()
 {
-        const QString dir = QFileDialog::getExistingDirectory(this, tr("Choose a directory"), lastdir);
-        if (!dir.isEmpty())
-                open(dir, 0);
+    const QString dir = QFileDialog::getExistingDirectory(this, tr("Choose a directory"), lastdir);
+    if (!dir.isEmpty())
+        open(dir, 0);
 }
 
 void ComicMainWindow::browseArchive()
 {
-    const QString file = QFileDialog::getOpenFileName(this, tr("Choose a file"), lastdir, "Archives (" + ArchiversConfiguration::instance().supportedOpenExtensions().join(" ") + " *.pdf);;All files (*)");
-        if (!file.isEmpty())
-                open(file, 0);
+    const QString file = QFileDialog::getOpenFileName(
+            this, tr("Choose a file"), lastdir,
+            "Archives (" + ArchiversConfiguration::instance().supportedOpenExtensions().join(" ")
+                    + " *.pdf);;All files (*)");
+    if (!file.isEmpty())
+        open(file, 0);
 }
 
 void ComicMainWindow::open(const QString &path, int page)
 {
-        const QFileInfo f(path);
-        const QString fullname = f.absoluteFilePath();
+    const QFileInfo f(path);
+    const QString fullname = f.absoluteFilePath();
 
-        if (sink && sink->getFullName() == fullname) //trying to open same dir?
-                return;
+    if (sink && sink->getFullName() == fullname) //trying to open same dir?
+        return;
 
-        lastdir = f.absolutePath();
-        currpage = page;
+    lastdir = f.absolutePath();
+    currpage = page;
 
-        closeSink();
+    closeSink();
 
-        sink = ImgSinkFactory::instance().createImgSink(path);
-	sink->setCacheSize(cfg->cacheSize()*1024*1024, cfg->cacheAutoAdjust());
+    sink = ImgSinkFactory::instance().createImgSink(path);
+    sink->setCacheSize(cfg->cacheSize() * 1024 * 1024, cfg->cacheAutoAdjust());
 
-        pageLoader->setSink(sink);
-        thumbnailLoader->setSink(sink);
-        thumbnailLoader->setUseCache(cfg->cacheThumbnails());
+    pageLoader->setSink(sink);
+    thumbnailLoader->setSink(sink);
+    thumbnailLoader->setUseCache(cfg->cacheThumbnails());
 
-        connect(sink.data(), SIGNAL(progress(int, int)), statusbar, SLOT(setProgress(int, int)));
+    connect(sink.data(), SIGNAL(progress(int, int)), statusbar, SLOT(setProgress(int, int)));
 
-        statusbar->setShown(true); //ensures status bar is visible when opening regardless of user settings
+    statusbar->setShown(
+            true); //ensures status bar is visible when opening regardless of user settings
 
-        int status = sink->open(fullname);
-	if (status)
-		sinkError(status);
-	else
-		sinkReady(fullname);
+    int status = sink->open(fullname);
+    if (status)
+        sinkError(status);
+    else
+        sinkReady(fullname);
 }
 
 void ComicMainWindow::openNext()
 {
-	if (sink && sink->supportsNext())
-        {
-		QString fname = sink->getNext();
-		if (!fname.isEmpty())
-			open(fname, 0);
-        }
+    if (sink && sink->supportsNext()) {
+        QString fname = sink->getNext();
+        if (!fname.isEmpty())
+            open(fname, 0);
+    }
 }
 
 void ComicMainWindow::openPrevious()
 {
-	if (sink && sink->supportsNext())
-        {
-		QString fname = sink->getPrevious();
-		if (!fname.isEmpty())
-                        open(fname, 0);
-        }
+    if (sink && sink->supportsNext()) {
+        QString fname = sink->getPrevious();
+        if (!fname.isEmpty())
+            open(fname, 0);
+    }
 }
 
 void ComicMainWindow::toggleFullScreen()
 {
-        if (isFullScreen())
-        {
-                exitFullscreen();
-        }
-        else
-        {
-	    applyFullscreenSettings();
-	    showFullScreen();
-        }
+    if (isFullScreen()) {
+        exitFullscreen();
+    } else {
+        applyFullscreenSettings();
+        showFullScreen();
+    }
 }
 
 void ComicMainWindow::exitFullscreen()
 {
-        if (isFullScreen())
-        {
-                menuBar()->show();
-                if (actionToggleStatusbar->isChecked())
-                        statusbar->show();
-		if (!toolBar->isVisible())
-		{
-		    toolBar->toggleViewAction()->setChecked(savedToolbarState);
-		    if (savedToolbarState)
-			toolBar->show();
-		}
-		showNormal();
+    if (isFullScreen()) {
+        menuBar()->show();
+        if (actionToggleStatusbar->isChecked())
+            statusbar->show();
+        if (!toolBar->isVisible()) {
+            toolBar->toggleViewAction()->setChecked(savedToolbarState);
+            if (savedToolbarState)
+                toolBar->show();
         }
+        showNormal();
+    }
 }
 
 void ComicMainWindow::nextPage()
 {
     _DEBUG;
     const int n(view->nextPage(currpage));
-    if (n >= 0)
-    {
+    if (n >= 0) {
         jumpToPage(n);
     }
 }
@@ -877,8 +886,7 @@ void ComicMainWindow::prevPage()
 {
     _DEBUG;
     const int n(view->previousPage(currpage));
-    if (n >= 0)
-    {
+    if (n >= 0) {
         jumpToPage(n);
     }
 }
@@ -897,8 +905,7 @@ void ComicMainWindow::nextFrame()
 
 void ComicMainWindow::prevPageBottom()
 {
-    if (currpage > 0)
-    {
+    if (currpage > 0) {
         jumpToPage(view->previousPage(currpage));
         view->scrollToBottom();
     }
@@ -906,20 +913,19 @@ void ComicMainWindow::prevPageBottom()
 
 void ComicMainWindow::firstPage()
 {
-        jumpToPage(0);
+    jumpToPage(0);
 }
 
 void ComicMainWindow::lastPage()
 {
-    if (sink)
-    {
+    if (sink) {
         jumpToPage(sink->numOfImages() - 1);
     }
 }
 
 void ComicMainWindow::forwardPages()
 {
-    jumpToPage(currpage + 5 );
+    jumpToPage(currpage + 5);
 }
 
 void ComicMainWindow::backwardPages()
@@ -930,27 +936,22 @@ void ComicMainWindow::backwardPages()
 void ComicMainWindow::jumpToPage(int n, bool force)
 {
     _DEBUG;
-	if (!sink)
-        {
-		return;
-        }
-        if (n >= sink->numOfImages())
-        {
-                n = sink->numOfImages()-1;
-        }
-        if (n < 0)
-        {
-                n = 0;
-        }
+    if (!sink) {
+        return;
+    }
+    if (n >= sink->numOfImages()) {
+        n = sink->numOfImages() - 1;
+    }
+    if (n < 0) {
+        n = 0;
+    }
 
-        if (!actionTogglePreserveRotation->isChecked())
-        {
-            view->properties().setAngle(None, false);
-        }
-        if ((n != currpage) || force)
-        {
-            view->gotoPage(n);
-        }
+    if (!actionTogglePreserveRotation->isChecked()) {
+        view->properties().setAngle(None, false);
+    }
+    if ((n != currpage) || force) {
+        view->gotoPage(n);
+    }
 }
 
 void ComicMainWindow::currentPageChanged(int n)
@@ -958,29 +959,24 @@ void ComicMainWindow::currentPageChanged(int n)
     _DEBUG << n;
 
     currpage = n;
-    const QString page = tr("Page") + " " + QString::number(n + 1) + "/" + QString::number(sink->numOfImages());
+    const QString page =
+            tr("Page") + " " + QString::number(n + 1) + "/" + QString::number(sink->numOfImages());
     pageinfo->setText(page);
     statusbar->setPage(n + 1, sink->numOfImages());
 
     //
     // enable or disable next/prev/backward/forward page actions if first/last page shown
-    if (sink == NULL || view->nextPage(n) < 0)
-    {
+    if (sink == NULL || view->nextPage(n) < 0) {
         actionNextPage->setDisabled(true);
         actionForwardPage->setDisabled(true);
-    }
-    else
-    {
+    } else {
         actionNextPage->setDisabled(false);
         actionForwardPage->setDisabled(false);
     }
-    if (sink == NULL || view->previousPage(n) < 0)
-    {
+    if (sink == NULL || view->previousPage(n) < 0) {
         actionPreviousPage->setDisabled(true);
         actionBackwardPage->setDisabled(true);
-    }
-    else
-    {
+    } else {
         actionPreviousPage->setDisabled(false);
         actionBackwardPage->setDisabled(false);
     }
@@ -990,11 +986,10 @@ void ComicMainWindow::currentPageChanged(int n)
 
 void ComicMainWindow::showInfo()
 {
-        if (sink)
-        {
-                ComicBookInfo *i = new ComicBookInfo(this, *sink, cfg->infoFont());
-                i->show();
-        }
+    if (sink) {
+        ComicBookInfo *i = new ComicBookInfo(this, *sink, cfg->infoFont());
+        i->show();
+    }
 }
 
 void ComicMainWindow::showSysInfo()
@@ -1005,35 +1000,40 @@ void ComicMainWindow::showSysInfo()
 
 void ComicMainWindow::showAbout()
 {
-        AboutDialog *win = new AboutDialog(this, "About QComicBook",
-                        "QComicBook " VERSION " - comic book viewer<br>"
-                        "Copyright (C) 2005-2016 Pawel Stolowski, 2026 Valerio Perticone<br>"
-                        "Released under the GNU General Public License version 2<br><br>"
-                        "Original project: <a href=\"https://github.com/stolowski/QComicBook\">https://github.com/stolowski/QComicBook</a><br>"
-                        "Current project: <a href=\"https://github.com/valepert/QComicBook\">https://github.com/valepert/QComicBook</a>", QPixmap(":/images/qcomicbook-splash.png"));
-        win->show();
+    AboutDialog *win =
+            new AboutDialog(this, "About QComicBook",
+                            "QComicBook " VERSION " - comic book viewer<br>"
+                            "Copyright (C) 2005-2016 Pawel Stolowski, 2026 Valerio Perticone<br>"
+                            "Released under the GNU General Public License version 2<br><br>"
+                            "Original project: <a "
+                            "href=\"https://github.com/stolowski/QComicBook\">https://github.com/"
+                            "stolowski/QComicBook</a><br>"
+                            "Current project: <a "
+                            "href=\"https://github.com/valepert/QComicBook\">https://github.com/"
+                            "valepert/QComicBook</a>",
+                            QPixmap(":/images/qcomicbook-splash.png"));
+    win->show();
 }
 
 void ComicMainWindow::showConfigDialog()
 {
-        ComicBookCfgDialog *d = new ComicBookCfgDialog(this, cfg);
-        connect(d, SIGNAL(displaySettingsChanged()), this, SLOT(reconfigureDisplay()));
-        d->show();
+    ComicBookCfgDialog *d = new ComicBookCfgDialog(this, cfg);
+    connect(d, SIGNAL(displaySettingsChanged()), this, SLOT(reconfigureDisplay()));
+    d->show();
 }
 
 void ComicMainWindow::showJumpToPage(const QString &number)
 {
-        if (sink)
-        {
-                GoToPageWidget win(this, number.toInt(), sink->numOfImages());
-                connect(&win, SIGNAL(pageSelected(int)), this, SLOT(jumpToPage(int)));
-                win.exec();
-        }
+    if (sink) {
+        GoToPageWidget win(this, number.toInt(), sink->numOfImages());
+        connect(&win, SIGNAL(pageSelected(int)), this, SLOT(jumpToPage(int)));
+        win.exec();
+    }
 }
-			
+
 void ComicMainWindow::showAboutQt()
 {
-	QApplication::aboutQt();	
+    QApplication::aboutQt();
 }
 
 void ComicMainWindow::closeSink()
@@ -1042,9 +1042,8 @@ void ComicMainWindow::closeSink()
 
     enableComicBookActions(false);
 
-    if (sink)
-    {
-	frameDetect->clear();
+    if (sink) {
+        frameDetect->clear();
         pageLoader->cancelAll();
         pageLoader->setSink();
         thumbnailLoader->cancelAll();
@@ -1061,62 +1060,63 @@ void ComicMainWindow::setBookmark()
 {
     _DEBUG;
 
-        if (sink)
-                bookmarks->set(sink->getFullName(), currpage);
+    if (sink)
+        bookmarks->set(sink->getFullName(), currpage);
 }
 
 void ComicMainWindow::removeBookmark()
 {
     _DEBUG;
-        if (sink && bookmarks->exists(sink->getFullName()) && QMessageBox::question(this, tr("Removing bookmark"),
-                                tr("Do you really want to remove bookmark\nfor this comic book?"),
-                                QMessageBox::Yes, QMessageBox::No) == QMessageBox::Yes)
-                bookmarks->remove(sink->getFullName());
+    if (sink && bookmarks->exists(sink->getFullName())
+        && QMessageBox::question(this, tr("Removing bookmark"),
+                                 tr("Do you really want to remove bookmark\nfor this comic book?"),
+                                 QMessageBox::Yes, QMessageBox::No)
+                == QMessageBox::Yes)
+        bookmarks->remove(sink->getFullName());
 }
 
 void ComicMainWindow::openBookmarksManager()
 {
-        BookmarkManager *win = new BookmarkManager(this, bookmarks);
-        win->show();
+    BookmarkManager *win = new BookmarkManager(this, bookmarks);
+    win->show();
 }
 
 void ComicMainWindow::savePageAs()
 {
-	if (sink && (sink->numOfImages() > 0))
-	{
-		const QString msg = tr("Save image as");
-		int cnt = view->visiblePages();
-		for (int i = 0; i<cnt; i++)
-		{
-			QString tmpmsg(msg);
-			if (cnt > 1)
-                        {
-				tmpmsg += " (" + tr("page") + " " + QString::number(currpage + i + 1) + ")";
-                        }
-			QString fname = QFileDialog::getSaveFileName(this, tmpmsg, QString(), "Images (*.jpg *.png)");
-			if (fname.isEmpty())
-                        {
-                            break;
-                        }
-                        int result;
-                        const Page img = sink->getImage(currpage + i, result);
-                        if (result != 0 || !img.getImage().save(fname)) //TODO: overwrite and default format (jpeg)
-                        {
-                            QMessageBox::critical(this, tr("QComicBook error"), tr("Error saving image"), QMessageBox::Ok, QMessageBox::NoButton);
-                            break; //do not attempt to save second image
-                        }
-		}
-	}
+    if (sink && (sink->numOfImages() > 0)) {
+        const QString msg = tr("Save image as");
+        int cnt = view->visiblePages();
+        for (int i = 0; i < cnt; i++) {
+            QString tmpmsg(msg);
+            if (cnt > 1) {
+                tmpmsg += " (" + tr("page") + " " + QString::number(currpage + i + 1) + ")";
+            }
+            QString fname =
+                    QFileDialog::getSaveFileName(this, tmpmsg, QString(), "Images (*.jpg *.png)");
+            if (fname.isEmpty()) {
+                break;
+            }
+            int result;
+            const Page img = sink->getImage(currpage + i, result);
+            if (result != 0
+                || !img.getImage().save(fname)) //TODO: overwrite and default format (jpeg)
+            {
+                QMessageBox::critical(this, tr("QComicBook error"), tr("Error saving image"),
+                                      QMessageBox::Ok, QMessageBox::NoButton);
+                break; //do not attempt to save second image
+            }
+        }
+    }
 }
 
 void ComicMainWindow::openPrintDialog()
 {
     QPrintDialog printdlg(printer.data(), this);
     printdlg.setMinMax(1, sink->numOfImages());
-    if (printdlg.exec() == QDialog::Accepted)
-    {
+    if (printdlg.exec() == QDialog::Accepted) {
         PrintProgressDialog *progressdlg = new PrintProgressDialog(this);
-        printThread = new PrinterThread(sink, printer, printdlg.printRange(), printdlg.fromPage(), printdlg.toPage());
+        printThread = new PrinterThread(sink, printer, printdlg.printRange(), printdlg.fromPage(),
+                                        printdlg.toPage());
         connect(printThread, SIGNAL(printing(int)), progressdlg, SLOT(setPage(int)));
         connect(printThread, SIGNAL(finished()), progressdlg, SLOT(close()));
         connect(printThread, SIGNAL(finished()), this, SLOT(printingFinished()));
@@ -1126,51 +1126,46 @@ void ComicMainWindow::openPrintDialog()
     }
 }
 
-void ComicMainWindow::bookmarkSelected(QAction *action) 
+void ComicMainWindow::bookmarkSelected(QAction *action)
 {
     _DEBUG;
 
-        Bookmark b;
-        if (bookmarks->get(action, b))
-        {
-                if (b.getName() != QString())
-                {
-                        QString fname = b.getName();
-                        if (sink && fname == sink->getFullName()) //is this comicbook already opened?
-                        {
-                                jumpToPage(b.getPage(), true); //if so, just jump to bookmarked page
-                                return;
-                        }
+    Bookmark b;
+    if (bookmarks->get(action, b)) {
+        if (b.getName() != QString()) {
+            QString fname = b.getName();
+            if (sink && fname == sink->getFullName()) //is this comicbook already opened?
+            {
+                jumpToPage(b.getPage(), true); //if so, just jump to bookmarked page
+                return;
+            }
 
-                        QFileInfo finfo(fname);
-                        if (!finfo.exists())
-                        {
-                                if (QMessageBox::question(this, tr("Comic book not found"),
-                                                        tr("Selected bookmark points to\nnon-existing comic book\nDo you want to remove it?"),
-                                                        QMessageBox::Yes, QMessageBox::No) == QMessageBox::Yes)
-                                        bookmarks->remove(action);
-                                return;
-                        }
-                        open(fname, b.getPage());
-                }
+            QFileInfo finfo(fname);
+            if (!finfo.exists()) {
+                if (QMessageBox::question(this, tr("Comic book not found"),
+                                          tr("Selected bookmark points to\nnon-existing comic "
+                                             "book\nDo you want to remove it?"),
+                                          QMessageBox::Yes, QMessageBox::No)
+                    == QMessageBox::Yes)
+                    bookmarks->remove(action);
+                return;
+            }
+            open(fname, b.getPage());
         }
+    }
 }
-			
+
 void ComicMainWindow::changeViewType(QAction *action)
 {
     _DEBUG;
 
-    if (action == actionContinuousView)
+    if (action == actionContinuousView) {
+        cfg->viewType(Continuous);
+    } else if (action == actionSimpleView) {
+        cfg->viewType(Simple);
+    } else // actionFrameView
     {
-	cfg->viewType(Continuous);
-    }
-    else if (action == actionSimpleView)
-    {
-	cfg->viewType(Simple);
-    }
-    else // actionFrameView
-    {
-	cfg->viewType(Frame);
+        cfg->viewType(Frame);
     }
     setupComicImageView();
 }
@@ -1179,14 +1174,14 @@ void ComicMainWindow::saveSettings()
 {
     _DEBUG;
 
-        cfg->saveGeometry(this);
-        cfg->saveDockLayout(this);
-        cfg->lastDir(lastdir);
-        cfg->recentlyOpened(menuRecentFiles->get());
-        
-        cfg->showStatusbar(actionToggleStatusbar->isChecked());
+    cfg->saveGeometry(this);
+    cfg->saveDockLayout(this);
+    cfg->lastDir(lastdir);
+    cfg->recentlyOpened(menuRecentFiles->get());
 
-        bookmarks->save();        
+    cfg->showStatusbar(actionToggleStatusbar->isChecked());
+
+    bookmarks->save();
 }
 
 void ComicMainWindow::reconfigureDisplay()

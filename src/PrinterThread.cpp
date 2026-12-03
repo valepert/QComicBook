@@ -18,17 +18,17 @@
 
 using namespace QComicBook;
 
-PrinterThread::PrinterThread(QSharedPointer<ImgSink> sink, QSharedPointer<QPrinter> printer, QAbstractPrintDialog::PrintRange range, int from, int to)
-    : QThread()
-    , m_abort(false)
-    , m_printer(printer)
-    , m_sink(sink)
-    , m_range(range)
-    , m_from(from)
-    , m_to(to)
+PrinterThread::PrinterThread(QSharedPointer<ImgSink> sink, QSharedPointer<QPrinter> printer,
+                             QAbstractPrintDialog::PrintRange range, int from, int to)
+    : QThread(),
+      m_abort(false),
+      m_printer(printer),
+      m_sink(sink),
+      m_range(range),
+      m_from(from),
+      m_to(to)
 {
-    if (range == QAbstractPrintDialog::AllPages)
-    {
+    if (range == QAbstractPrintDialog::AllPages) {
         m_from = 1;
         m_to = sink->numOfImages();
     }
@@ -36,7 +36,7 @@ PrinterThread::PrinterThread(QSharedPointer<ImgSink> sink, QSharedPointer<QPrint
 
 PrinterThread::~PrinterThread()
 {
-	m_printer.clear();
+    m_printer.clear();
 }
 
 void PrinterThread::run()
@@ -46,13 +46,11 @@ void PrinterThread::run()
     painter.begin(m_printer.data());
     QRectF pageRect(m_printer->pageRect(QPrinter::DevicePixel));
 
-    for (int i=m_from-1; i<m_to; i++)
-    {
+    for (int i = m_from - 1; i < m_to; i++) {
         m_printMtx.lock();
         volatile bool f(m_abort);
         m_printMtx.unlock();
-        if (f)
-        {
+        if (f) {
             m_printer->abort();
             break;
         }
@@ -61,8 +59,7 @@ void PrinterThread::run()
         // TODO check result
         emit printing(i);
         painter.drawImage(pageRect, page.getImage());
-        if (i != m_to-1)
-        {
+        if (i != m_to - 1) {
             m_printer->newPage();
         }
     }

@@ -16,55 +16,49 @@
 
 using namespace QComicBook;
 
-Bookmark::Bookmark()
+Bookmark::Bookmark() { }
+
+Bookmark::Bookmark(const QString &cbname, int cbpage) : name(cbname), page(cbpage), id(NULL) { }
+
+Bookmark::~Bookmark() { }
+
+const QString &Bookmark::getName() const
 {
+    return name;
 }
 
-Bookmark::Bookmark(const QString &cbname, int cbpage): name(cbname), page(cbpage), id(NULL)
+int Bookmark::getPage() const
 {
+    return page;
 }
 
-Bookmark::~Bookmark()
+QAction *Bookmark::getId() const
 {
-}
-		
-const QString& Bookmark::getName() const
-{ 
-	return name;
-}
-
-int Bookmark::getPage() const 
-{
-	return page; 
-}
-
-QAction* Bookmark::getId() const
-{
-	return id; 
+    return id;
 }
 
 void Bookmark::setName(const QString &cbname)
 {
-	name = cbname; 
+    name = cbname;
 }
 
 void Bookmark::setPage(int cbpage)
 {
-	page = cbpage;
+    page = cbpage;
 }
 
 void Bookmark::setId(QAction *n)
 {
-	id = n;
+    id = n;
 }
 
 bool Bookmark::isValid()
 {
-	QFileInfo inf(name); return inf.exists();
+    QFileInfo inf(name);
+    return inf.exists();
 }
 
 QString Bookmark::menuItemName()
 {
-	return name + " [" + QString::number(page + 1) + "]";
+    return name + " [" + QString::number(page + 1) + "]";
 }
-

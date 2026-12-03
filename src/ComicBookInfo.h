@@ -19,28 +19,26 @@
 #include <QStringList>
 class QTabWidget;
 
-namespace QComicBook
+namespace QComicBook {
+class ImgSink;
+
+class ComicBookInfo : public QDialog
 {
-	class ImgSink;
-	
-	class ComicBookInfo: public QDialog
-	{
-	    Q_OBJECT
+    Q_OBJECT
 
-		private:
-			QTabWidget *tabs;
+private:
+    QTabWidget *tabs;
 
-		protected:
-			QFont font;
+protected:
+    QFont font;
 
-			void setupGeneralTab(ImgSink &sink);
-			void setupDescriptionTabs(const ImgSink &sink);
+    void setupGeneralTab(ImgSink &sink);
+    void setupDescriptionTabs(const ImgSink &sink);
 
-		public:
-			ComicBookInfo(QWidget *parent, ImgSink &sink, const QFont& f);
-			virtual ~ComicBookInfo();
-	};
-}
+public:
+    ComicBookInfo(QWidget *parent, ImgSink &sink, const QFont &f);
+    virtual ~ComicBookInfo();
+};
+} // namespace QComicBook
 
 #endif
-

@@ -14,8 +14,7 @@
 
 using namespace QComicBook;
 
-PrintProgressDialog::PrintProgressDialog(QWidget *parent)
-    : QDialog(parent)
+PrintProgressDialog::PrintProgressDialog(QWidget *parent) : QDialog(parent)
 {
     setupUi(this);
     setAttribute(Qt::WA_DeleteOnClose);

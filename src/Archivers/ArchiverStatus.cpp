@@ -14,29 +14,23 @@
 
 using namespace QComicBook;
 
-ArchiverStatus::ArchiverStatus(bool supported, const QString &name, const QStringList &extensions, const QString &exec1, const QString &exec2)
-    : m_name(name),
-      m_extensions(extensions),
-      m_supported(supported)
+ArchiverStatus::ArchiverStatus(bool supported, const QString &name, const QStringList &extensions,
+                               const QString &exec1, const QString &exec2)
+    : m_name(name), m_extensions(extensions), m_supported(supported)
 {
     m_executables.append(exec1);
-    if (exec2 != QString())
-    {
+    if (exec2 != QString()) {
         m_executables.append(exec2);
     }
 }
 
-ArchiverStatus::ArchiverStatus(bool supported, const QString &name, const QStringList &extensions, const QStringList &execlist)
-    : m_name(name),
-      m_executables(execlist),
-      m_extensions(extensions),
-      m_supported(supported)
+ArchiverStatus::ArchiverStatus(bool supported, const QString &name, const QStringList &extensions,
+                               const QStringList &execlist)
+    : m_name(name), m_executables(execlist), m_extensions(extensions), m_supported(supported)
 {
 }
 
-ArchiverStatus::~ArchiverStatus()
-{
-}
+ArchiverStatus::~ArchiverStatus() { }
 
 bool ArchiverStatus::isSupported() const
 {

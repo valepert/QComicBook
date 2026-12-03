@@ -19,7 +19,8 @@
 
 using namespace QComicBook;
 
-ComicBookCfgDialog::ComicBookCfgDialog(QWidget *parent, ComicBookSettings *cfg): QDialog(parent), cfg(cfg)
+ComicBookCfgDialog::ComicBookCfgDialog(QWidget *parent, ComicBookSettings *cfg)
+    : QDialog(parent), cfg(cfg)
 {
     setupUi(this);
 
@@ -35,7 +36,7 @@ ComicBookCfgDialog::ComicBookCfgDialog(QWidget *parent, ComicBookSettings *cfg):
     //
     // background color
     pb_color->setColor(cfg->background());
-    
+
     connect(pb_color, SIGNAL(clicked()), this, SLOT(showBackgroundDialog()));
 
     cb_hidetoolbar->setChecked(cfg->fullScreenHideToolbar());
@@ -58,67 +59,64 @@ ComicBookCfgDialog::ComicBookCfgDialog(QWidget *parent, ComicBookSettings *cfg):
     connect(b_browsetemp, SIGNAL(clicked()), this, SLOT(showTempDirDialog()));
 }
 
-ComicBookCfgDialog::~ComicBookCfgDialog()
-{
-}
+ComicBookCfgDialog::~ComicBookCfgDialog() { }
 
 void ComicBookCfgDialog::accept()
 {
-	//
-	// display
-	cfg->background(pb_color->getColor());
-	cfg->fullScreenHideMenu(cb_hidemenu->isChecked());
-	cfg->fullScreenHideStatusbar(cb_hidestatus->isChecked());
-	cfg->fullScreenHideToolbar(cb_hidetoolbar->isChecked());
-	cfg->smallCursor(cb_smallcursor->isChecked());
-	cfg->embedPageNumbers(cb_embedpagenumbers->isChecked());
-	cfg->smoothScaling(cb_smoothscaling->isChecked());
-	cfg->infoFont(font);
+    //
+    // display
+    cfg->background(pb_color->getColor());
+    cfg->fullScreenHideMenu(cb_hidemenu->isChecked());
+    cfg->fullScreenHideStatusbar(cb_hidestatus->isChecked());
+    cfg->fullScreenHideToolbar(cb_hidetoolbar->isChecked());
+    cfg->smallCursor(cb_smallcursor->isChecked());
+    cfg->embedPageNumbers(cb_embedpagenumbers->isChecked());
+    cfg->smoothScaling(cb_smoothscaling->isChecked());
+    cfg->infoFont(font);
 
-	//
-	// misc
-	cfg->cacheSize(sb_cachesize->value());
-	cfg->cacheAutoAdjust(cb_cacheadjust->isChecked());
-	cfg->preloadPages(cb_preload->isChecked());
-	cfg->cacheThumbnails(cb_thumbs->isChecked());
-	cfg->thumbnailsAge(sb_thumbsage->value());
-	cfg->autoInfo(cb_autoinfo->isChecked());
-	cfg->showSplash(cb_splash->isChecked());
-	cfg->confirmExit(cb_confirmexit->isChecked());
-        cfg->tmpDir(le_tempdir->text());
+    //
+    // misc
+    cfg->cacheSize(sb_cachesize->value());
+    cfg->cacheAutoAdjust(cb_cacheadjust->isChecked());
+    cfg->preloadPages(cb_preload->isChecked());
+    cfg->cacheThumbnails(cb_thumbs->isChecked());
+    cfg->thumbnailsAge(sb_thumbsage->value());
+    cfg->autoInfo(cb_autoinfo->isChecked());
+    cfg->showSplash(cb_splash->isChecked());
+    cfg->confirmExit(cb_confirmexit->isChecked());
+    cfg->tmpDir(le_tempdir->text());
 
-        emit displaySettingsChanged(); //FIXME only if needed
-	QDialog::accept();
+    emit displaySettingsChanged(); //FIXME only if needed
+    QDialog::accept();
 }
 
 void ComicBookCfgDialog::updateFontPreview()
 {
-	fontname->setText(font.family() + ", " + QString::number(font.pointSize()));
-	fontname->setFont(font);
+    fontname->setText(font.family() + ", " + QString::number(font.pointSize()));
+    fontname->setFont(font);
 }
 
 void ComicBookCfgDialog::showBackgroundDialog()
 {
-	QColor c = QColorDialog::getColor(cfg->background(), this);
-	if (c.isValid())
-	{
-		pb_color->setColor(c);
-	}
+    QColor c = QColorDialog::getColor(cfg->background(), this);
+    if (c.isValid()) {
+        pb_color->setColor(c);
+    }
 }
 
 void ComicBookCfgDialog::showFontDialog()
 {
-	bool ok;
-	font = QFontDialog::getFont(&ok, font, this);
-	if (ok)
-		updateFontPreview();
+    bool ok;
+    font = QFontDialog::getFont(&ok, font, this);
+    if (ok)
+        updateFontPreview();
 }
 
 void ComicBookCfgDialog::showTempDirDialog()
 {
-    QString dir(QFileDialog::getExistingDirectory(this, tr("Choose temporary directory"), le_tempdir->text()));
-    if (!(dir.isNull() || dir.isEmpty()))
-    {
+    QString dir(QFileDialog::getExistingDirectory(this, tr("Choose temporary directory"),
+                                                  le_tempdir->text()));
+    if (!(dir.isNull() || dir.isEmpty())) {
         le_tempdir->setText(dir);
     }
 }

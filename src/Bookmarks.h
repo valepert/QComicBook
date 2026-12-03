@@ -23,31 +23,29 @@
 
 class QMenu;
 
-namespace QComicBook
+namespace QComicBook {
+class Bookmarks
 {
-	class Bookmarks
-	{
-		private:
-			QList<Bookmark *> blist; //!<pointers to bookmark objects
-			QMap<QAction *, Bookmark *> bmap; //!<for fast action->bookmark lookup
-			QMenu *bmenu; //!<popup menu containing bookmarks
-			bool changed; //!<flag indicator to decide if bookmarks should be saved
-			QString fname; //!<bookmarks file
+private:
+    QList<Bookmark *> blist; //!<pointers to bookmark objects
+    QMap<QAction *, Bookmark *> bmap; //!<for fast action->bookmark lookup
+    QMenu *bmenu; //!<popup menu containing bookmarks
+    bool changed; //!<flag indicator to decide if bookmarks should be saved
+    QString fname; //!<bookmarks file
 
-		public:
-			Bookmarks(QMenu *menu);
-			~Bookmarks();
-			bool load();
-			bool save();
+public:
+    Bookmarks(QMenu *menu);
+    ~Bookmarks();
+    bool load();
+    bool save();
 
-			void set(const QString &cbname, int page);
-			bool remove(const QString &cbname);
-			bool remove(QAction *action);
-			bool get(QAction *action, Bookmark &b);
-			QList<Bookmark> get() const;
-			bool exists(const QString &cbname);
-	};
-}
+    void set(const QString &cbname, int page);
+    bool remove(const QString &cbname);
+    bool remove(QAction *action);
+    bool get(QAction *action, Bookmark &b);
+    QList<Bookmark> get() const;
+    bool exists(const QString &cbname);
+};
+} // namespace QComicBook
 
 #endif
-

@@ -16,25 +16,24 @@
 #include <QVector>
 #include <ComicFrame.h>
 
-namespace QComicBook
+namespace QComicBook {
+class ComicFrameList
 {
-	class ComicFrameList
-	{
-		public:
-			ComicFrameList(int page=-1, int width=0, int height=0);
-			virtual ~ComicFrameList();
+public:
+    ComicFrameList(int page = -1, int width = 0, int height = 0);
+    virtual ~ComicFrameList();
 
-			void append(const ComicFrame &f);
-			void sort(bool manga=false);
-			const ComicFrame& operator[](int idx);
-			int count() const { return m_frames.count(); }
-			int pageNumber() const { return m_page; }
+    void append(const ComicFrame &f);
+    void sort(bool manga = false);
+    const ComicFrame &operator[](int idx);
+    int count() const { return m_frames.count(); }
+    int pageNumber() const { return m_page; }
 
-		private:
-			int m_page;
-			int m_pageHeight;
-			QVector<ComicFrame> m_frames;
-	};
-}
+private:
+    int m_page;
+    int m_pageHeight;
+    QVector<ComicFrame> m_frames;
+};
+} // namespace QComicBook
 
 #endif

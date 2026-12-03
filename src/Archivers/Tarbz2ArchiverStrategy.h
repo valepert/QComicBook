@@ -15,16 +15,15 @@
 
 #include "ArchiverStrategy.h"
 
-namespace QComicBook
+namespace QComicBook {
+class Tarbz2ArchiverStrategy : public ArchiverStrategy
 {
-    class Tarbz2ArchiverStrategy: public ArchiverStrategy
-    {
-    public:
-        Tarbz2ArchiverStrategy();
-        virtual ~Tarbz2ArchiverStrategy();
+public:
+    Tarbz2ArchiverStrategy();
+    virtual ~Tarbz2ArchiverStrategy();
 
-        virtual void configure();
-    };
-}
+    virtual void configure();
+};
+} // namespace QComicBook
 
 #endif

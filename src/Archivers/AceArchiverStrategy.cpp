@@ -21,9 +21,7 @@ AceArchiverStrategy::AceArchiverStrategy()
 {
 }
 
-AceArchiverStrategy::~AceArchiverStrategy()
-{
-}
+AceArchiverStrategy::~AceArchiverStrategy() { }
 
 void AceArchiverStrategy::configure()
 {
@@ -31,8 +29,7 @@ void AceArchiverStrategy::configure()
     addExtension(".cba");
     setExecutables("unace");
 
-    if (which("unace") != QString())
-    {
+    if (which("unace") != QString()) {
         setExtractArguments("unace x -y -c- @F");
         setListArguments("unace l -y -c- @F");
         setSupported();

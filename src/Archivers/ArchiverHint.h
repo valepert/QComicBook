@@ -15,30 +15,23 @@
 
 #include <QString>
 
-namespace QComicBook
+namespace QComicBook {
+class ArchiverHint
 {
-    class ArchiverHint
-    {
-    public:
-        enum Severity { Info, Warning, Error };
+public:
+    enum Severity { Info, Warning, Error };
 
-        ArchiverHint(const QString &message, Severity severity=Info);
-        ~ArchiverHint();
+    ArchiverHint(const QString &message, Severity severity = Info);
+    ~ArchiverHint();
 
-        Severity getSeverity() const
-        {
-            return sev;
-        }
+    Severity getSeverity() const { return sev; }
 
-        QString getMessage() const
-        {
-            return msg;
-        }
+    QString getMessage() const { return msg; }
 
-    private:
-        QString msg;
-        Severity sev;
-    };
-}
+private:
+    QString msg;
+    Severity sev;
+};
+} // namespace QComicBook
 
 #endif

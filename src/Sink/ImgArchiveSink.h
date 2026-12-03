@@ -24,54 +24,53 @@
 
 class QImage;
 
-namespace QComicBook
+namespace QComicBook {
+//! Comic book archive sink.
+/*! Allows opening different kind of archives containing image files. */
+class ImgArchiveSink : public ImgDirSink
 {
-	//! Comic book archive sink.
-	/*! Allows opening different kind of archives containing image files. */
-	class ImgArchiveSink: public ImgDirSink
-	{
-		Q_OBJECT
+    Q_OBJECT
 
-		protected:
-			QProcess *pext; ///< extracting process
-			QProcess *pinf; ///< file list extracing process
-			QString archivename; ///< archive file name, without path
-			QString archivepath; ///< full path, including archive name
-			QString tmppath; ///< path to extracted archive
-			QStringList archfiles; ///< list of archive files
-			QStringList archdirs; ///< list of archive dirs
-			int filesnum; ///< number of files gathered from parsing archiver output, used for progress bar
-			int extcnt; ///< extracted files counter for progress bar
+protected:
+    QProcess *pext; ///< extracting process
+    QProcess *pinf; ///< file list extracing process
+    QString archivename; ///< archive file name, without path
+    QString archivepath; ///< full path, including archive name
+    QString tmppath; ///< path to extracted archive
+    QStringList archfiles; ///< list of archive files
+    QStringList archdirs; ///< list of archive dirs
+    int filesnum; ///< number of files gathered from parsing archiver output, used for progress bar
+    int extcnt; ///< extracted files counter for progress bar
 
-			static int waitForFinished(QProcess *p);
-			int extract(const QString &filename, const QString &destdir, QStringList extargs, QStringList infargs);
-			void init();
-			virtual void doCleanup();
-			
-			virtual bool fileHandler(const QFileInfo &finfo);
+    static int waitForFinished(QProcess *p);
+    int extract(const QString &filename, const QString &destdir, QStringList extargs,
+                QStringList infargs);
+    void init();
+    virtual void doCleanup();
 
-		protected slots:
-			void extractExited(int code, QProcess::ExitStatus exitStatus);
-			void extractStdoutReady();
-			void infoStdoutReady();
-			void infoExited(int code, QProcess::ExitStatus exitStatus);
+    virtual bool fileHandler(const QFileInfo &finfo);
 
-		public:
-			ImgArchiveSink();
-			ImgArchiveSink(const QString &path);
-			ImgArchiveSink(const ImgDirSink &sink);
-			virtual ~ImgArchiveSink();
+protected slots:
+    void extractExited(int code, QProcess::ExitStatus exitStatus);
+    void extractStdoutReady();
+    void infoStdoutReady();
+    void infoExited(int code, QProcess::ExitStatus exitStatus);
 
-			virtual int open(const QString &path);
-			virtual void close();
+public:
+    ImgArchiveSink();
+    ImgArchiveSink(const QString &path);
+    ImgArchiveSink(const ImgDirSink &sink);
+    virtual ~ImgArchiveSink();
 
-			virtual bool supportsNext() const;
-			virtual QString getNext() const;
-			virtual QString getPrevious() const;
+    virtual int open(const QString &path);
+    virtual void close();
 
-			static QString makeTempDir(const QString &parent = QDir::tempPath());
-	};
-}
+    virtual bool supportsNext() const;
+    virtual QString getNext() const;
+    virtual QString getPrevious() const;
+
+    static QString makeTempDir(const QString &parent = QDir::tempPath());
+};
+} // namespace QComicBook
 
 #endif
-

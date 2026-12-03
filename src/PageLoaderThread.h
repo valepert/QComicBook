@@ -17,27 +17,25 @@
 
 #include "LoaderThreadBase.h"
 
-namespace QComicBook
-{
-    class Page;
+namespace QComicBook {
+class Page;
 
-    //! Thread-based image loader.
-    class PageLoaderThread: public LoaderThreadBase
-    {
-        Q_OBJECT
-            
-        signals:
-            void pageLoaded(const Page &);
-            void pageLoaded(const Page &, const Page &);
-        
-        public:
-            PageLoaderThread();
-            virtual ~PageLoaderThread();
-        
-        protected:
-            virtual bool process(const LoadRequest &req);
-        
-    };
-}
+//! Thread-based image loader.
+class PageLoaderThread : public LoaderThreadBase
+{
+    Q_OBJECT
+
+signals:
+    void pageLoaded(const Page &);
+    void pageLoaded(const Page &, const Page &);
+
+public:
+    PageLoaderThread();
+    virtual ~PageLoaderThread();
+
+protected:
+    virtual bool process(const LoadRequest &req);
+};
+} // namespace QComicBook
 
 #endif

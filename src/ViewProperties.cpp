@@ -20,8 +20,7 @@ ViewProperties::ViewProperties()
     setFromSettings();
 }
 
-ViewProperties::ViewProperties(const ViewProperties &props)
-    : QObject()
+ViewProperties::ViewProperties(const ViewProperties &props) : QObject()
 {
     m_data = props.m_data;
 }
@@ -48,7 +47,7 @@ void ViewProperties::setAngle(Rotation r, bool notify)
 {
     if (r == None && m_data.angle == 0)
         return;
-    
+
     if (r == Right)
         ++m_data.angle;
     else if (r == Left)
@@ -56,12 +55,10 @@ void ViewProperties::setAngle(Rotation r, bool notify)
     else
         m_data.angle = 0; //None
     m_data.angle &= 3;
-    if (notify)
-    {
+    if (notify) {
         emit changed();
     }
 }
-
 
 Size ViewProperties::size() const
 {
@@ -70,8 +67,7 @@ Size ViewProperties::size() const
 
 void ViewProperties::setSize(Size s)
 {
-    if (m_data.size != s)
-    {
+    if (m_data.size != s) {
         m_data.size = s;
         emit changed();
     }
@@ -84,8 +80,7 @@ bool ViewProperties::pageNumbers() const
 
 void ViewProperties::setPageNumbers(bool f)
 {
-    if (m_data.pageNumbers != f)
-    {
+    if (m_data.pageNumbers != f) {
         m_data.pageNumbers = f;
         emit changed();
     }
@@ -98,8 +93,7 @@ QColor ViewProperties::background() const
 
 void ViewProperties::setBackground(const QColor &c)
 {
-    if (m_data.background != c)
-    {
+    if (m_data.background != c) {
         m_data.background = c;
         emit changed();
     }
@@ -112,8 +106,7 @@ bool ViewProperties::continuousScrolling() const
 
 void ViewProperties::setTwoPagesMode(bool f)
 {
-    if (m_data.twoPagesMode != f)
-    {
+    if (m_data.twoPagesMode != f) {
         m_data.twoPagesMode = f;
         emit changed();
     }
@@ -126,8 +119,7 @@ bool ViewProperties::twoPagesMode() const
 
 void ViewProperties::setMangaMode(bool f)
 {
-    if (m_data.mangaMode != f)
-    {
+    if (m_data.mangaMode != f) {
         m_data.mangaMode = f;
         emit changed();
     }
@@ -138,7 +130,7 @@ bool ViewProperties::mangaMode() const
     return m_data.mangaMode;
 }
 
-const ViewPropertiesData& ViewProperties::getProperties() const
+const ViewPropertiesData &ViewProperties::getProperties() const
 {
     return m_data;
 }

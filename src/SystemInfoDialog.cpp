@@ -16,7 +16,7 @@
 
 using namespace QComicBook;
 
-SystemInfoDialog::SystemInfoDialog(QWidget *parent): QDialog(parent)
+SystemInfoDialog::SystemInfoDialog(QWidget *parent) : QDialog(parent)
 {
     setupUi(this);
     updateInfoText();
@@ -25,29 +25,24 @@ SystemInfoDialog::SystemInfoDialog(QWidget *parent): QDialog(parent)
 void SystemInfoDialog::updateInfoText()
 {
     QString text;
-    
+
     QList<ArchiverStatus> supported, unsupported;
     const QList<ArchiverHint> hints(ArchiversConfiguration::instance().getHints());
 
-    foreach (ArchiverStatus s, ArchiversConfiguration::instance().getArchiversStatus())
-    {
-        if (s.isSupported())
-        {
+    foreach (ArchiverStatus s, ArchiversConfiguration::instance().getArchiversStatus()) {
+        if (s.isSupported()) {
             supported.append(s);
-        }
-        else
-        {
+        } else {
             unsupported.append(s);
         }
     }
 
-    if (supported.size())
-    {
+    if (supported.size()) {
         text.append("<p>");
         text.append("<h2>");
         text.append(tr("Supported archivers"));
         text.append("</h2>");
-    
+
         text.append("<table border=1 cellspacing=0 cellpadding=5 width=100%>");
         text.append("<tr>");
         text.append("<th width=30%>");
@@ -57,8 +52,7 @@ void SystemInfoDialog::updateInfoText()
         text.append(tr("Supported file extensions"));
         text.append("</th>");
         text.append("</tr>");
-        foreach (ArchiverStatus s, supported)
-        {
+        foreach (ArchiverStatus s, supported) {
             text.append("<tr>");
             text.append("<td>");
             text.append(s.name());
@@ -72,8 +66,7 @@ void SystemInfoDialog::updateInfoText()
         text.append("</p>");
     }
 
-    if (unsupported.size())
-    {
+    if (unsupported.size()) {
         text.append("<p>");
         text.append("<h2>");
         text.append(tr("Unsupported archivers"));
@@ -88,8 +81,7 @@ void SystemInfoDialog::updateInfoText()
         text.append(tr("Required executable(s)"));
         text.append("</th>");
         text.append("</tr>");
-        foreach (ArchiverStatus s, unsupported)
-        {
+        foreach (ArchiverStatus s, unsupported) {
             text.append("<tr>");
             text.append("<td>");
             text.append(s.name());
@@ -103,23 +95,27 @@ void SystemInfoDialog::updateInfoText()
         text.append("</p>");
     }
 
-    if (hints.size())
-    {
+    if (hints.size()) {
         text.append("<p>");
         text.append("<h2>");
         text.append(tr("Hints"));
         text.append("</h2>");
         text.append("<table width=100% cellspacing=0 cellpadding=5 border=0>");
-        foreach (ArchiverHint h, hints)
-        {
+        foreach (ArchiverHint h, hints) {
             text.append("<tr><td>");
             text.append("<img src=\":/icons/hint_");
-            switch (h.getSeverity())
-            {
-                case ArchiverHint::Info: text.append("info"); break;
-                case ArchiverHint::Warning: text.append("warning"); break;
-                case ArchiverHint::Error: text.append("error"); break;
-                default: break;
+            switch (h.getSeverity()) {
+            case ArchiverHint::Info:
+                text.append("info");
+                break;
+            case ArchiverHint::Warning:
+                text.append("warning");
+                break;
+            case ArchiverHint::Error:
+                text.append("error");
+                break;
+            default:
+                break;
             }
             text.append(".png\"/>");
             text.append("</td><td>");

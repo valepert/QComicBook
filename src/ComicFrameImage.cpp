@@ -24,8 +24,7 @@
 using namespace QComicBook;
 
 ComicFrameImage::ComicFrameImage(FrameView *parent, int /*w*/, int /*h*/)
-    : ComicImage(parent)
-    , m_image(0), m_framekey(-1)
+    : ComicImage(parent), m_image(0), m_framekey(-1)
 {
 }
 
@@ -40,16 +39,15 @@ void ComicFrameImage::setFrame(const Page &p, const ComicFrame &f)
     m_image = new QImage(p.getImage());
     m_frame = QRect(f.xPos(), f.yPos(), f.width(), f.height());
     m_framekey = ((f.xPos() & 0xffff) << 16) | (f.yPos() & 0xffff);
-    
+
     setSourceSize(f.width(), f.height());
 }
 
-ImageTransformJob* ComicFrameImage::createRedrawJob()
+ImageTransformJob *ComicFrameImage::createRedrawJob()
 {
     _DEBUG;
     FrameRedrawJob *j = NULL;
-    if (m_image)
-    {
+    if (m_image) {
         j = new FrameRedrawJob();
         j->setKey(JobKey(FRAME_REDRAW, m_framekey));
         j->setImage(*m_image, m_frame);
@@ -60,8 +58,7 @@ ImageTransformJob* ComicFrameImage::createRedrawJob()
 bool ComicFrameImage::jobCompleted(const ImageJobResult &result)
 {
     _DEBUG << result.key;
-    if (m_image && result.key.getKey() == m_framekey)
-    {
+    if (m_image && result.key.getKey() == m_framekey) {
         _DEBUG << "matching job" << result.key;
         redraw(result.image);
         return true;
@@ -71,11 +68,11 @@ bool ComicFrameImage::jobCompleted(const ImageJobResult &result)
 
 void ComicFrameImage::clear()
 {
-	delete m_image;
-	m_image = 0;
-	dispose();
+    delete m_image;
+    m_image = 0;
+    dispose();
 }
-			
+
 void ComicFrameImage::propsChanged()
 {
     _DEBUG;

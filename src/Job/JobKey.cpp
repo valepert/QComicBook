@@ -14,15 +14,11 @@
 
 using namespace QComicBook;
 
-JobKey::JobKey(): m_subsys(-1), m_key(-1)
-{
-}
+JobKey::JobKey() : m_subsys(-1), m_key(-1) { }
 
-JobKey::JobKey(int subsystem, int uniqKey): m_subsys(subsystem), m_key(uniqKey)
-{
-}
+JobKey::JobKey(int subsystem, int uniqKey) : m_subsys(subsystem), m_key(uniqKey) { }
 
-int JobKey::getSubsystem() const 
+int JobKey::getSubsystem() const
 {
     return m_subsys;
 }

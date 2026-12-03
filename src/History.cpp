@@ -14,60 +14,55 @@
 
 using namespace Utility;
 
-History::History(const QStringList &l, int max): size(max)
+History::History(const QStringList &l, int max) : size(max)
 {
-	hlist = l;
+    hlist = l;
 }
 
 History::History(int max)
 {
-	size = max;
+    size = max;
 }
 
-History::~History()
-{
-}
+History::~History() { }
 
 void History::append(const QString &txt)
 {
-	const int i = hlist.indexOf(txt);
-	
-	//
-	// text not found on the list - append it
-	if (i < 0)
-	{
-		hlist.push_front(txt);
-		//
-		// remove last text item if history reached its max size
-		if (hlist.count() > size)
-			hlist.pop_back();
-	}
-	else //put the item to the front
-	{
-		hlist.removeAt(i);
-		hlist.push_front(txt);
-	}
+    const int i = hlist.indexOf(txt);
+
+    //
+    // text not found on the list - append it
+    if (i < 0) {
+        hlist.push_front(txt);
+        //
+        // remove last text item if history reached its max size
+        if (hlist.count() > size)
+            hlist.pop_back();
+    } else //put the item to the front
+    {
+        hlist.removeAt(i);
+        hlist.push_front(txt);
+    }
 }
 
 void History::remove(const QString &txt)
 {
-	const int i = hlist.indexOf(txt);
-	if (i >= 0)
-		hlist.removeAt(i);
+    const int i = hlist.indexOf(txt);
+    if (i >= 0)
+        hlist.removeAt(i);
 }
 
 void History::set(const QStringList &l)
 {
-	hlist = l;
+    hlist = l;
 }
 
 QString History::first()
 {
-	return hlist.first(); 
+    return hlist.first();
 }
 
 QStringList History::getAll() const
 {
-	return hlist;
+    return hlist;
 }
-

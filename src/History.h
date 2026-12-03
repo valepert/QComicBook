@@ -15,25 +15,24 @@
 
 #include <QStringList>
 
-namespace Utility
+namespace Utility {
+class History
 {
-	class History
-	{
-		private:
-			QStringList hlist;
-			QString key;
-			int size;
-		public:
-			History(const QStringList &l, int max = 10);
-			History(int max = 10);
-			virtual ~History();
-			void remove(const QString &txt);
-			void append(const QString &txt);
-			void set(const QStringList &l);
-			QString first();
-			QStringList getAll() const;
-	};
-}
+private:
+    QStringList hlist;
+    QString key;
+    int size;
+
+public:
+    History(const QStringList &l, int max = 10);
+    History(int max = 10);
+    virtual ~History();
+    void remove(const QString &txt);
+    void append(const QString &txt);
+    void set(const QStringList &l);
+    QString first();
+    QStringList getAll() const;
+};
+} // namespace Utility
 
 #endif
-

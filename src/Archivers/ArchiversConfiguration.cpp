@@ -22,7 +22,7 @@
 
 using namespace QComicBook;
 
-ArchiversConfiguration& ArchiversConfiguration::instance()
+ArchiversConfiguration &ArchiversConfiguration::instance()
 {
     static ArchiversConfiguration cfg;
     return cfg;
@@ -38,40 +38,32 @@ ArchiversConfiguration::ArchiversConfiguration()
     archivers.append(new TarArchiverStrategy());
     archivers.append(new P7zipArchiverStrategy());
 
-    foreach (ArchiverStrategy *s, archivers)
-    {
+    foreach (ArchiverStrategy *s, archivers) {
         s->configure();
     }
 }
 
 ArchiversConfiguration::~ArchiversConfiguration()
 {
-    foreach (ArchiverStrategy *s, archivers)
-    {
+    foreach (ArchiverStrategy *s, archivers) {
         delete s;
     }
 }
 
-ArchiverStrategy* ArchiversConfiguration::findStrategy(const QString &filename) const
+ArchiverStrategy *ArchiversConfiguration::findStrategy(const QString &filename) const
 {
     QFile file(filename);
-    if (file.open(QIODevice::ReadOnly))
-    {
-        foreach (ArchiverStrategy *s, archivers)
-        {
-            if (s->canOpen(&file))
-            {
+    if (file.open(QIODevice::ReadOnly)) {
+        foreach (ArchiverStrategy *s, archivers) {
+            if (s->canOpen(&file)) {
                 file.close();
                 return s;
             }
         }
         file.close();
-        foreach (ArchiverStrategy *s, archivers)
-        {
-            foreach (QString ext, s->getExtensions())
-            {
-                if (filename.endsWith(ext, Qt::CaseInsensitive))
-                {
+        foreach (ArchiverStrategy *s, archivers) {
+            foreach (QString ext, s->getExtensions()) {
+                if (filename.endsWith(ext, Qt::CaseInsensitive)) {
                     return s;
                 }
             }
@@ -80,16 +72,14 @@ ArchiverStrategy* ArchiversConfiguration::findStrategy(const QString &filename) 
     return NULL;
 }
 
-void ArchiversConfiguration::getExtractArguments(const QString &filename, QStringList &extract, QStringList &list) const
+void ArchiversConfiguration::getExtractArguments(const QString &filename, QStringList &extract,
+                                                 QStringList &list) const
 {
     ArchiverStrategy *s = findStrategy(filename);
-    if (s)
-    {
+    if (s) {
         extract = s->getExtractArguments(filename);
         list = s->getListArguments(filename);
-    }
-    else
-    {
+    } else {
         extract.clear();
         list.clear();
     }
@@ -98,8 +88,7 @@ void ArchiversConfiguration::getExtractArguments(const QString &filename, QStrin
 QStringList ArchiversConfiguration::getExtractArguments(const QString &filename) const
 {
     ArchiverStrategy *s = findStrategy(filename);
-    if (s)
-    {
+    if (s) {
         return s->getExtractArguments(filename);
     }
     return QStringList();
@@ -108,8 +97,7 @@ QStringList ArchiversConfiguration::getExtractArguments(const QString &filename)
 QStringList ArchiversConfiguration::getListArguments(const QString &filename) const
 {
     ArchiverStrategy *s = findStrategy(filename);
-    if (s)
-    {
+    if (s) {
         return s->getListArguments(filename);
     }
     return QStringList();
@@ -118,10 +106,8 @@ QStringList ArchiversConfiguration::getListArguments(const QString &filename) co
 QStringList ArchiversConfiguration::supportedOpenExtensions() const
 {
     QStringList extlist;
-    foreach (ArchiverStrategy *s, archivers)
-    {
-        foreach (const QString ext, s->getExtensions())
-        {
+    foreach (ArchiverStrategy *s, archivers) {
+        foreach (const QString ext, s->getExtensions()) {
             extlist.append("*" + ext);
         }
     }
@@ -131,30 +117,28 @@ QStringList ArchiversConfiguration::supportedOpenExtensions() const
 QList<ArchiverStatus> ArchiversConfiguration::getArchiversStatus() const
 {
     QList<ArchiverStatus> status;
-    foreach (ArchiverStrategy *s, archivers)
-    {
+    foreach (ArchiverStrategy *s, archivers) {
         status.append(ArchiverStatus(*s));
-
     }
     return status;
-
 }
 
 QList<ArchiverHint> ArchiversConfiguration::getHints() const
 {
     QList<ArchiverHint> hints;
     bool all_supported(true);
-    foreach (ArchiverStrategy *s, archivers)
-    {
+    foreach (ArchiverStrategy *s, archivers) {
         hints.append(s->getHints());
         all_supported = all_supported && s->isSupported();
     }
-    if (!all_supported)
-    {
-        hints.append(ArchiverHint(tr("Some archives are not supported because essential external utilities are missing. "
-                       "Please install required executables and restart QComicBook. "
-                       "Note: if more than one executable is listed for given archive type, then it is sufficient to install "
-                       " just one of them."), ArchiverHint::Error));
+    if (!all_supported) {
+        hints.append(ArchiverHint(tr("Some archives are not supported because essential external "
+                                     "utilities are missing. "
+                                     "Please install required executables and restart QComicBook. "
+                                     "Note: if more than one executable is listed for given "
+                                     "archive type, then it is sufficient to install "
+                                     " just one of them."),
+                                  ArchiverHint::Error));
     }
     return hints;
 }

@@ -13,55 +13,52 @@
 #include <QString>
 #include "NaturalComparator.h"
 
-static unsigned toInt(QString const& s, int *idx)
+static unsigned toInt(QString const &s, int *idx)
 {
-	int res = 0;
-	int i = *idx;
-	while (i != s.size() && s[i].isDigit())
-	{
-		res *= 10;
-		res += s[i].digitValue();
-		++i;
-	}
-	*idx = i;
-	return res;
+    int res = 0;
+    int i = *idx;
+    while (i != s.size() && s[i].isDigit()) {
+        res *= 10;
+        res += s[i].digitValue();
+        ++i;
+    }
+    *idx = i;
+    return res;
 }
 
 bool NaturalComparator::cmpLetters(QChar l, QChar r) const
 {
-	return this->caseSenitive ? l < r : l.toLower() < r.toLower();
+    return this->caseSenitive ? l < r : l.toLower() < r.toLower();
 }
 
 // Adapted from Dave Koelle's Alphanum (http://www.davekoelle.com/alphanum.html)
 // The idea is to split the string into "chunks" of letters or digits
-bool NaturalComparator::operator()(QString const& l, QString const& r) const
+bool NaturalComparator::operator()(QString const &l, QString const &r) const
 {
-	enum Mode { String, Number } mode = String;
-	for (int il = 0, ir = 0; il != l.size() && ir != r.size();)
-	{
-		if (mode == String)
-		{
-			for (; il != l.size() && ir != r.size(); ++il, ++ir)
-			{
-				const bool digitL = l[il].isDigit(), digitR = r[ir].isDigit();
-				if (digitL && digitR)
-				{
-					mode = Number;
-					break;
-				}
-				if (digitL) return true;
-				if (digitR) return false;
-				if (l[il] != r[ir]) return l[il] < r[ir];
-			}		
-		}
-		else
-		{
-			// At least the current character is a digit in both strings
-		    unsigned lNum = toInt(l, &il);
-			unsigned rNum = toInt(r, &ir);
-			if (lNum != rNum) return lNum < rNum;
-			mode = String;
-		}
-	}
-	return l.size() < r.size();
+    enum Mode { String, Number } mode = String;
+    for (int il = 0, ir = 0; il != l.size() && ir != r.size();) {
+        if (mode == String) {
+            for (; il != l.size() && ir != r.size(); ++il, ++ir) {
+                const bool digitL = l[il].isDigit(), digitR = r[ir].isDigit();
+                if (digitL && digitR) {
+                    mode = Number;
+                    break;
+                }
+                if (digitL)
+                    return true;
+                if (digitR)
+                    return false;
+                if (l[il] != r[ir])
+                    return l[il] < r[ir];
+            }
+        } else {
+            // At least the current character is a digit in both strings
+            unsigned lNum = toInt(l, &il);
+            unsigned rNum = toInt(r, &ir);
+            if (lNum != rNum)
+                return lNum < rNum;
+            mode = String;
+        }
+    }
+    return l.size() < r.size();
 }

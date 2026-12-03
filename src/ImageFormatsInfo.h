@@ -15,25 +15,24 @@
 
 #include <QStringList>
 
-namespace QComicBook
+namespace QComicBook {
+class ImageFormatsInfo
 {
-    class ImageFormatsInfo
-    {
-    public:
-        static ImageFormatsInfo& instance();
+public:
+    static ImageFormatsInfo &instance();
 
-        QStringList extensions() const;
-        QStringList formats() const;
+    QStringList extensions() const;
+    QStringList formats() const;
 
-    private:
-        ImageFormatsInfo();
-        ImageFormatsInfo(const ImageFormatsInfo &);
-        ~ImageFormatsInfo();
+private:
+    ImageFormatsInfo();
+    ImageFormatsInfo(const ImageFormatsInfo &);
+    ~ImageFormatsInfo();
 
-        static ImageFormatsInfo *sm_info;
-        QStringList m_extensions;
-        QStringList m_formats;
-    };
-}
+    static ImageFormatsInfo *sm_info;
+    QStringList m_extensions;
+    QStringList m_formats;
+};
+} // namespace QComicBook
 
 #endif

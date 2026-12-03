@@ -19,24 +19,23 @@
 
 QString Utility::which(const QString &command)
 {
-	const QString paths = QString(getenv("PATH"));
+    const QString paths = QString(getenv("PATH"));
 #ifdef Q_WS_WIN
-	QStringList plist = paths.split(";");
-	plist.prepend(QCoreApplication::applicationDirPath());
+    QStringList plist = paths.split(";");
+    plist.prepend(QCoreApplication::applicationDirPath());
 #else
-	QStringList plist = paths.split(":");
+    QStringList plist = paths.split(":");
 #endif
-	for (QStringList::const_iterator it = plist.begin(); it != plist.end(); it++)
-	{
+    for (QStringList::const_iterator it = plist.begin(); it != plist.end(); it++) {
 #ifdef Q_WS_WIN
-		QFileInfo finfo(*it + "/" + command + ".exe");
+        QFileInfo finfo(*it + "/" + command + ".exe");
 #else
-		QFileInfo finfo(*it + "/" + command);
+        QFileInfo finfo(*it + "/" + command);
 #endif
-		if (finfo.isExecutable())
-			return finfo.absoluteFilePath();
-	}
-	return QString();
+        if (finfo.isExecutable())
+            return finfo.absoluteFilePath();
+    }
+    return QString();
 }
 
 void Utility::touch(const QString &fname)
@@ -46,21 +45,19 @@ void Utility::touch(const QString &fname)
 
 QString Utility::shortenPath(const QString &path, const QString &filler, int maxlen)
 {
-    if (path.length() > maxlen)
-    {
-        QString shortPath("/" + filler );
+    if (path.length() > maxlen) {
+        QString shortPath("/" + filler);
         QFileInfo finf(path);
         maxlen -= finf.fileName().length() + shortPath.length();
         const QString p(finf.absolutePath());
-        if (p.length() > shortPath.length())
-        {
-            if (maxlen>0)
-            {
+        if (p.length() > shortPath.length()) {
+            if (maxlen > 0) {
                 int i = p.length() - maxlen;
-                for (; i<p.length() && p[i]!='/'; i++);
-                shortPath.append(p.right(p.length() - i ));
+                for (; i < p.length() && p[i] != '/'; i++)
+                    ;
+                shortPath.append(p.right(p.length() - i));
             }
-            shortPath.append("/");            
+            shortPath.append("/");
             shortPath.append(finf.fileName());
             return shortPath;
         }

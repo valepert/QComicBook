@@ -20,24 +20,19 @@ RecentFilesMenu::RecentFilesMenu(const QString &title, QWidget *parent, int size
     : QMenu(title, parent)
 {
     maxSize = size;
-    separator  = addSeparator();
+    separator = addSeparator();
     clearRecent = addAction(tr("Cleanup list"));
 
     connect(this, SIGNAL(triggered(QAction *)), this, SLOT(recentSelected(QAction *)));
 }
 
-RecentFilesMenu::~RecentFilesMenu()
-{
-}
+RecentFilesMenu::~RecentFilesMenu() { }
 
 void RecentFilesMenu::recentSelected(QAction *a)
 {
-    if (a == clearRecent)
-    {
+    if (a == clearRecent) {
         emit cleanupRequest();
-    }
-    else
-    {
+    } else {
         const QString fname(a->data().toString());
         emit selected(fname);
     }
@@ -55,19 +50,14 @@ void RecentFilesMenu::add(const QString &fname)
     a->setData(fname);
     insertAction(actions().first(), a);
 
-    
     //
     // remove actions if max number of actions is exceeded
-    if (maxSize > 0)
-    {
+    if (maxSize > 0) {
         int count = 0;
-        foreach (QAction *a, actions())
-        {
-            if (a != clearRecent && !a->isSeparator())
-            {
+        foreach (QAction *a, actions()) {
+            if (a != clearRecent && !a->isSeparator()) {
                 ++count;
-                if (count > maxSize)
-                {
+                if (count > maxSize) {
                     a->deleteLater();
                 }
             }
@@ -77,12 +67,9 @@ void RecentFilesMenu::add(const QString &fname)
 
 void RecentFilesMenu::remove(const QString &fname)
 {
-    foreach (QAction *a, actions())
-    {
-        if (a != clearRecent && !a->isSeparator())
-        {
-            if (a->data().toString() == fname)
-            {
+    foreach (QAction *a, actions()) {
+        if (a != clearRecent && !a->isSeparator()) {
+            if (a->data().toString() == fname) {
                 a->deleteLater();
                 break;
             }
@@ -92,10 +79,8 @@ void RecentFilesMenu::remove(const QString &fname)
 
 void RecentFilesMenu::removeAll()
 {
-    foreach (QAction *a, actions())
-    {
-        if (a != clearRecent && !a->isSeparator())
-        {
+    foreach (QAction *a, actions()) {
+        if (a != clearRecent && !a->isSeparator()) {
             a->deleteLater();
         }
     }
@@ -105,8 +90,7 @@ void RecentFilesMenu::set(const QStringList &files)
 {
     removeAll();
 
-    foreach (const QString &fname, files)
-    {
+    foreach (const QString &fname, files) {
         QAction *a = new QAction(Utility::shortenPath(fname, "...", 64), this);
         a->setData(fname);
         insertAction(separator, a);
@@ -116,10 +100,8 @@ void RecentFilesMenu::set(const QStringList &files)
 QStringList RecentFilesMenu::get() const
 {
     QStringList list;
-    foreach (QAction *a, actions())
-    {
-        if (a != clearRecent && !a->isSeparator())
-        {
+    foreach (QAction *a, actions()) {
+        if (a != clearRecent && !a->isSeparator()) {
             const QString fname(a->data().toString());
             list.append(fname);
         }

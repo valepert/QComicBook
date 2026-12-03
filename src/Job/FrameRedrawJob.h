@@ -16,24 +16,23 @@
 #include "ImageTransformJob.h"
 #include <QRect>
 
-namespace QComicBook
+namespace QComicBook {
+class FrameRedrawJob : public ImageTransformJob
 {
-    class FrameRedrawJob: public ImageTransformJob
-    {
-    public:
-        FrameRedrawJob();
-        ~FrameRedrawJob();
+public:
+    FrameRedrawJob();
+    ~FrameRedrawJob();
 
-        void setImage(const QImage &img, const QRect &frame);
-        
-        void execute();
-        QImage getResult() const;
+    void setImage(const QImage &img, const QRect &frame);
 
-    private:
-        QImage *m_img;
-        QRect m_rect;
-        QImage *m_result;
-    };
-}
+    void execute();
+    QImage getResult() const;
+
+private:
+    QImage *m_img;
+    QRect m_rect;
+    QImage *m_result;
+};
+} // namespace QComicBook
 
 #endif

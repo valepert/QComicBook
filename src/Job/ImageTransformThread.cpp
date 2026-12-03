@@ -17,9 +17,9 @@
 
 using namespace QComicBook;
 
-ImageTransformThread* ImageTransformThread::sm_thread = 0;
+ImageTransformThread *ImageTransformThread::sm_thread = 0;
 
-ImageTransformThread::ImageTransformThread(): QThread()
+ImageTransformThread::ImageTransformThread() : QThread()
 {
     _DEBUG;
     m_stopped = false;
@@ -33,14 +33,11 @@ ImageTransformThread::~ImageTransformThread()
 void ImageTransformThread::addJob(ImageTransformJob *job)
 {
     _DEBUG;
-    if (job)
-    {
+    if (job) {
         m_jobmtx.lock();
-        for (QList<ImageTransformJob *>::iterator it = m_jobs.begin(); it != m_jobs.end(); ++it)
-        {
+        for (QList<ImageTransformJob *>::iterator it = m_jobs.begin(); it != m_jobs.end(); ++it) {
             ImageTransformJob *j = *it;
-            if (j->key() == job->key())
-            {
+            if (j->key() == job->key()) {
                 _DEBUG << "removing duplicated job" << job->key();
                 delete j;
                 m_jobs.erase(it);
@@ -57,17 +54,14 @@ void ImageTransformThread::addJob(ImageTransformJob *job)
 void ImageTransformThread::run()
 {
     _DEBUG;
-    while (!m_stopped)
-    {
+    while (!m_stopped) {
         m_condMutex.lock();
         m_reqCond.wait(&m_condMutex);
         m_condMutex.unlock();
 
-        for (;;)
-        {
+        for (;;) {
             m_jobmtx.lock();
-            if (m_jobs.isEmpty())
-            {
+            if (m_jobs.isEmpty()) {
                 m_jobmtx.unlock();
                 break;
             }
@@ -87,8 +81,7 @@ void ImageTransformThread::cancel()
 {
     _DEBUG;
     m_jobmtx.lock();
-    foreach (ImageTransformJob *job, m_jobs)
-    {
+    foreach (ImageTransformJob *job, m_jobs) {
         delete job;
     }
     m_jobs.clear();
@@ -103,10 +96,9 @@ void ImageTransformThread::stop()
     m_reqCond.wakeOne();
 }
 
-ImageTransformThread* ImageTransformThread::get()
+ImageTransformThread *ImageTransformThread::get()
 {
-    if (!sm_thread)
-    {
+    if (!sm_thread) {
         sm_thread = new ImageTransformThread();
         sm_thread->start();
     }

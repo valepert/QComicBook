@@ -20,7 +20,7 @@
 
 using namespace QComicBook;
 
-PageRedrawJob::PageRedrawJob(): ImageTransformJob(), m_result(0)
+PageRedrawJob::PageRedrawJob() : ImageTransformJob(), m_result(0)
 {
     m_image[0] = m_image[1] = 0;
 }
@@ -65,29 +65,25 @@ void PageRedrawJob::execute()
     {
         const int swap(m_props.mangaMode);
         // clear areas not covered by page (if pages sizes differ)
-        for (int i=0; i<2; i++)
-        {
-            const int j(i^swap);
-            if (m_image[j]->height() < std::max(m_image[0]->height(), m_image[1]->height()))
-            {
-                p.fillRect(i*m_image[j]->width(), m_image[j]->height(), m_image[j]->width(), m_sourceSize.height() - m_image[j]->height(), m_props.background);
+        for (int i = 0; i < 2; i++) {
+            const int j(i ^ swap);
+            if (m_image[j]->height() < std::max(m_image[0]->height(), m_image[1]->height())) {
+                p.fillRect(i * m_image[j]->width(), m_image[j]->height(), m_image[j]->width(),
+                           m_sourceSize.height() - m_image[j]->height(), m_props.background);
                 break; //only one page may be smaller
             }
         }
 
-        p.drawImage(0, 0, *m_image[0^swap], 0, 0);
-        p.drawImage(m_image[0^swap]->width(), 0, *m_image[1^swap], 0, 0);
-        if (m_props.pageNumbers)
-        {
+        p.drawImage(0, 0, *m_image[0 ^ swap], 0, 0);
+        p.drawImage(m_image[0 ^ swap]->width(), 0, *m_image[1 ^ swap], 0, 0);
+        if (m_props.pageNumbers) {
             p.setWorldMatrixEnabled(false);
-            drawPageNumber(std::max(m_numbers[swap], m_numbers[1^swap]), p, m_width, m_height);
+            drawPageNumber(std::max(m_numbers[swap], m_numbers[1 ^ swap]), p, m_width, m_height);
         }
-    }
-    else // 1 page mode
+    } else // 1 page mode
     {
         p.drawImage(0, 0, *m_image[0], 0, 0);
-        if (m_props.pageNumbers)
-        {
+        if (m_props.pageNumbers) {
             p.setWorldMatrixEnabled(false);
             drawPageNumber(m_numbers[0], p, m_width, m_height);
         }
@@ -112,8 +108,7 @@ void PageRedrawJob::setSourceSize(const QSize &size)
 
 QImage PageRedrawJob::getResult() const
 {
-    if (m_result)
-    {
+    if (m_result) {
         return *m_result;
     }
     return QImage();

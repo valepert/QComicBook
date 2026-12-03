@@ -18,28 +18,25 @@
 using namespace QComicBook;
 
 ComicFrameList::ComicFrameList(int page, int /*width*/, int height)
-	: m_page(page)
-	  , m_pageHeight(height)
+    : m_page(page), m_pageHeight(height)
 {
 }
 
-ComicFrameList::~ComicFrameList()
-{
-}
+ComicFrameList::~ComicFrameList() { }
 
 void ComicFrameList::append(const ComicFrame &f)
 {
-	m_frames.append(f);
+    m_frames.append(f);
 }
 
 void ComicFrameList::sort(bool manga)
 {
     _DEBUG;
-    std::sort(m_frames.begin(), m_frames.end(), CompareFrames(static_cast<double>(m_pageHeight) * 0.05f, manga));
+    std::sort(m_frames.begin(), m_frames.end(),
+              CompareFrames(static_cast<double>(m_pageHeight) * 0.05f, manga));
 }
 
-const ComicFrame& ComicFrameList::operator[](int idx)
+const ComicFrame &ComicFrameList::operator[](int idx)
 {
-	return m_frames[idx];
+    return m_frames[idx];
 }
-

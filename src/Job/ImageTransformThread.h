@@ -18,40 +18,39 @@
 #include <QMutex>
 #include <QWaitCondition>
 
-namespace QComicBook 
+namespace QComicBook {
+class ImageTransformJob;
+struct ImageJobResult;
+
+class ImageTransformThread : public QThread
 {
-    class ImageTransformJob;
-    struct ImageJobResult;
+    Q_OBJECT
 
-    class ImageTransformThread: public QThread
-    {
-        Q_OBJECT
+public:
+    ImageTransformThread();
+    ~ImageTransformThread();
 
-    public:
-        ImageTransformThread();
-        ~ImageTransformThread();
+    static ImageTransformThread *get();
 
-        static ImageTransformThread* get();
+    void run();
 
-        void run();
-        
-    public slots:
-        void stop();
-        void cancel();
-        void addJob(ImageTransformJob *job);
- 
-    signals:
-        void jobCompleted(const ImageJobResult &);
+public slots:
+    void stop();
+    void cancel();
+    void addJob(ImageTransformJob *job);
 
-    private:
-        QMutex m_jobmtx;
-        QMutex m_condMutex;
-        QWaitCondition m_reqCond;
-        bool m_stopped;
-                
-        QList<ImageTransformJob *> m_jobs;
-        static ImageTransformThread *sm_thread;
-    };
-}
+signals:
+    void jobCompleted(const ImageJobResult &);
+
+private:
+    QMutex m_jobmtx;
+    QMutex m_condMutex;
+    QWaitCondition m_reqCond;
+    bool m_stopped;
+
+    QList<ImageTransformJob *> m_jobs;
+    static ImageTransformThread *sm_thread;
+};
+} // namespace QComicBook
 
 #endif

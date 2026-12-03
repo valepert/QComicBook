@@ -18,31 +18,24 @@
 #include <QSharedPointer>
 
 class QString;
-	
-namespace QComicBook
+
+namespace QComicBook {
+enum SinkType { ArchiveSink = 1, DirSink, PdfSink };
+
+class ImgSink;
+
+class ImgSinkFactory
 {
-	enum SinkType
-	{
-		ArchiveSink = 1,
-		DirSink,
-		PdfSink
-	};
+private:
+    ImgSinkFactory();
+    ~ImgSinkFactory();
 
-	class ImgSink;
-
-	class ImgSinkFactory
-	{
-		private:
-			ImgSinkFactory();
-			~ImgSinkFactory();
-
-		public:
-			static ImgSinkFactory& instance();
-			static void deleteLater(ImgSink *sink);
-			QSharedPointer<ImgSink> createImgSink(SinkType s);
-			QSharedPointer<ImgSink> createImgSink(const QString &path);
-	};
-}
+public:
+    static ImgSinkFactory &instance();
+    static void deleteLater(ImgSink *sink);
+    QSharedPointer<ImgSink> createImgSink(SinkType s);
+    QSharedPointer<ImgSink> createImgSink(const QString &path);
+};
+} // namespace QComicBook
 
 #endif
-

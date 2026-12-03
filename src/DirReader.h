@@ -18,21 +18,20 @@
 
 class DirReader
 {
-	private:
-		QDir::SortFlags flags;
-		int maxDirDepth;
+private:
+    QDir::SortFlags flags;
+    int maxDirDepth;
 
-		void recurseDir(const QString &path, int curDepth);
-		
-	protected:
-		virtual bool fileHandler(const QFileInfo &path) = 0;
+    void recurseDir(const QString &path, int curDepth);
 
-	public:
-		DirReader(QDir::SortFlags sortFlags, int maxDepth);
-		virtual ~DirReader();
+protected:
+    virtual bool fileHandler(const QFileInfo &path) = 0;
 
-		void visit(const QString &path);
+public:
+    DirReader(QDir::SortFlags sortFlags, int maxDepth);
+    virtual ~DirReader();
+
+    void visit(const QString &path);
 };
 
 #endif
-

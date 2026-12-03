@@ -14,29 +14,26 @@
 #include <QPainter>
 #include <QPaintEvent>
 
-ColorPushButton::ColorPushButton(QWidget *parent): QPushButton(parent)
-{
-}
+ColorPushButton::ColorPushButton(QWidget *parent) : QPushButton(parent) { }
 
-ColorPushButton::ColorPushButton(const QString & /*text*/, QWidget *parent): QPushButton(parent)
-{
-}
+ColorPushButton::ColorPushButton(const QString & /*text*/, QWidget *parent)
+    : QPushButton(parent) { }
 
 QColor ColorPushButton::getColor() const
 {
-	return color;
+    return color;
 }
 
 void ColorPushButton::setColor(const QColor &c)
 {
-	color = c;
-	update();
+    color = c;
+    update();
 }
-			
+
 void ColorPushButton::paintEvent(QPaintEvent *e)
 {
-	QPainter p(this);
-	p.fillRect(0, 0, width(), height(), color);
-	p.end();
-	e->accept();
+    QPainter p(this);
+    p.fillRect(0, 0, width(), height(), color);
+    p.end();
+    e->accept();
 }

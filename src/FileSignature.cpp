@@ -20,10 +20,7 @@ FileSignature::FileSignature(unsigned int offset, const char *pattern, unsigned 
     this->pattern = QByteArray(pattern, len);
 }
 
-FileSignature::FileSignature()
-    : offset(0)
-{
-}
+FileSignature::FileSignature() : offset(0) { }
 
 FileSignature::FileSignature(const FileSignature &sig)
 {
@@ -31,16 +28,12 @@ FileSignature::FileSignature(const FileSignature &sig)
     offset = sig.offset;
 }
 
-FileSignature::~FileSignature()
-{
-}
+FileSignature::~FileSignature() { }
 
 bool FileSignature::matches(QFile *file) const
 {
-    if (pattern.size() > 0 && file->seek(offset))
-    {
-        for (int i=0; i<pattern.size(); i++)
-        {
+    if (pattern.size() > 0 && file->seek(offset)) {
+        for (int i = 0; i < pattern.size(); i++) {
             char c;
             if (!file->getChar(&c))
                 return false;
@@ -52,10 +45,9 @@ bool FileSignature::matches(QFile *file) const
     return false;
 }
 
-FileSignature& FileSignature::operator =(const FileSignature &sig)
+FileSignature &FileSignature::operator=(const FileSignature &sig)
 {
-    if (this != &sig)
-    {
+    if (this != &sig) {
         pattern = sig.pattern;
         offset = sig.offset;
     }

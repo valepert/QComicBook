@@ -14,16 +14,9 @@
 
 using namespace QComicBook;
 
-Page::Page()
-    : m_number(-1)
-{
-}
+Page::Page() : m_number(-1) { }
 
-Page::Page(int number, const QImage &image)
-    : m_number(number),
-      m_image(image)
-{
-}
+Page::Page(int number, const QImage &image) : m_number(number), m_image(image) { }
 
 QImage Page::getImage() const
 {

@@ -30,114 +30,108 @@
 static QString translationsDir()
 {
 #ifdef Q_OS_MACOS
-	// inside the app bundle: QComicBook.app/Contents/Resources/i18n
-	return QCoreApplication::applicationDirPath() + "/../Resources/i18n";
+    // inside the app bundle: QComicBook.app/Contents/Resources/i18n
+    return QCoreApplication::applicationDirPath() + "/../Resources/i18n";
 #else
-	return DATADIR "/i18n";
+    return DATADIR "/i18n";
 #endif
 }
 
 //! opens files that macOS sends as events (Finder "Open With", drop on the Dock icon)
-class FileOpenFilter: public QObject
+class FileOpenFilter : public QObject
 {
-	public:
-		FileOpenFilter(QComicBook::ComicMainWindow *win): QObject(win), m_win(win) {}
+public:
+    FileOpenFilter(QComicBook::ComicMainWindow *win) : QObject(win), m_win(win) { }
 
-	protected:
-		bool eventFilter(QObject *obj, QEvent *e)
-		{
-			if (e->type() == QEvent::FileOpen)
-			{
-				m_win->open(static_cast<QFileOpenEvent*>(e)->file());
-				return true;
-			}
-			return QObject::eventFilter(obj, e);
-		}
+protected:
+    bool eventFilter(QObject *obj, QEvent *e)
+    {
+        if (e->type() == QEvent::FileOpen) {
+            m_win->open(static_cast<QFileOpenEvent *>(e)->file());
+            return true;
+        }
+        return QObject::eventFilter(obj, e);
+    }
 
-	private:
-		QComicBook::ComicMainWindow *m_win;
+private:
+    QComicBook::ComicMainWindow *m_win;
 };
 
 int main(int argc, char *argv[])
 {
-	using namespace QComicBook;
+    using namespace QComicBook;
 
 #ifdef Q_OS_MACOS
-	//
-	// apps started from Finder get a minimal PATH: add the Homebrew and MacPorts
-	// directories, so external archivers (7z, rar, ...) installed there are found
-	QByteArray path = qgetenv("PATH");
-	const QList<QByteArray> pathDirs = path.split(':');
-	for (const char *dir: {"/opt/homebrew/bin", "/usr/local/bin", "/opt/local/bin"})
-	{
-		if (!pathDirs.contains(dir))
-			path += QByteArray(":") + dir;
-	}
-	qputenv("PATH", path);
+    //
+    // apps started from Finder get a minimal PATH: add the Homebrew and MacPorts
+    // directories, so external archivers (7z, rar, ...) installed there are found
+    QByteArray path = qgetenv("PATH");
+    const QList<QByteArray> pathDirs = path.split(':');
+    for (const char *dir : { "/opt/homebrew/bin", "/usr/local/bin", "/opt/local/bin" }) {
+        if (!pathDirs.contains(dir))
+            path += QByteArray(":") + dir;
+    }
+    qputenv("PATH", path);
 #endif
 
-	QApplication app(argc, argv);
-        app.setApplicationName("QComicBook");
-        app.setOrganizationName("PawelStolowski");
-        app.setOrganizationDomain("linux-projects.net");
+    QApplication app(argc, argv);
+    app.setApplicationName("QComicBook");
+    app.setOrganizationName("PawelStolowski");
+    app.setOrganizationDomain("linux-projects.net");
 
-        //
-        // load translation
-        QTranslator qtTrans;
-        if (qtTrans.load("qt_" + QLocale::system().name(), QLibraryInfo::path(QLibraryInfo::TranslationsPath)))
-            app.installTranslator(&qtTrans);
+    //
+    // load translation
+    QTranslator qtTrans;
+    if (qtTrans.load("qt_" + QLocale::system().name(),
+                     QLibraryInfo::path(QLibraryInfo::TranslationsPath)))
+        app.installTranslator(&qtTrans);
 
-        QTranslator qcomicbookTrans;
-        if (qcomicbookTrans.load("qcomicbook_" + QLocale::system().name(), translationsDir()))
-            app.installTranslator(&qcomicbookTrans);
+    QTranslator qcomicbookTrans;
+    if (qcomicbookTrans.load("qcomicbook_" + QLocale::system().name(), translationsDir()))
+        app.installTranslator(&qcomicbookTrans);
 
-	const QString errcaption = ComicMainWindow::tr("QComicBook error");
+    const QString errcaption = ComicMainWindow::tr("QComicBook error");
 
-        qRegisterMetaType<Page>("Page");
-        qRegisterMetaType<Thumbnail>("Thumbnail");
-        qRegisterMetaType<ComicFrameList>("ComicFrameList");
-        qRegisterMetaType<ImageJobResult>("ImageJobResult");
+    qRegisterMetaType<Page>("Page");
+    qRegisterMetaType<Thumbnail>("Thumbnail");
+    qRegisterMetaType<ComicFrameList>("ComicFrameList");
+    qRegisterMetaType<ImageJobResult>("ImageJobResult");
 
-	ComicBookSettings::instance().load();
+    ComicBookSettings::instance().load();
 
-	
-	if (!ComicBookSettings::instance().checkDirs())
-        {
-		QMessageBox::critical(NULL, errcaption, ComicMainWindow::tr("Can't initialize QComicBook directories"),
-				QMessageBox::Ok, QMessageBox::NoButton);
+    if (!ComicBookSettings::instance().checkDirs()) {
+        QMessageBox::critical(NULL, errcaption,
+                              ComicMainWindow::tr("Can't initialize QComicBook directories"),
+                              QMessageBox::Ok, QMessageBox::NoButton);
+    }
+
+    ComicMainWindow *win = new ComicMainWindow(NULL);
+    //app.setMainWidget(win);
+    win->show();
+    app.installEventFilter(new FileOpenFilter(win));
+
+    //
+    // show splashscreen
+    if (ComicBookSettings::instance().showSplash()) {
+        QPixmap splashpix(":/images/qcomicbook-splash.png");
+        if (!splashpix.isNull()) {
+            QSplashScreen *splash = new QSplashScreen(splashpix, Qt::WindowStaysOnTopHint);
+            splash->show();
+
+            //
+            // close splashscreen after a few seconds
+            QTimer *timer = new QTimer(win);
+            QObject::connect(timer, SIGNAL(timeout()), splash, SLOT(close()));
+            timer->setSingleShot(true);
+            timer->start(2 * 1000);
         }
-	
-	ComicMainWindow *win = new ComicMainWindow(NULL);
-	//app.setMainWidget(win);
-	win->show();
-	app.installEventFilter(new FileOpenFilter(win));
+    }
 
-	//
-	// show splashscreen
-	if (ComicBookSettings::instance().showSplash())
-	{
-		QPixmap splashpix(":/images/qcomicbook-splash.png");
-		if (!splashpix.isNull())
-		{
-                    QSplashScreen *splash = new QSplashScreen(splashpix, Qt::WindowStaysOnTopHint);
-                    splash->show();
+    //
+    // command line argument
+    if (app.arguments().size() > 1) {
+        win->open(app.arguments().at(1));
+    }
 
-                    //
-                    // close splashscreen after a few seconds
-                    QTimer *timer = new QTimer(win);
-                    QObject::connect(timer, SIGNAL(timeout()), splash, SLOT(close()));
-                    timer->setSingleShot(true);
-                    timer->start(2*1000);
-		}
-	}
-
-	//
-	// command line argument
-	if (app.arguments().size() > 1)
-	{ 
-		win->open(app.arguments().at(1));
-	}
-
-	return app.exec();
+    return app.exec();
 }
-

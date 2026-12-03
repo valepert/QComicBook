@@ -18,40 +18,39 @@
 
 class QTimer;
 
-namespace QComicBook
+namespace QComicBook {
+class PageViewBase;
+class ContinuousPageView;
+class ContinuousPageViewDebug;
+class MemoryDebug;
+
+class DebugController : public QObject
 {
-    class PageViewBase;
-    class ContinuousPageView;
-    class ContinuousPageViewDebug;
-    class MemoryDebug;
-    
-    class DebugController: public QObject
-    {
-        Q_OBJECT
+    Q_OBJECT
 
-    public:
-        DebugController(QObject *parent);
-        ~DebugController();
+public:
+    DebugController(QObject *parent);
+    ~DebugController();
 
-    public Q_SLOTS:
-        void showDebugContinuousView();
-        void showDebugMemory();
-        void setView(PageViewBase *view);
-        void autoRefreshEvery1sec();
-        void autoRefreshEvery5sec();
-        void autoRefreshEvery30sec();
-        void disableAutoRefresh();
-        
-    private Q_SLOTS:
-        void timerTimeout();
-        void debugWindowDestroyed(QObject *object);
+public Q_SLOTS:
+    void showDebugContinuousView();
+    void showDebugMemory();
+    void setView(PageViewBase *view);
+    void autoRefreshEvery1sec();
+    void autoRefreshEvery5sec();
+    void autoRefreshEvery30sec();
+    void disableAutoRefresh();
 
-    private:
-        ContinuousPageViewDebug *m_debugContinuousView;
-        MemoryDebug *m_debugMemory;
-        QTimer *m_timer;
-        QPointer<PageViewBase> m_view;
-    };
-}
+private Q_SLOTS:
+    void timerTimeout();
+    void debugWindowDestroyed(QObject *object);
+
+private:
+    ContinuousPageViewDebug *m_debugContinuousView;
+    MemoryDebug *m_debugMemory;
+    QTimer *m_timer;
+    QPointer<PageViewBase> m_view;
+};
+} // namespace QComicBook
 
 #endif

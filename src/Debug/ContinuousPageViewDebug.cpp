@@ -15,12 +15,9 @@
 #include "ComicPageImage.h"
 #include <QTextStream>
 
-namespace QComicBook
-{
+namespace QComicBook {
 
-ContinuousPageViewDebug::ContinuousPageViewDebug(QWidget *parent):
-    QWidget(parent),
-    m_view(NULL)
+ContinuousPageViewDebug::ContinuousPageViewDebug(QWidget *parent) : QWidget(parent), m_view(NULL)
 {
     setupUi(this);
     setAttribute(Qt::WA_DeleteOnClose);
@@ -35,9 +32,7 @@ ContinuousPageViewDebug::ContinuousPageViewDebug(QWidget *parent):
     connect(closeButton, SIGNAL(clicked()), this, SLOT(close()));
 }
 
-ContinuousPageViewDebug::~ContinuousPageViewDebug()
-{
-}
+ContinuousPageViewDebug::~ContinuousPageViewDebug() { }
 
 void ContinuousPageViewDebug::refreshClicked()
 {
@@ -78,14 +73,17 @@ void ContinuousPageViewDebug::dumpTextData()
     QString text;
     QTextStream s(&text);
     s << "Number of ComicPageImage objs: " << m_view->imgLabel.size() << "\n";
-    s << "Page description format: " << "d - disposed, e - estimated, pageNumber/estimatedSize; sourceSize; scaledSize / numOfPages" << "\n";
+    s << "Page description format: "
+      << "d - disposed, e - estimated, pageNumber/estimatedSize; sourceSize; scaledSize / "
+         "numOfPages"
+      << "\n";
     textData->append(text);
 }
 
 void ContinuousPageViewDebug::drawRangeLines()
 {
     const QPen pen(Qt::red, Qt::DotLine);
-    for (int i=0; i < m_view->imgLabel.size(); i++) {
+    for (int i = 0; i < m_view->imgLabel.size(); i++) {
         int y1 = m_view->m_ypos.startCoordinate(i);
         int y2 = m_view->m_ypos.endCoordinate(i);
         m_scene->addLine(QLineF(-1000.0f, y1, 0.0f, y1), pen);
@@ -97,7 +95,7 @@ void ContinuousPageViewDebug::drawPageRectangles()
     QFont font;
     font.setPixelSize(200);
 
-    for (int i=0; i < m_view->imgLabel.size(); i++) {
+    for (int i = 0; i < m_view->imgLabel.size(); i++) {
         ComicPageImage *page = m_view->imgLabel[i];
         m_scene->addRect(page->x(), page->y(), page->width(), page->height(), QColor(Qt::blue));
         m_scene->addRect(page->x(), page->y(), page->width(), page->height(), QColor(Qt::blue));
@@ -126,4 +124,4 @@ void ContinuousPageViewDebug::drawPageRectangles()
     }
 }
 
-};
+}; // namespace QComicBook

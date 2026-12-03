@@ -16,23 +16,22 @@
 #include <QFile>
 #include <QByteArray>
 
-namespace QComicBook
+namespace QComicBook {
+class FileSignature
 {
-    class FileSignature
-    {
-    public:
-        FileSignature(unsigned int offset, const char *pattern, unsigned int len);
-        FileSignature();
-        FileSignature(const FileSignature &sig);
-        ~FileSignature();
+public:
+    FileSignature(unsigned int offset, const char *pattern, unsigned int len);
+    FileSignature();
+    FileSignature(const FileSignature &sig);
+    ~FileSignature();
 
-        bool matches(QFile *file) const;
-        FileSignature& operator =(const FileSignature &sig);
+    bool matches(QFile *file) const;
+    FileSignature &operator=(const FileSignature &sig);
 
-    private:
-        unsigned int offset;
-        QByteArray pattern;
-    };
-}
+private:
+    unsigned int offset;
+    QByteArray pattern;
+};
+} // namespace QComicBook
 
 #endif

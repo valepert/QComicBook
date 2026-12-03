@@ -17,9 +17,7 @@
 
 using namespace QComicBook;
 
-FrameRedrawJob::FrameRedrawJob(): ImageTransformJob(), m_img(0), m_result(0)
-{
-}
+FrameRedrawJob::FrameRedrawJob() : ImageTransformJob(), m_img(0), m_result(0) { }
 
 FrameRedrawJob::~FrameRedrawJob()
 {
@@ -55,8 +53,7 @@ void FrameRedrawJob::execute()
 
 QImage FrameRedrawJob::getResult() const
 {
-    if (m_result)
-    {
+    if (m_result) {
         return *m_result;
     }
     return QImage();

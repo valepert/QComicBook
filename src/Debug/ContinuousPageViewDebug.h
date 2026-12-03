@@ -19,34 +19,33 @@
 
 class QGraphicsScene;
 
-namespace QComicBook
+namespace QComicBook {
+class ContinuousPageView;
+
+class ContinuousPageViewDebug : public QWidget, private Ui::ContinuousPageViewDebug
 {
-    class ContinuousPageView;
+    Q_OBJECT
 
-    class ContinuousPageViewDebug: public QWidget, private Ui::ContinuousPageViewDebug
-    {
-        Q_OBJECT
+public:
+    ContinuousPageViewDebug(QWidget *parent = 0);
+    ~ContinuousPageViewDebug();
 
-        public:
-            ContinuousPageViewDebug(QWidget *parent=0);
-            ~ContinuousPageViewDebug();
+public Q_SLOTS:
+    void setView(ContinuousPageView *view);
+    void refresh();
 
-        public Q_SLOTS:
-            void setView(ContinuousPageView *view);
-            void refresh();
+private Q_SLOTS:
+    void refreshClicked();
+    void setZoomFactor(double v);
 
-        private Q_SLOTS:
-            void refreshClicked();
-            void setZoomFactor(double v);
+private:
+    void dumpTextData();
+    void drawRangeLines();
+    void drawPageRectangles();
 
-        private:
-            void dumpTextData();
-            void drawRangeLines();
-            void drawPageRectangles();
-
-            QPointer<ContinuousPageView> m_view;
-            QGraphicsScene *m_scene;
-    };
-}
+    QPointer<ContinuousPageView> m_view;
+    QGraphicsScene *m_scene;
+};
+} // namespace QComicBook
 
 #endif

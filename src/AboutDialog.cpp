@@ -20,23 +20,22 @@
 
 using namespace QComicBook;
 
-AboutDialog::AboutDialog(QWidget *parent, const QString &caption, const QString &text, const QPixmap &logo): QDialog(parent)
+AboutDialog::AboutDialog(QWidget *parent, const QString &caption, const QString &text,
+                         const QPixmap &logo)
+    : QDialog(parent)
 {
     setupUi(this);
     setWindowTitle(caption);
     setText(text);
     if (!logo.isNull())
         about_logo->setPixmap(logo);
-    
+
     connect(bclose, SIGNAL(clicked()), this, SLOT(accept()));
 }
 
-AboutDialog::~AboutDialog()
-{
-}
+AboutDialog::~AboutDialog() { }
 
 void AboutDialog::setText(const QString &text)
 {
-        about_text->setText(text);
+    about_text->setText(text);
 }
-

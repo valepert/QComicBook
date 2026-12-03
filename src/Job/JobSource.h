@@ -13,19 +13,18 @@
 #ifndef __JOB_SOURCE_H
 #define __JOB_SOURCE_H
 
-namespace QComicBook
+namespace QComicBook {
+struct ImageJobResult;
+class ImageTransformJob;
+
+class JobSource
 {
-    struct ImageJobResult;
-    class ImageTransformJob;
+public:
+    virtual bool jobCompleted(const ImageJobResult &result) = 0;
 
-    class JobSource
-    {
-        public:
-            virtual bool jobCompleted(const ImageJobResult &result) = 0;
-
-        protected:
-            virtual ImageTransformJob* createRedrawJob() = 0;
-    };
-}
+protected:
+    virtual ImageTransformJob *createRedrawJob() = 0;
+};
+} // namespace QComicBook
 
 #endif

@@ -13,27 +13,25 @@
 #ifndef __THUMBNAILITEM_H
 #define __THUMBNAILITEM_H
 
-namespace QComicBook
+namespace QComicBook {
+class Thumbnail;
+
+class ThumbnailItem
 {
-	class Thumbnail;
+protected:
+    int pnum; //page number
+    bool loaded; //has image or is it empty?
 
-	class ThumbnailItem
-	{
-		protected:
-			int pnum; //page number
-			bool loaded; //has image or is it empty?
+public:
+    ThumbnailItem(int page);
+    virtual ~ThumbnailItem();
 
-		public:
-			ThumbnailItem(int page);
-			virtual ~ThumbnailItem();
+    virtual int page() const;
+    virtual void setLoaded(bool f);
+    virtual bool isLoaded() const;
 
-			virtual int page() const;
-			virtual void setLoaded(bool f);
-			virtual bool isLoaded() const;
-
-			virtual void setThumbnail(const Thumbnail *t);
-	};
-}
+    virtual void setThumbnail(const Thumbnail *t);
+};
+} // namespace QComicBook
 
 #endif
-

@@ -27,16 +27,17 @@ using namespace QComicBook;
 
 const int SimplePageView::EXTRA_WHEEL_SPIN = 3;
 
-SimplePageView::SimplePageView(QWidget *parent, int physicalPages, const ViewProperties& props)
-    : PageViewBase(parent, physicalPages, props)
-    , wheelupcnt(0), wheeldowncnt(0)
-    , imgLabel(NULL)
-    , m_currentPage(0) //??
+SimplePageView::SimplePageView(QWidget *parent, int physicalPages, const ViewProperties &props)
+    : PageViewBase(parent, physicalPages, props),
+      wheelupcnt(0),
+      wheeldowncnt(0),
+      imgLabel(NULL),
+      m_currentPage(0) //??
 {
     _DEBUG;
 
     recreateComicPageImage();
-    
+
     setBackground(props.background());
     setSizePolicy(QSizePolicy::Ignored, QSizePolicy::Ignored);
 }
@@ -57,8 +58,7 @@ void SimplePageView::recreateComicPageImage()
     int w = viewport()->width() - 10;
     int h = viewport()->height() - 10;
 
-    if (numOfPages())
-    {
+    if (numOfPages()) {
         imgLabel = new ComicPageImage(this, w, h, 0, props.twoPagesMode());
         scene->addItem(imgLabel);
     }
@@ -73,10 +73,9 @@ void SimplePageView::setNumOfPages(int n)
 void SimplePageView::propsChanged()
 {
     _DEBUG;
-    if (imgLabel)
-    {
-        if ((props.twoPagesMode() && !imgLabel->hasTwoPages()) || (imgLabel->hasTwoPages() && !props.twoPagesMode()))
-        {
+    if (imgLabel) {
+        if ((props.twoPagesMode() && !imgLabel->hasTwoPages())
+            || (imgLabel->hasTwoPages() && !props.twoPagesMode())) {
             recreateComicPageImage();
         }
         imgLabel->redrawImages();
@@ -89,8 +88,7 @@ void SimplePageView::propsChanged()
 void SimplePageView::jobCompleted(const ImageJobResult &result)
 {
     _DEBUG;
-    if (imgLabel)
-    {
+    if (imgLabel) {
         imgLabel->jobCompleted(result);
         updateSceneRect();
     }
@@ -106,8 +104,7 @@ void SimplePageView::setImage(const Page &img1)
     Q_ASSERT(numOfPages() > 0);
     _DEBUG << img1.getNumber();
     delRequest(img1.getNumber(), false, false);
-    if (img1.getNumber() == m_currentPage)
-    {
+    if (img1.getNumber() == m_currentPage) {
         imgLabel->setImage(img1);
         center(imgLabel);
         updateSceneRect();
@@ -122,8 +119,7 @@ void SimplePageView::setImage(const Page &img1, const Page &img2)
     Q_ASSERT(numOfPages() > 0);
     _DEBUG << img1.getNumber() << "," << img2.getNumber();
     delRequest(img1.getNumber(), true, false);
-    if (img1.getNumber() == m_currentPage)
-    {
+    if (img1.getNumber() == m_currentPage) {
         imgLabel->setImage(img1, img2);
         center(imgLabel);
         updateSceneRect();
@@ -136,31 +132,29 @@ void SimplePageView::setImage(const Page &img1, const Page &img2)
 void SimplePageView::gotoPage(int n)
 {
     _DEBUG << n;
-    if (n>= 0 && n < numOfPages())
-    {
-        if (n != m_currentPage)
-        {
+    if (n >= 0 && n < numOfPages()) {
+        if (n != m_currentPage) {
             //delRequest(m_currentPage);
         }
         m_currentPage = n = roundPageNumber(n);
 
-        addRequest(m_currentPage, props.twoPagesMode() && n+1 < numOfPages());
+        addRequest(m_currentPage, props.twoPagesMode() && n + 1 < numOfPages());
         emit currentPageChanged(n);
 
         ComicBookSettings &cfg(ComicBookSettings::instance());
-        if (cfg.preloadPages())
-        {   
+        if (cfg.preloadPages()) {
             n = nextPage(n);
-            _DEBUG << "preloading" << n;            
-            addRequest(n, props.twoPagesMode() && n < numOfPages()); // request two pages if not last page
+            _DEBUG << "preloading" << n;
+            addRequest(n,
+                       props.twoPagesMode()
+                               && n < numOfPages()); // request two pages if not last page
         }
     }
 }
 
 void SimplePageView::resizeEvent(QResizeEvent *e)
 {
-    if (imgLabel)
-    {
+    if (imgLabel) {
         imgLabel->recalcScaledSize();
     }
     PageViewBase::resizeEvent(e);
@@ -168,32 +162,25 @@ void SimplePageView::resizeEvent(QResizeEvent *e)
 
 void SimplePageView::wheelEvent(QWheelEvent *e)
 {
-    if (imgLabel)
-    {
+    if (imgLabel) {
         if (e->angleDelta().y() > 0) //scrolling up
         {
-            if (imgLabel->height() <= height() || (onTop() && ++wheelupcnt > EXTRA_WHEEL_SPIN))
-            {
+            if (imgLabel->height() <= height() || (onTop() && ++wheelupcnt > EXTRA_WHEEL_SPIN)) {
                 e->accept();
                 wheelupcnt = 0;
                 gotoPage(previousPage(m_currentPage));
-            }
-            else
-            {
+            } else {
                 QGraphicsView::wheelEvent(e);
                 wheeldowncnt = 0; //reset opposite direction counter
             }
-        }
-        else //scrolling down
+        } else //scrolling down
         {
-            if (imgLabel->height() <= height() || (onBottom() && ++wheeldowncnt > EXTRA_WHEEL_SPIN))
-            {
+            if (imgLabel->height() <= height()
+                || (onBottom() && ++wheeldowncnt > EXTRA_WHEEL_SPIN)) {
                 e->accept();
                 wheeldowncnt = 0;
                 gotoPage(nextPage(m_currentPage));
-            }
-            else
-            {
+            } else {
                 QGraphicsView::wheelEvent(e);
                 wheelupcnt = 0; //reset opposite direction counter
             }
@@ -203,12 +190,12 @@ void SimplePageView::wheelEvent(QWheelEvent *e)
 
 void SimplePageView::scrollToTop()
 {
-	verticalScrollBar()->triggerAction(QAbstractSlider::SliderToMinimum);
+    verticalScrollBar()->triggerAction(QAbstractSlider::SliderToMinimum);
 }
 
 void SimplePageView::scrollToBottom()
 {
-	verticalScrollBar()->triggerAction(QAbstractSlider::SliderToMaximum);
+    verticalScrollBar()->triggerAction(QAbstractSlider::SliderToMaximum);
 }
 
 void SimplePageView::clear()
@@ -216,7 +203,7 @@ void SimplePageView::clear()
     delRequests();
     setNumOfPages(0);
 }
-			
+
 int SimplePageView::visiblePages() const
 {
     return imgLabel ? imgLabel->numOfPages() : 0;
@@ -225,11 +212,10 @@ int SimplePageView::visiblePages() const
 int SimplePageView::viewWidth() const
 {
     return width(); //TODO?
-//    return (imgLabel->numOfPages()) ? imgLabel->width() : 0;
+    //    return (imgLabel->numOfPages()) ? imgLabel->width() : 0;
 }
 
 int SimplePageView::currentPage() const
 {
     return imgLabel ? imgLabel->pageNumber() : -1;
 }
-

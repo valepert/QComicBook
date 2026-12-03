@@ -15,75 +15,73 @@
 
 #include <QVector>
 
-namespace QComicBook
+namespace QComicBook {
+template <typename T>
+class CoordinateRangeList
 {
-    template <typename T>
-    class CoordinateRangeList
-    {
-        public:
-            CoordinateRangeList();
-            ~CoordinateRangeList();
+public:
+    CoordinateRangeList();
+    ~CoordinateRangeList();
 
-            void reset();
-            void resize(int n);
-            T& startCoordinate(unsigned int index);
-            const T& startCoordinate(unsigned int index) const;
-            T& endCoordinate(unsigned int index);
-            const T& endCoordinate(unsigned int index) const;
+    void reset();
+    void resize(int n);
+    T &startCoordinate(unsigned int index);
+    const T &startCoordinate(unsigned int index) const;
+    T &endCoordinate(unsigned int index);
+    const T &endCoordinate(unsigned int index) const;
 
-        private:
-            QVector<T> m_start;
-            QVector<T> m_end;
-    };
+private:
+    QVector<T> m_start;
+    QVector<T> m_end;
+};
 
-    template <typename T>
-    CoordinateRangeList<T>::CoordinateRangeList()
-    {
-    }
-
-    template <typename T>
-    CoordinateRangeList<T>::~CoordinateRangeList()
-    {
-    }
-
-    template <typename T>
-    void CoordinateRangeList<T>::reset()
-    {
-        m_start.clear();
-        m_end.clear();
-    }
-    
-    template <typename T>
-    void CoordinateRangeList<T>::resize(int n)
-    {
-        m_start.resize(n);
-        m_end.resize(n);
-    }
-    
-    template <typename T>
-    T& CoordinateRangeList<T>::startCoordinate(unsigned int index)
-    {
-        return m_start[index];
-    }
-    
-    template <typename T>
-    const T& CoordinateRangeList<T>::startCoordinate(unsigned int index) const
-    {
-        return m_start.at(index);
-    }
-
-    template <typename T>
-    T& CoordinateRangeList<T>::endCoordinate(unsigned int index)
-    {
-        return m_end[index];
-    }
-    
-    template <typename T>
-    const T& CoordinateRangeList<T>::endCoordinate(unsigned int index) const
-    {
-        return m_end.at(index);
-    }
+template <typename T>
+CoordinateRangeList<T>::CoordinateRangeList()
+{
 }
 
+template <typename T>
+CoordinateRangeList<T>::~CoordinateRangeList()
+{
+}
+
+template <typename T>
+void CoordinateRangeList<T>::reset()
+{
+    m_start.clear();
+    m_end.clear();
+}
+
+template <typename T>
+void CoordinateRangeList<T>::resize(int n)
+{
+    m_start.resize(n);
+    m_end.resize(n);
+}
+
+template <typename T>
+T &CoordinateRangeList<T>::startCoordinate(unsigned int index)
+{
+    return m_start[index];
+}
+
+template <typename T>
+const T &CoordinateRangeList<T>::startCoordinate(unsigned int index) const
+{
+    return m_start.at(index);
+}
+
+template <typename T>
+T &CoordinateRangeList<T>::endCoordinate(unsigned int index)
+{
+    return m_end[index];
+}
+
+template <typename T>
+const T &CoordinateRangeList<T>::endCoordinate(unsigned int index) const
+{
+    return m_end.at(index);
+}
+} // namespace QComicBook
 
 #endif

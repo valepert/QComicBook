@@ -16,16 +16,15 @@
 #include <QImage>
 #include "JobKey.h"
 
-namespace QComicBook
+namespace QComicBook {
+struct ImageJobResult
 {
-    struct ImageJobResult
-    {
-        const JobKey key;
-        const QImage image;
+    const JobKey key;
+    const QImage image;
 
-        ImageJobResult() {}
-        ImageJobResult(const JobKey &key, const QImage &img): key(key), image(img) {}
-    };
-}
+    ImageJobResult() { }
+    ImageJobResult(const JobKey &key, const QImage &img) : key(key), image(img) { }
+};
+} // namespace QComicBook
 
 #endif

@@ -15,12 +15,10 @@
 
 class QString;
 
-namespace Utility
-{
-	QString which(const QString &command); //similiar to shell 'which' command
-        void touch(const QString &path);
-        QString shortenPath(const QString &path, const QString &filler, int maxlen);
-}
+namespace Utility {
+QString which(const QString &command); //similiar to shell 'which' command
+void touch(const QString &path);
+QString shortenPath(const QString &path, const QString &filler, int maxlen);
+} // namespace Utility
 
 #endif
-

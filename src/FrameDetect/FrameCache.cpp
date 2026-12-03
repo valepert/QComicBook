@@ -14,37 +14,32 @@
 
 using namespace QComicBook;
 
-FrameCache& FrameCache::instance()
+FrameCache &FrameCache::instance()
 {
-	static FrameCache cache;
-	return cache;
+    static FrameCache cache;
+    return cache;
 }
 
-FrameCache::FrameCache()
-{
-}
+FrameCache::FrameCache() { }
 
-FrameCache::~FrameCache()
-{
-}
+FrameCache::~FrameCache() { }
 
 void FrameCache::insert(const ComicFrameList &frames)
 {
-	m_frames[frames.pageNumber()] = frames;
+    m_frames[frames.pageNumber()] = frames;
 }
 
 bool FrameCache::has(int page) const
 {
-	return m_frames.contains(page);
+    return m_frames.contains(page);
 }
 
 ComicFrameList FrameCache::get(int page) const
 {
-	return m_frames[page];
+    return m_frames[page];
 }
 
 void FrameCache::clear()
 {
-	m_frames.clear();
+    m_frames.clear();
 }
-

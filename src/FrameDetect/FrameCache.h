@@ -17,28 +17,27 @@
 #include <QMap>
 #include <ComicFrameList.h>
 
-namespace QComicBook
+namespace QComicBook {
+class FrameCache : public QObject
 {
-	class FrameCache: public QObject
-	{
-		Q_OBJECT
+    Q_OBJECT
 
-		public:
-			static FrameCache& instance();
+public:
+    static FrameCache &instance();
 
-		public slots:
-			void insert(const ComicFrameList &frames);
-			bool has(int page) const;
-			ComicFrameList get(int page) const;
-			void clear();
-		
-		private:
-			FrameCache();
-			FrameCache(const FrameCache &);
-			~FrameCache();
+public slots:
+    void insert(const ComicFrameList &frames);
+    bool has(int page) const;
+    ComicFrameList get(int page) const;
+    void clear();
 
-			QMap<int, ComicFrameList> m_frames;
-	};
-}
+private:
+    FrameCache();
+    FrameCache(const FrameCache &);
+    ~FrameCache();
+
+    QMap<int, ComicFrameList> m_frames;
+};
+} // namespace QComicBook
 
 #endif

@@ -14,39 +14,36 @@
 #include "DirReader.h"
 #include "NaturalComparator.h"
 
-DirReader::DirReader(QDir::SortFlags sortFlags, int maxDepth): flags(sortFlags), maxDirDepth(maxDepth)
+DirReader::DirReader(QDir::SortFlags sortFlags, int maxDepth)
+    : flags(sortFlags), maxDirDepth(maxDepth)
 {
 }
 
-DirReader::~DirReader()
-{
-}
+DirReader::~DirReader() { }
 
 void DirReader::recurseDir(const QString &path, int curDepth)
 {
-	QDir dir(path);
-	dir.setSorting(flags);
-	dir.setFilter(QDir::AllDirs|QDir::Files);
-	QStringList files = dir.entryList();
-	std::sort(files.begin(), files.end(), NaturalComparator());
+    QDir dir(path);
+    dir.setSorting(flags);
+    dir.setFilter(QDir::AllDirs | QDir::Files);
+    QStringList files = dir.entryList();
+    std::sort(files.begin(), files.end(), NaturalComparator());
 
-	foreach (QString f, files)
+    foreach (QString f, files) {
+        if (f == "." || f == "..") //FIXME: use no-dot and no-dot-dot filter
+            continue;
+        QFileInfo finf(dir, f);
+        fileHandler(finf);
+        if (finf.isDir()) // && (finf.absoluteFilePath() != path))
         {
-            if (f == "." || f == "..") //FIXME: use no-dot and no-dot-dot filter
-                continue;
-            QFileInfo finf(dir, f);
-            fileHandler(finf);
-            if (finf.isDir()) // && (finf.absoluteFilePath() != path))
-            {
-                if (curDepth < maxDirDepth)
-                {
-                    recurseDir(finf.absoluteFilePath(), curDepth+1);
-                }
+            if (curDepth < maxDirDepth) {
+                recurseDir(finf.absoluteFilePath(), curDepth + 1);
             }
-	}
+        }
+    }
 }
 
 void DirReader::visit(const QString &path)
 {
-	recurseDir(path, 0);
+    recurseDir(path, 0);
 }

@@ -21,9 +21,7 @@ ZipArchiverStrategy::ZipArchiverStrategy()
 {
 }
 
-ZipArchiverStrategy::~ZipArchiverStrategy()
-{
-}
+ZipArchiverStrategy::~ZipArchiverStrategy() { }
 
 void ZipArchiverStrategy::configure()
 {
@@ -32,8 +30,7 @@ void ZipArchiverStrategy::configure()
     addExtension(".cbr");
     setExecutables("unzip");
 
-    if (which("unzip") != QString())
-    {
+    if (which("unzip") != QString()) {
         setExtractArguments("unzip @F");
         setListArguments("unzip -l @F");
         setSupported();

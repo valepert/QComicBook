@@ -22,50 +22,50 @@
 
 using namespace QComicBook;
 
-ComicBookInfo::ComicBookInfo(QWidget *parent, ImgSink &sink, const QFont &f): QDialog(parent), font(f)
+ComicBookInfo::ComicBookInfo(QWidget *parent, ImgSink &sink, const QFont &f)
+    : QDialog(parent), font(f)
 {
-	setModal(true);
-	setWindowTitle(tr("QComicBook info"));
-	resize(640, 480);
+    setModal(true);
+    setWindowTitle(tr("QComicBook info"));
+    resize(640, 480);
 
-	QVBoxLayout *lay = new QVBoxLayout(this);
-	tabs = new QTabWidget(this);
-	lay->addWidget(tabs);
+    QVBoxLayout *lay = new QVBoxLayout(this);
+    tabs = new QTabWidget(this);
+    lay->addWidget(tabs);
 
-	setupDescriptionTabs(sink);
-	//setupGeneralTab(sink);
-	
-	//
-	// setup buttons
-	QDialogButtonBox *buttons = new QDialogButtonBox(QDialogButtonBox::Close, Qt::Horizontal, this);
-	lay->addWidget(buttons);
-	connect(buttons, SIGNAL(rejected()), this, SLOT(accept()));
+    setupDescriptionTabs(sink);
+    //setupGeneralTab(sink);
+
+    //
+    // setup buttons
+    QDialogButtonBox *buttons = new QDialogButtonBox(QDialogButtonBox::Close, Qt::Horizontal, this);
+    lay->addWidget(buttons);
+    connect(buttons, SIGNAL(rejected()), this, SLOT(accept()));
 }
 
 void ComicBookInfo::setupDescriptionTabs(const ImgSink &sink)
 {
-	const QStringList desc = sink.getDescription(); 
-	QStringList::const_iterator it = desc.begin();
-	while (it != desc.end())
-	{
-		QWidget *w = new QWidget(this);
-		QVBoxLayout *l = new QVBoxLayout(w);
-		QTextEdit *txt = new QTextEdit(w);
-		l->addWidget(txt);
-		tabs->addTab(w, *it);
-		it++;
-		if (it == desc.end())
-			break;
-		txt->setReadOnly(true);
-		txt->setFont(font);
-		txt->setPlainText(*it);
-		it++;
-	}
+    const QStringList desc = sink.getDescription();
+    QStringList::const_iterator it = desc.begin();
+    while (it != desc.end()) {
+        QWidget *w = new QWidget(this);
+        QVBoxLayout *l = new QVBoxLayout(w);
+        QTextEdit *txt = new QTextEdit(w);
+        l->addWidget(txt);
+        tabs->addTab(w, *it);
+        it++;
+        if (it == desc.end())
+            break;
+        txt->setReadOnly(true);
+        txt->setFont(font);
+        txt->setPlainText(*it);
+        it++;
+    }
 }
 
 void ComicBookInfo::setupGeneralTab(ImgSink & /*sink*/)
 {
-	/*QWidget *w = new QWidget(this);
+    /*QWidget *w = new QWidget(this);
 	QVBoxLayout *l = new QVBoxLayout(w);
 	QTextEdit *txt = new QTextEdit(w);
 	l->addWidget(txt);
@@ -80,4 +80,3 @@ ComicBookInfo::~ComicBookInfo()
 {
     _DEBUG;
 }
-
