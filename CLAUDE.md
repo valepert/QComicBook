@@ -82,6 +82,10 @@ After changing `data/qcomicbook.desktop`, check it with `desktop-file-validate`
 - Documentation (README.md, the man page, ChangeLog) is updated with small
   edits in its existing style. A rename or format change goes in its own commit.
 - New user-visible strings use `tr()`.
+- Code in `src/` follows Qt's style in `.clang-format`: run `clang-format -i`
+  on the `.cpp` and `.h` files you change (`brew install clang-format` on
+  macOS). A commit that only reformats goes in `.git-blame-ignore-revs`, and a
+  PR with one is merged with a merge commit, so the listed hash stays valid.
 
 ## Releases
 
