@@ -1,0 +1,154 @@
+# Builds QComicBook on FreeBSD in a virtual machine, checks what
+# `cmake --install` installs, and runs a short headless smoke test, as the
+# FreeBSD port graphics/qcomicbook builds it from source.
+name: FreeBSD
+
+on:
+  push:
+    branches: [master]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  freebsd:
+    strategy:
+      fail-fast: false
+      matrix:
+        # the newest release of each major version the port is built for
+        release: ["14", "15"]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Start FreeBSD
+        uses: vmactions/freebsd-vm@v1
+        with:
+          release: ${{ matrix.release }}
+          copyback: false
+          # 7-Zip's 7zz opens .cb7 and unrar opens .cbr, as with the port's
+          # 7ZIP and RAR options; tar, part of FreeBSD, opens .cbt
+          prepare: |
+            pkg install -y cmake pkgconf qt6-base qt6-tools poppler-qt6 7-zip unrar
+            freebsd-version
+
+      - name: Build
+        shell: freebsd {0}
+        run: |
+          # outside the workspace, which is copied into the VM before each step
+          cmake -S . -B /tmp/build
+          cmake --build /tmp/build -j"$(sysctl -n hw.ncpu)"
+
+      - name: Install
+        shell: freebsd {0}
+        run: |
+          cmake --install /tmp/build --prefix /tmp/install
+          test -x /tmp/install/bin/qcomicbook
+          translations=$(ls /tmp/install/share/qcomicbook/i18n/*.qm | wc -l)
+          expected=$(ls i18n/*.ts | wc -l)
+          if [ "$translations" -ne "$expected" ]; then
+            echo "::error::installed $translations translations, expected $expected"
+            exit 1
+          fi
+
+      - name: Smoke test
+        shell: freebsd {0}
+        run: |
+          # a folder of images
+          pages=/tmp/pages
+          mkdir -p "$pages"
+          for i in 1 2 3; do cp data/qcomicbook-splash.png "$pages/page$i.png"; done
+
+          # a one-page PDF (a filled rectangle, no fonts), rendered by Poppler;
+          # $(( )) drops the spaces that FreeBSD's wc puts before the number
+          pdf=/tmp/test.pdf
+          printf '%%PDF-1.4\n' > "$pdf"
+          offsets=""
+          add() { offsets="$offsets $(($(wc -c < "$pdf")))"; printf '%s\n' "$1" >> "$pdf"; }
+          add '1 0 obj << /Type /Catalog /Pages 2 0 R >> endobj'
+          add '2 0 obj << /Type /Pages /Kids [3 0 R] /Count 1 >> endobj'
+          add '3 0 obj << /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Contents 4 0 R >> endobj'
+          content='0 0 1 rg 100 100 395 642 re f'
+          add "4 0 obj << /Length ${#content} >> stream
+          $content
+          endstream endobj"
+          xref=$(($(wc -c < "$pdf")))
+          {
+            printf 'xref\n0 5\n0000000000 65535 f \n'
+            for offset in $offsets; do printf '%010d 00000 n \n' "$offset"; done
+            printf 'trailer << /Size 5 /Root 1 0 R >>\nstartxref\n%d\n%%%%EOF\n' "$xref"
+          } >> "$pdf"
+
+          # open each without a display, at normal and 2x (high-DPI) scale:
+          # the app must keep running and redraw pages at the expected size
+          for target in "$pages" "$pdf"; do
+            for scale in 1 2; do
+              log=/tmp/smoke.log
+              QT_QPA_PLATFORM=offscreen QT_SCALE_FACTOR=$scale /tmp/build/src/qcomicbook "$target" > "$log" 2>&1 &
+              pid=$!
+              sleep 5
+              if ! kill -0 "$pid" 2> /dev/null; then
+                cat "$log"
+                echo "::error::qcomicbook exited early opening $(basename "$target") at scale $scale"
+                exit 1
+              fi
+              kill "$pid"
+              wait "$pid" || true
+              if grep -q "wrong size" "$log"; then
+                cat "$log"
+                echo "::error::pages redrawn at the wrong size opening $(basename "$target") at scale $scale"
+                exit 1
+              fi
+              echo "$(basename "$target") at scale $scale: ok"
+            done
+          done
+
+      - name: Smoke test archives
+        shell: freebsd {0}
+        run: |
+          # small sample comics (4 public domain pages) from clach04/sample_reading_media,
+          # extracted with FreeBSD's tar, which also reads zip files
+          samples=/tmp/samples
+          mkdir -p "$samples"
+          fetch -q -o "$samples/sample_reading_media.zip" \
+              https://github.com/clach04/sample_reading_media/releases/download/v0.2/sample_reading_media.zip
+          if [ "$(sha256 -q "$samples/sample_reading_media.zip")" != \
+              7563d57566e6a851e10ce75823751289faad3e013ae124cc5957000731eda592 ]; then
+            echo "::error::sample_reading_media.zip: wrong checksum"
+            exit 1
+          fi
+          tar -xf "$samples/sample_reading_media.zip" -C "$samples" '*bobby_make_believe_sample*.cb[r7t]'
+          comics=$(find "$samples" -name '*bobby_make_believe_sample*.cb[r7t]' | wc -l)
+          # .cbr, .cb7 and .cbt, and .cb7 and .cbt with the pages in a folder
+          if [ "$comics" -ne 5 ]; then
+            echo "::error::found $comics sample comics, expected 5"
+            exit 1
+          fi
+
+          # open each without a display: the app must keep running and
+          # extract all the pages into its temporary folder
+          for comic in $(find "$samples" -name '*bobby_make_believe_sample*.cb[r7t]'); do
+            name=$(basename "$comic")
+            tmp="/tmp/tmp-$name"
+            log=/tmp/smoke.log
+            mkdir -p "$tmp"
+            TMPDIR="$tmp" QT_QPA_PLATFORM=offscreen /tmp/build/src/qcomicbook "$comic" > "$log" 2>&1 &
+            pid=$!
+            sleep 5
+            if ! kill -0 "$pid" 2> /dev/null; then
+              cat "$log"
+              echo "::error::qcomicbook exited early opening $name"
+              exit 1
+            fi
+            kill "$pid"
+            wait "$pid" || true
+            pages=$(find "$tmp" -name '*.jpg' | wc -l)
+            if [ "$pages" -ne 4 ]; then
+              cat "$log"
+              echo "::error::$name: extracted $pages pages, expected 4"
+              exit 1
+            fi
+            echo "$name: ok"
+          done
