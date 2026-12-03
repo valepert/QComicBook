@@ -16,33 +16,31 @@
 #include <QDialog>
 #include "ui_ConfigDialog.h"
 
-namespace QComicBook
+namespace QComicBook {
+class ComicBookSettings;
+class ComicBookCfgDialog : public QDialog, private Ui::ConfigDialog
 {
-	class ComicBookSettings;
-	class ComicBookCfgDialog: public QDialog, private Ui::ConfigDialog
-	{
-		Q_OBJECT
+    Q_OBJECT
 
-		private:
-			ComicBookSettings *cfg;
-			QFont font;
+private:
+    ComicBookSettings *cfg;
+    QFont font;
 
-			void updateFontPreview();
- 
-                signals:
-                        void displaySettingsChanged();
+    void updateFontPreview();
 
-		protected slots:
-			virtual void accept();
-			void showBackgroundDialog();
-			void showFontDialog();
-                        void showTempDirDialog();
+signals:
+    void displaySettingsChanged();
 
-		public:
-			ComicBookCfgDialog(QWidget *parent, ComicBookSettings *cfg);
-			virtual ~ComicBookCfgDialog();
-	};
-}
+protected slots:
+    virtual void accept();
+    void showBackgroundDialog();
+    void showFontDialog();
+    void showTempDirDialog();
+
+public:
+    ComicBookCfgDialog(QWidget *parent, ComicBookSettings *cfg);
+    virtual ~ComicBookCfgDialog();
+};
+} // namespace QComicBook
 
 #endif
-

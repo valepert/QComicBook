@@ -16,20 +16,19 @@
 #include <QDialog>
 #include "ui_PrintProgressDialog.h"
 
-namespace QComicBook
+namespace QComicBook {
+class PrintProgressDialog : public QDialog, private Ui::PrintProgressDialog
 {
-    class PrintProgressDialog: public QDialog, private Ui::PrintProgressDialog
-    {
     Q_OBJECT
 
-    public:
-        PrintProgressDialog(QWidget *parent);
+public:
+    PrintProgressDialog(QWidget *parent);
 
-    public slots:
-        void setPage(int n);
-    signals:
-        void abort();
-    };
-}
+public slots:
+    void setPage(int n);
+signals:
+    void abort();
+};
+} // namespace QComicBook
 
 #endif

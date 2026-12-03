@@ -16,13 +16,12 @@
 #include "ComicBookDebug.h"
 
 using namespace QComicBook;
-LoaderThreadBase::LoaderThreadBase(): QThread(), prio(QThread::LowPriority), sink(NULL), stopped(false)
+LoaderThreadBase::LoaderThreadBase()
+    : QThread(), prio(QThread::LowPriority), sink(NULL), stopped(false)
 {
 }
 
-LoaderThreadBase::~LoaderThreadBase()
-{
-}
+LoaderThreadBase::~LoaderThreadBase() { }
 
 void LoaderThreadBase::setPriority(QThread::Priority p)
 {
@@ -44,8 +43,7 @@ void LoaderThreadBase::request(int page)
 
     loaderMutex.lock();
     const LoadRequest req(page, false);
-    if (requests.contains(req))
-    {
+    if (requests.contains(req)) {
         _DEBUG << "requests queue already has" << page;
         loaderMutex.unlock();
         return;
@@ -61,8 +59,7 @@ void LoaderThreadBase::requestTwoPages(int page)
 
     loaderMutex.lock();
     const LoadRequest req(page, true);
-    if (requests.contains(req))
-    {
+    if (requests.contains(req)) {
         _DEBUG << "requests queue (2 pages) already has" << page;
         loaderMutex.unlock();
         return;
@@ -74,8 +71,7 @@ void LoaderThreadBase::requestTwoPages(int page)
 
 void LoaderThreadBase::request(int first, int n)
 {
-    for (int i=first; i<first+n; i++)
-    {
+    for (int i = first; i < first + n; i++) {
         request(i);
     }
 }
@@ -116,22 +112,19 @@ void LoaderThreadBase::stop()
 
 void LoaderThreadBase::run()
 {
-    for (;;)
-    {
+    for (;;) {
         condMutex.lock();
         reqCond.wait(&condMutex);
         condMutex.unlock();
-        	
+
         for (;;) {
             loaderMutex.lock();
-            if (stopped)
-            {
+            if (stopped) {
                 loaderMutex.unlock();
                 return;
             }
 
-            if (requests.empty())
-            {
+            if (requests.empty()) {
                 loaderMutex.unlock();
                 break;
             }
@@ -140,13 +133,11 @@ void LoaderThreadBase::run()
             loaderMutex.unlock();
 
             sinkMutex.lock(); //TODO is it safe to lock when process() may emit signal?
-            if (sink)
-            {
+            if (sink) {
                 _DEBUG << "loading" << req.pageNumber;
                 process(req);
             }
             sinkMutex.unlock();
-	}
+        }
     }
 }
-

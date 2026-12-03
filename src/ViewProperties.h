@@ -16,40 +16,39 @@
 #include <QObject>
 #include "ViewPropertiesData.h"
 
-namespace QComicBook
-{
-    enum ViewType { Simple, Continuous, Frame };
+namespace QComicBook {
+enum ViewType { Simple, Continuous, Frame };
 
-    class ViewProperties: public QObject
-    {
+class ViewProperties : public QObject
+{
     Q_OBJECT
 
-    signals:
-        void changed();
+signals:
+    void changed();
 
-    public:
-        ViewProperties();
-        ViewProperties(const ViewProperties &props);
+public:
+    ViewProperties();
+    ViewProperties(const ViewProperties &props);
 
-        void setFromSettings();
-        int angle() const;
-        void setAngle(Rotation r, bool notify=true);
-        Size size() const;
-        void setSize(Size s);
-        bool pageNumbers() const;
-        void setPageNumbers(bool f);
-        QColor background() const;
-        void setBackground(const QColor &c);
-        bool continuousScrolling() const;
-        void setTwoPagesMode(bool f);
-        bool twoPagesMode() const;
-        void setMangaMode(bool f);
-        bool mangaMode() const;
-        const ViewPropertiesData& getProperties() const;
+    void setFromSettings();
+    int angle() const;
+    void setAngle(Rotation r, bool notify = true);
+    Size size() const;
+    void setSize(Size s);
+    bool pageNumbers() const;
+    void setPageNumbers(bool f);
+    QColor background() const;
+    void setBackground(const QColor &c);
+    bool continuousScrolling() const;
+    void setTwoPagesMode(bool f);
+    bool twoPagesMode() const;
+    void setMangaMode(bool f);
+    bool mangaMode() const;
+    const ViewPropertiesData &getProperties() const;
 
-    private:
-        ViewPropertiesData m_data;
-    };
-}
+private:
+    ViewPropertiesData m_data;
+};
+} // namespace QComicBook
 
 #endif

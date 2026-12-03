@@ -19,35 +19,34 @@
 #include <QList>
 #include <ComicFrameList.h>
 
-namespace QComicBook
+namespace QComicBook {
+class Page;
+
+class FrameDetectThread : public QThread
 {
-	class Page;
+    Q_OBJECT
 
-	class FrameDetectThread: public QThread
-	{
-		Q_OBJECT
+public:
+    FrameDetectThread();
+    ~FrameDetectThread();
 
-		public:
-			FrameDetectThread();
-			~FrameDetectThread();
+    virtual void run();
+    void stop();
+    void clear();
 
-			virtual void run();
-			void stop();
-			void clear();
+public slots:
+    void process(const Page &p);
 
-		public slots:
-			void process(const Page &p);
+signals:
+    void framesReady(const ComicFrameList &frames);
 
-		signals:
-			void framesReady(const ComicFrameList &frames);
-
-		private:
-			volatile bool m_stop;
-			QList<Page> m_pages;
-			QMutex m_processListMtx;
-			QMutex m_condMtx;
-			QWaitCondition m_reqCond;
-	};
-}
+private:
+    volatile bool m_stop;
+    QList<Page> m_pages;
+    QMutex m_processListMtx;
+    QMutex m_condMtx;
+    QWaitCondition m_reqCond;
+};
+} // namespace QComicBook
 
 #endif

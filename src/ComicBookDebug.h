@@ -16,9 +16,9 @@
 #include <QDebug>
 
 #ifdef DEBUG
-#define QComicBookDebug(block) { block }
+#  define QComicBookDebug(block) { block }
 #else
-#define QComicBookDebug(block)
+#  define QComicBookDebug(block)
 #endif
 
 #define _DEBUG qDebug() << Q_FUNC_INFO << ':'

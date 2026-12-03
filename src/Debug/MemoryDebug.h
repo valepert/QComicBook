@@ -16,25 +16,24 @@
 #include <QWidget>
 #include "../ui_MemoryDebug.h"
 
-namespace QComicBook
+namespace QComicBook {
+class MemoryDebug : public QWidget, private Ui::MemoryDebug
 {
-    class MemoryDebug: public QWidget, private Ui::MemoryDebug
-    {
-        Q_OBJECT
+    Q_OBJECT
 
-        public:
-            MemoryDebug(QWidget *parent=0);
-            ~MemoryDebug();
+public:
+    MemoryDebug(QWidget *parent = 0);
+    ~MemoryDebug();
 
-        public Q_SLOTS:
-            void refresh();
+public Q_SLOTS:
+    void refresh();
 
-        private Q_SLOTS:
-            void refreshClicked();
-          
-        private:
-            void appendObjectCount(const QString &className, int count, int total);
-    };
-}
+private Q_SLOTS:
+    void refreshClicked();
+
+private:
+    void appendObjectCount(const QString &className, int count, int total);
+};
+} // namespace QComicBook
 
 #endif

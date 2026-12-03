@@ -12,12 +12,10 @@
 
 #include "MemoryDebug.h"
 #include "ComicImage.h"
- 
-namespace QComicBook
-{
 
-MemoryDebug::MemoryDebug(QWidget *parent):
-    QWidget(parent)
+namespace QComicBook {
+
+MemoryDebug::MemoryDebug(QWidget *parent) : QWidget(parent)
 {
     setupUi(this);
     setAttribute(Qt::WA_DeleteOnClose);
@@ -26,9 +24,7 @@ MemoryDebug::MemoryDebug(QWidget *parent):
     connect(closeButton, SIGNAL(clicked()), this, SLOT(close()));
 }
 
-MemoryDebug::~MemoryDebug()
-{
-}
+MemoryDebug::~MemoryDebug() { }
 
 void MemoryDebug::refreshClicked()
 {
@@ -38,13 +34,16 @@ void MemoryDebug::refreshClicked()
 void MemoryDebug::refresh()
 {
     debug_text->clear();
-    appendObjectCount("ComicImage", Counted<ComicImage>::objectCount(), Counted<ComicImage>::objectTotal());
-    appendObjectCount("ImageTransformJob", Counted<ImageTransformJob>::objectCount(), Counted<ImageTransformJob>::objectTotal());
+    appendObjectCount("ComicImage", Counted<ComicImage>::objectCount(),
+                      Counted<ComicImage>::objectTotal());
+    appendObjectCount("ImageTransformJob", Counted<ImageTransformJob>::objectCount(),
+                      Counted<ImageTransformJob>::objectTotal());
 }
 
 void MemoryDebug::appendObjectCount(const QString &className, int count, int total)
 {
-    debug_text->appendPlainText(QString("%1\t%2\t %3").arg(className, QString::number(count), QString::number(total)));
+    debug_text->appendPlainText(
+            QString("%1\t%2\t %3").arg(className, QString::number(count), QString::number(total)));
 }
 
-}
+} // namespace QComicBook

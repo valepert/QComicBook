@@ -15,22 +15,21 @@
 
 #include "ArchiverStrategy.h"
 
-namespace QComicBook
+namespace QComicBook {
+class RarArchiverStrategy : public ArchiverStrategy
 {
-    class RarArchiverStrategy: public ArchiverStrategy
-    {
-    public:
-        RarArchiverStrategy();
-        virtual ~RarArchiverStrategy();
+public:
+    RarArchiverStrategy();
+    virtual ~RarArchiverStrategy();
 
-        virtual void configure();
-        virtual QList<ArchiverHint> getHints() const;
+    virtual void configure();
+    virtual QList<ArchiverHint> getHints() const;
 
-    private:
-        static bool isNonfreeUnrar();
+private:
+    static bool isNonfreeUnrar();
 
-        bool free_unrar;
-    };
-}
+    bool free_unrar;
+};
+} // namespace QComicBook
 
 #endif

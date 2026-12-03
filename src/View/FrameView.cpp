@@ -23,11 +23,12 @@
 
 using namespace QComicBook;
 
-FrameView::FrameView(QWidget *parent, int physicalPages, const ViewProperties& props)
-    : PageViewBase(parent, physicalPages, props)
-	, m_currentPage(0) //??
-	, m_currentFrame(0)
-	, m_frame(0)
+FrameView::FrameView(QWidget *parent, int physicalPages, const ViewProperties &props)
+    : PageViewBase(parent, physicalPages, props),
+      m_currentPage(0) //??
+      ,
+      m_currentFrame(0),
+      m_frame(0)
 {
     /*  QWidget *w = new QWidget(this);
     w->setSizePolicy(QSizePolicy(QSizePolicy::MinimumExpanding, QSizePolicy::MinimumExpanding));
@@ -37,34 +38,29 @@ FrameView::FrameView(QWidget *parent, int physicalPages, const ViewProperties& p
     m_layout->setAlignment(Qt::AlignCenter);
     setWidget(w);*/
 
-	m_frame = new ComicFrameImage(this, viewport()->width() - 10, viewport()->height() - 10);
-	scene->addItem(m_frame);
+    m_frame = new ComicFrameImage(this, viewport()->width() - 10, viewport()->height() - 10);
+    scene->addItem(m_frame);
 
     ///setWidgetResizable(true);
-    
+
     setBackground(props.background());
     setSizePolicy(QSizePolicy::Ignored, QSizePolicy::Ignored);
 }
 
-FrameView::~FrameView()
-{
+FrameView::~FrameView() { }
 
-}
-			
 void FrameView::setImage(const Page &img1)
 {
     _DEBUG << img1.getNumber();
-    if (img1.getNumber() == m_currentPage)
-    {
+    if (img1.getNumber() == m_currentPage) {
         m_page = img1;
     }
 }
 
 void FrameView::setImage(const Page &img1, const Page & /*img2*/)
-{   
+{
     _DEBUG << img1.getNumber();
-    if (img1.getNumber() == m_currentPage)
-    {
+    if (img1.getNumber() == m_currentPage) {
         m_page = img1;
     }
 }
@@ -72,8 +68,7 @@ void FrameView::setImage(const Page &img1, const Page & /*img2*/)
 void FrameView::setFrames(const ComicFrameList &frames)
 {
     _DEBUG << frames.pageNumber() << frames.count();
-    if (frames.pageNumber() == m_currentPage)
-    {
+    if (frames.pageNumber() == m_currentPage) {
         m_frames = frames;
         m_frames.sort(props.mangaMode());
         m_currentFrame = 0;
@@ -83,61 +78,52 @@ void FrameView::setFrames(const ComicFrameList &frames)
 
 void FrameView::nextFrame()
 {
-	if (m_currentFrame < m_frames.count() - 1)
-	{
-		++m_currentFrame;
-		gotoFrame(m_currentFrame);
-	}
-	else
-	{
-		gotoPage(m_currentPage + 1);
-	}
+    if (m_currentFrame < m_frames.count() - 1) {
+        ++m_currentFrame;
+        gotoFrame(m_currentFrame);
+    } else {
+        gotoPage(m_currentPage + 1);
+    }
 }
 
 void FrameView::prevFrame()
 {
-	if (m_currentFrame > 0)
-	{
-		--m_currentFrame;
-		gotoFrame(m_currentFrame);
-	}
-	else
-	{
-		gotoPage(m_currentPage - 1);
-	}
+    if (m_currentFrame > 0) {
+        --m_currentFrame;
+        gotoFrame(m_currentFrame);
+    } else {
+        gotoPage(m_currentPage - 1);
+    }
 }
 
 void FrameView::gotoFrame(int n)
 {
-	if (n < m_frames.count())
-	{
-		m_currentFrame = n;
-		const ComicFrame f(m_frames[n]);
-		m_frame->setFrame(m_page, f);
-                center(m_frame);
-                updateSceneRect();
-	}
+    if (n < m_frames.count()) {
+        m_currentFrame = n;
+        const ComicFrame f(m_frames[n]);
+        m_frame->setFrame(m_page, f);
+        center(m_frame);
+        updateSceneRect();
+    }
 }
 
 void FrameView::clear()
 {
-	m_frame->clear();
+    m_frame->clear();
 }
 
 void FrameView::gotoPage(int n)
 {
-	if (n>= 0 && n < numOfPages())
-    {
+    if (n >= 0 && n < numOfPages()) {
         m_currentPage = n = roundPageNumber(n);
 
         addRequest(m_currentPage, false);
         emit currentPageChanged(n);
 
         ComicBookSettings &cfg(ComicBookSettings::instance());
-        if (cfg.preloadPages() && n < numOfPages())
-        {   
+        if (cfg.preloadPages() && n < numOfPages()) {
             ++n;
-            _DEBUG << "preloading" << n;            
+            _DEBUG << "preloading" << n;
             addRequest(n, false);
         }
     }
@@ -146,25 +132,24 @@ void FrameView::gotoPage(int n)
 void FrameView::scrollToTop()
 {
 
-	verticalScrollBar()->triggerAction(QAbstractSlider::SliderToMinimum);
+    verticalScrollBar()->triggerAction(QAbstractSlider::SliderToMinimum);
 }
 
 void FrameView::scrollToBottom()
 {
-	verticalScrollBar()->triggerAction(QAbstractSlider::SliderToMaximum);
+    verticalScrollBar()->triggerAction(QAbstractSlider::SliderToMaximum);
 }
-            
+
 void FrameView::propsChanged()
 {
-	m_frames.sort(props.mangaMode());
-	gotoFrame(m_currentFrame);
+    m_frames.sort(props.mangaMode());
+    gotoFrame(m_currentFrame);
 }
 
 void FrameView::jobCompleted(const ImageJobResult &result)
 {
     _DEBUG;
-    if (m_frame)
-    {
+    if (m_frame) {
         m_frame->jobCompleted(result);
         updateSceneRect();
     }
@@ -172,7 +157,7 @@ void FrameView::jobCompleted(const ImageJobResult &result)
 
 int FrameView::visiblePages() const
 {
-	return 1;
+    return 1;
 }
 
 int FrameView::viewWidth() const
@@ -183,15 +168,13 @@ int FrameView::viewWidth() const
 
 int FrameView::currentPage() const
 {
-	return m_currentPage;
+    return m_currentPage;
 }
 
 void FrameView::resizeEvent(QResizeEvent *e)
 {
-    if (m_frame)
-    {
+    if (m_frame) {
         m_frame->recalcScaledSize();
     }
     PageViewBase::resizeEvent(e);
 }
-

@@ -20,34 +20,34 @@
 
 class QPrinter;
 
-namespace QComicBook
-{
-    class ImgSink;
+namespace QComicBook {
+class ImgSink;
 
-    class PrinterThread: public QThread
-    {
+class PrinterThread : public QThread
+{
     Q_OBJECT
 
-    public:
-        PrinterThread(QSharedPointer<ImgSink> sink, QSharedPointer<QPrinter> printer, QAbstractPrintDialog::PrintRange range, int from, int to);
-        ~PrinterThread();
-        void run();
+public:
+    PrinterThread(QSharedPointer<ImgSink> sink, QSharedPointer<QPrinter> printer,
+                  QAbstractPrintDialog::PrintRange range, int from, int to);
+    ~PrinterThread();
+    void run();
 
-   public slots:
-        void abort();
+public slots:
+    void abort();
 
-    signals:
-        void printing(int n);
+signals:
+    void printing(int n);
 
-    private:
-        QMutex m_printMtx;
-        bool m_abort;
-        QSharedPointer<QPrinter> m_printer;
-        QSharedPointer<ImgSink> m_sink;
-        QAbstractPrintDialog::PrintRange m_range;
-        int m_from;
-        int m_to;
-    };
-}
+private:
+    QMutex m_printMtx;
+    bool m_abort;
+    QSharedPointer<QPrinter> m_printer;
+    QSharedPointer<ImgSink> m_sink;
+    QAbstractPrintDialog::PrintRange m_range;
+    int m_from;
+    int m_to;
+};
+} // namespace QComicBook
 
 #endif

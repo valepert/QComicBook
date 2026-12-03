@@ -20,43 +20,41 @@
 class QPixmap;
 class QMenu;
 class QListWidgetItem;
- 
-namespace QComicBook
+
+namespace QComicBook {
+class Thumbnail;
+
+class ThumbnailsView : public QListWidget
 {
-	class Thumbnail;
+    Q_OBJECT
 
-	class ThumbnailsView: public QListWidget
-	{
-		Q_OBJECT
+private:
+    int numpages;
+    QPixmap *emptypage;
+    QVector<IconViewThumbnail *> icons;
+    QMenu *menu;
+    QListWidgetItem *selected;
 
-		private:
-			int numpages;
-			QPixmap *emptypage;
-			QVector<IconViewThumbnail *> icons;
-			QMenu *menu;
-			QListWidgetItem *selected;
+signals:
+    void requestedPage(int n, bool force);
 
-		signals:
-			void requestedPage(int n, bool force);
+protected slots:
+    void onDoubleClick(QListWidgetItem *item);
+    void goToPageAction();
+    virtual void contextMenuEvent(QContextMenuEvent *e);
 
-		protected slots:
-			void onDoubleClick(QListWidgetItem *item);
-			void goToPageAction();
-			virtual void contextMenuEvent(QContextMenuEvent *e);
+public:
+    ThumbnailsView(QWidget *parent);
+    virtual ~ThumbnailsView();
+    virtual bool isLoaded(int n) const;
 
-		public:
-			ThumbnailsView(QWidget *parent);
-			virtual ~ThumbnailsView();
-			virtual bool isLoaded(int n) const;
-
-		public slots:
-			void setPages(int pages);
-			void setPage(int n, const QPixmap &img);
-			void setPage(const Thumbnail &t);
-			void clear();
-			void scrollToPage(int n);
-	};
-}
+public slots:
+    void setPages(int pages);
+    void setPage(int n, const QPixmap &img);
+    void setPage(const Thumbnail &t);
+    void clear();
+    void scrollToPage(int n);
+};
+} // namespace QComicBook
 
 #endif
-

@@ -19,25 +19,23 @@
 #include <QImage>
 #include <QMutex>
 
-namespace QComicBook
+namespace QComicBook {
+class ImgCache
 {
-	class ImgCache
-	{
-		private:
-			QCache<int, QImage> cache;
-			bool autoAdjust;
-			int maxItemSizeSoFar;
-			QMutex mtx;
+private:
+    QCache<int, QImage> cache;
+    bool autoAdjust;
+    int maxItemSizeSoFar;
+    QMutex mtx;
 
-		public:
-			ImgCache(int size=1);
-			virtual ~ImgCache();
+public:
+    ImgCache(int size = 1);
+    virtual ~ImgCache();
 
-			virtual void setSize(int size, bool autoAdjust=false);
-			void insertImage(int page, const QImage &img);
-			bool get(int num, QImage &img);
-	};
-}
+    virtual void setSize(int size, bool autoAdjust = false);
+    void insertImage(int page, const QImage &img);
+    bool get(int num, QImage &img);
+};
+} // namespace QComicBook
 
 #endif
-

@@ -16,14 +16,9 @@
 using namespace QComicBook;
 using Utility::which;
 
-P7zipArchiverStrategy::P7zipArchiverStrategy()
-    : ArchiverStrategy("p7zip", FileSignature())
-{
-}
+P7zipArchiverStrategy::P7zipArchiverStrategy() : ArchiverStrategy("p7zip", FileSignature()) { }
 
-P7zipArchiverStrategy::~P7zipArchiverStrategy()
-{
-}
+P7zipArchiverStrategy::~P7zipArchiverStrategy() { }
 
 void P7zipArchiverStrategy::configure()
 {
@@ -32,20 +27,15 @@ void P7zipArchiverStrategy::configure()
 
     setExecutables("7z", "7zz", "7zr");
 
-    if (which("7z") != QString())
-    {
+    if (which("7z") != QString()) {
         setExtractArguments("7z x @F");
         setListArguments("7z l @F");
         setSupported();
-    }
-    else if (which("7zz") != QString())
-    {
+    } else if (which("7zz") != QString()) {
         setExtractArguments("7zz x @F");
         setListArguments("7zz l @F");
         setSupported();
-    }
-    else if (which("7zr") != QString())
-    {
+    } else if (which("7zr") != QString()) {
         setExtractArguments("7zr x @F");
         setListArguments("7zr l @F");
         setSupported();

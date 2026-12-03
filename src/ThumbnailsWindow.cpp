@@ -16,21 +16,19 @@
 
 using namespace QComicBook;
 
-ThumbnailsWindow::ThumbnailsWindow(QWidget *parent): QDockWidget(parent)
+ThumbnailsWindow::ThumbnailsWindow(QWidget *parent) : QDockWidget(parent)
 {
-	setWindowTitle(tr("Thumbnails"));
-	//setResizeEnabled(true);
-	//setCloseMode(QDockWindow::Always);
+    setWindowTitle(tr("Thumbnails"));
+    //setResizeEnabled(true);
+    //setCloseMode(QDockWindow::Always);
 
-	tview = new ThumbnailsView(this);
-	setWidget(tview);
-	connect(tview, SIGNAL(requestedPage(int, bool)), this, SIGNAL(requestedPage(int, bool)));
-	//connect(this, SIGNAL(orientationChanged(Orientation)), this, SLOT(onOrientationChanged(Orientation)));
+    tview = new ThumbnailsView(this);
+    setWidget(tview);
+    connect(tview, SIGNAL(requestedPage(int, bool)), this, SIGNAL(requestedPage(int, bool)));
+    //connect(this, SIGNAL(orientationChanged(Orientation)), this, SLOT(onOrientationChanged(Orientation)));
 }
 
-ThumbnailsWindow::~ThumbnailsWindow()
-{
-}
+ThumbnailsWindow::~ThumbnailsWindow() { }
 
 void ThumbnailsWindow::setThumbnail(const Thumbnail &t)
 {
@@ -39,8 +37,8 @@ void ThumbnailsWindow::setThumbnail(const Thumbnail &t)
 
 void ThumbnailsWindow::showEvent(QShowEvent *e)
 {
-	QDockWidget::showEvent(e);
-	emit shown();
+    QDockWidget::showEvent(e);
+    emit shown();
 }
 
 /*void ThumbnailsWindow::onOrientationChanged(Orientation o)
@@ -48,8 +46,7 @@ void ThumbnailsWindow::showEvent(QShowEvent *e)
 	tview->setArrangement(o == Qt::Horizontal ? QIconView::TopToBottom : QIconView::LeftToRight);
 }*/
 
-ThumbnailsView* ThumbnailsWindow::view() const
+ThumbnailsView *ThumbnailsWindow::view() const
 {
-	return tview;
+    return tview;
 }
-

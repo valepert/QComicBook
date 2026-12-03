@@ -14,25 +14,18 @@
 #include "Sink/ImgDirSink.h"
 #include "Thumbnail.h"
 #include "ComicBookDebug.h"
- 
+
 using namespace QComicBook;
 
-ThumbnailLoaderThread::ThumbnailLoaderThread(bool cache): LoaderThreadBase(), usecache(cache)
-{
-}
+ThumbnailLoaderThread::ThumbnailLoaderThread(bool cache) : LoaderThreadBase(), usecache(cache) { }
 
-ThumbnailLoaderThread::~ThumbnailLoaderThread()
-{
-}
+ThumbnailLoaderThread::~ThumbnailLoaderThread() { }
 
 bool ThumbnailLoaderThread::process(const LoadRequest &req)
 {
-    if (req.twoPages)
-    {                
+    if (req.twoPages) {
         qWarning() << "thumbnail request for two pages";
-    }
-    else
-    {
+    } else {
         _DEBUG << "thumbnail requested: " << req.pageNumber;
         const Thumbnail t = sink->getThumbnail(req.pageNumber, usecache);
         emit thumbnailLoaded(t); //TODO errors
@@ -46,5 +39,3 @@ void ThumbnailLoaderThread::setUseCache(bool f)
     usecache = f;
     mtx.unlock();
 }
-
-

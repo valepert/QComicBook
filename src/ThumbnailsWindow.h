@@ -16,38 +16,36 @@
 #include <QDockWidget>
 #include <QEvent>
 
-namespace QComicBook
-{
-    class Thumbnail;
-    class ThumbnailsView;
+namespace QComicBook {
+class Thumbnail;
+class ThumbnailsView;
 
-    class ThumbnailsWindow: public QDockWidget
-    {
+class ThumbnailsWindow : public QDockWidget
+{
     Q_OBJECT
 
-    private:
-        ThumbnailsView *tview;
+private:
+    ThumbnailsView *tview;
 
-    signals:
-        void requestedThumbnail(int n);
-        void requestedPage(int n, bool force);
-        void shown();
-        
-    protected:
-        virtual void showEvent(QShowEvent *e);
-        
-    protected slots:
-        //void onOrientationChanged(Orientation o); -- nie ma w Qt4
-        
-    public slots:
-        void setThumbnail(const Thumbnail &t);
-        
-    public:
-        ThumbnailsWindow(QWidget *parent=0);
-        virtual ~ThumbnailsWindow();
-        ThumbnailsView* view() const;
-    };
-}
+signals:
+    void requestedThumbnail(int n);
+    void requestedPage(int n, bool force);
+    void shown();
+
+protected:
+    virtual void showEvent(QShowEvent *e);
+
+protected slots:
+    //void onOrientationChanged(Orientation o); -- nie ma w Qt4
+
+public slots:
+    void setThumbnail(const Thumbnail &t);
+
+public:
+    ThumbnailsWindow(QWidget *parent = 0);
+    virtual ~ThumbnailsWindow();
+    ThumbnailsView *view() const;
+};
+} // namespace QComicBook
 
 #endif
-

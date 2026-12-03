@@ -23,11 +23,7 @@
 using namespace QComicBook;
 
 ComicImage::ComicImage(PageViewBase *parent)
-    : QGraphicsItem()
-    , m_view(parent)
-    , m_pixmap(0)
-    , m_sourceSize(0, 0)
-    , m_scaledSize(0, 0)
+    : QGraphicsItem(), m_view(parent), m_pixmap(0), m_sourceSize(0, 0), m_scaledSize(0, 0)
 {
 }
 
@@ -40,7 +36,7 @@ void ComicImage::dispose()
 {
     delete m_pixmap;
     m_pixmap = 0;
-//	m_scaledSize = QSize(0, 0); //?
+    //	m_scaledSize = QSize(0, 0); //?
 }
 
 bool ComicImage::isDisposed() const
@@ -95,67 +91,56 @@ void ComicImage::recalcScaledSize()
     int totalWidth, totalHeight;
     ViewProperties &props(m_view->properties());
 
-    if (props.angle() == 0 || props.angle() == 2)
-    {
+    if (props.angle() == 0 || props.angle() == 2) {
         totalWidth = m_sourceSize.width();
         totalHeight = m_sourceSize.height();
-    }
-    else
-    {
+    } else {
         totalWidth = m_sourceSize.height();
         totalHeight = m_sourceSize.width();
     }
     Size size = props.size();
-    
+
     const double hRatio = static_cast<double>(viewH) / totalHeight;
     const double wRatio = static_cast<double>(viewW) / totalWidth;
 
     int pixmapWidth, pixmapHeight; //resulting image size (with scaling and rotation applied)
 
-    if (size == BestFit)
-    {
+    if (size == BestFit) {
         if (totalWidth > totalHeight)
             size = FitWidth;
         else
             size = FitHeight;
     }
-    if (size == Original)
-    {
+    if (size == Original) {
         pixmapWidth = totalWidth;
         pixmapHeight = totalHeight;
-    }
-    else if (size == FitWidth)
-    {
+    } else if (size == FitWidth) {
         pixmapWidth = viewW;
         pixmapHeight = static_cast<int>(static_cast<double>(totalHeight) * wRatio);
-    }
-    else if (size == FitHeight)
-    {
+    } else if (size == FitHeight) {
         pixmapWidth = static_cast<int>(static_cast<double>(totalWidth) * hRatio);
         pixmapHeight = viewH;
-    }
-    else // WholePage
+    } else // WholePage
     {
         const double ratio = std::min(wRatio, hRatio);
         pixmapWidth = static_cast<int>(static_cast<double>(ratio) * totalWidth);
         pixmapHeight = static_cast<int>(static_cast<double>(ratio) * totalHeight);
     }
-    
+
     xoff = (viewW - pixmapWidth) / 2;
     yoff = props.continuousScrolling() ? 0 : (viewH - pixmapHeight) / 2;
-    
+
     prepareGeometryChange();
 
     m_scaledSize = QSize(pixmapWidth, pixmapHeight);
-    
+
     if (xoff < 0)
         xoff = 0;
     if (yoff < 0)
         yoff = 0;
-	
-    rmtx.reset();   
-    if (props.angle() > 0)
-    {
+
+    rmtx.reset();
+    if (props.angle() > 0) {
         if (props.angle() == 1)
             rmtx.translate(m_scaledSize.width(), 0);
         else if (props.angle() == 3)
@@ -164,11 +149,12 @@ void ComicImage::recalcScaledSize()
             rmtx.translate(m_scaledSize.width(), m_scaledSize.height());
         rmtx.rotate(static_cast<double>(props.angle()) * 90.0f);
     }
-    
-    rmtx.scale(static_cast<double>(pixmapWidth)/totalWidth, static_cast<double>(pixmapHeight)/totalHeight);
-	
+
+    rmtx.scale(static_cast<double>(pixmapWidth) / totalWidth,
+               static_cast<double>(pixmapHeight) / totalHeight);
+
     //setContentsMargins(xoff, yoff, 0, 0);
-    //setFixedSize(m_scaledSize.width() + 2*xoff, m_scaledSize.height() + 2*yoff);  
+    //setFixedSize(m_scaledSize.width() + 2*xoff, m_scaledSize.height() + 2*yoff);
 
     requestRedraw(m_scaledSize, rmtx);
 
@@ -178,9 +164,8 @@ void ComicImage::recalcScaledSize()
 
 void ComicImage::paint(QPainter *painter, const QStyleOptionGraphicsItem *opt, QWidget * /*widget*/)
 {
-    if (m_pixmap)
-    {
-//      painter->drawPixmap(opt->rect().x(), opt->rect().y(), *m_pixmap, opt->rect().x()-xoff, opt->rect().y()-yoff, opt->rect().width(), opt->rect().height());
+    if (m_pixmap) {
+        //      painter->drawPixmap(opt->rect().x(), opt->rect().y(), *m_pixmap, opt->rect().x()-xoff, opt->rect().y()-yoff, opt->rect().width(), opt->rect().height());
         // source rectangle is in pixmap (device) pixels
         const qreal ratio = m_pixmap->devicePixelRatio();
         const QRectF source(opt->exposedRect.topLeft() * ratio, opt->exposedRect.size() * ratio);
@@ -188,11 +173,10 @@ void ComicImage::paint(QPainter *painter, const QStyleOptionGraphicsItem *opt, Q
     }
 }
 
-void ComicImage::requestRedraw(const QSize& requestedSize, const QTransform &rotationMatrix)
+void ComicImage::requestRedraw(const QSize &requestedSize, const QTransform &rotationMatrix)
 {
     ImageTransformJob *j = createRedrawJob();
-    if (j)
-    {
+    if (j) {
         j->setSize(requestedSize.width(), requestedSize.height());
         j->setDevicePixelRatio(m_view->devicePixelRatio());
         j->setMatrix(rotationMatrix);
@@ -204,34 +188,29 @@ void ComicImage::redraw(const QImage &img)
 {
     _DEBUG;
     // sanity check; should match size requested in requestRedraw(..)
-    if (img.size() == ImageTransformJob::pixelSize(m_scaledSize, img.devicePixelRatio()))
-    {
+    if (img.size() == ImageTransformJob::pixelSize(m_scaledSize, img.devicePixelRatio())) {
         // reuse existing pixmap if of right size and pixel ratio
-        if (m_pixmap != NULL && m_pixmap->size() == img.size() && m_pixmap->devicePixelRatio() == img.devicePixelRatio())
-        {
+        if (m_pixmap != NULL && m_pixmap->size() == img.size()
+            && m_pixmap->devicePixelRatio() == img.devicePixelRatio()) {
             QPainter p(m_pixmap);
             p.drawImage(0, 0, img);
             p.end();
-        }
-        else
-        {
+        } else {
             delete m_pixmap;
             m_pixmap = new QPixmap(QPixmap::fromImage(img));
         }
         update();
-    }
-    else
-    {
+    } else {
         qWarning() << "redraw() called with wrong size";
     }
 }
 
-const QPixmap* ComicImage::pixmap() const
+const QPixmap *ComicImage::pixmap() const
 {
     return m_pixmap;
 }
 
-PageViewBase* ComicImage::view() const
+PageViewBase *ComicImage::view() const
 {
     return m_view;
 }

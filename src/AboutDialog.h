@@ -16,15 +16,13 @@
 #include <QDialog>
 #include "ui_AboutDialog.h"
 
-namespace QComicBook
+namespace QComicBook {
+class AboutDialog : public QDialog, private Ui::AboutDialog
 {
-    class AboutDialog: public QDialog, private Ui::AboutDialog
-    {
-        public:
-		AboutDialog(QWidget *parent, const QString &caption, const QString &text, const QPixmap &logo);
-		virtual ~AboutDialog();
-		void setText(const QString &text);
-    };
-}
+public:
+    AboutDialog(QWidget *parent, const QString &caption, const QString &text, const QPixmap &logo);
+    virtual ~AboutDialog();
+    void setText(const QString &text);
+};
+} // namespace QComicBook
 #endif
-

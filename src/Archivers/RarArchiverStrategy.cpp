@@ -25,9 +25,7 @@ RarArchiverStrategy::RarArchiverStrategy()
 {
 }
 
-RarArchiverStrategy::~RarArchiverStrategy()
-{
-}
+RarArchiverStrategy::~RarArchiverStrategy() { }
 
 bool RarArchiverStrategy::isNonfreeUnrar()
 {
@@ -35,13 +33,10 @@ bool RarArchiverStrategy::isNonfreeUnrar()
     bool nonfree = false;
     //
     // determine which unrar it is - free or non-free
-    if ((f = popen("unrar", "r")) != NULL)
-    {
+    if ((f = popen("unrar", "r")) != NULL) {
         QRegularExpression regexp("^UNRAR.+freeware");
-        for (QTextStream s(f); !s.atEnd(); )
-        {
-            if (regexp.match(s.readLine()).hasMatch())
-            {
+        for (QTextStream s(f); !s.atEnd();) {
+            if (regexp.match(s.readLine()).hasMatch()) {
                 nonfree = true;
                 break;
             }
@@ -59,32 +54,25 @@ void RarArchiverStrategy::configure()
 
     const bool unrar = which("unrar") != QString();
 
-    if (which("rar") != QString())
-    {
+    if (which("rar") != QString()) {
         setExtractArguments("rar x @F");
         setListArguments("rar lb @F");
         setSupported();
-    }
-    else if (unrar && isNonfreeUnrar())
-    {
+    } else if (unrar && isNonfreeUnrar()) {
         setExtractArguments("unrar x @F");
         setListArguments("unrar lb @F");
         setSupported();
-    }
-    else if (which("7zz") != QString()) // 7-Zip, e.g. Homebrew's sevenzip on macOS
+    } else if (which("7zz") != QString()) // 7-Zip, e.g. Homebrew's sevenzip on macOS
     {
         setExtractArguments("7zz x @F");
         setListArguments("7zz l @F");
         setSupported();
-    }
-    else if (unrar)
-    {
+    } else if (unrar) {
         setExtractArguments("unrar -x @F");
         setListArguments("unrar -t @F");
         setSupported();
         free_unrar = true;
-    }
-    else if (which("unrar-free") != QString()) //some distros rename free unrar like this
+    } else if (which("unrar-free") != QString()) //some distros rename free unrar like this
     {
         setExtractArguments("unrar-free -x @F");
         setListArguments("unrar-free -t @F");
@@ -96,13 +84,13 @@ void RarArchiverStrategy::configure()
 QList<ArchiverHint> RarArchiverStrategy::getHints() const
 {
     QList<ArchiverHint> hints;
-    if (free_unrar)
-    {
+    if (free_unrar) {
         hints.append(ArchiverHint(
-                         ArchiversConfiguration::tr("Free (opensource) version of unrar was detected. "
-                                                    "This version has problems with many rar archives. "
-                                                    "It is recommended to install the non-free unrar and restart QComicBook."),
-                         ArchiverHint::Warning));
+                ArchiversConfiguration::tr(
+                        "Free (opensource) version of unrar was detected. "
+                        "This version has problems with many rar archives. "
+                        "It is recommended to install the non-free unrar and restart QComicBook."),
+                ArchiverHint::Warning));
     }
     return hints;
 }

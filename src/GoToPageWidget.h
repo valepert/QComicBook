@@ -16,23 +16,21 @@
 #include "ui_GoToPageWidget.h"
 #include <QDialog>
 
-namespace QComicBook
+namespace QComicBook {
+class GoToPageWidget : public QDialog, private Ui::GoToPageWidget
 {
-	class GoToPageWidget: public QDialog, private Ui::GoToPageWidget
-	{
-		Q_OBJECT
+    Q_OBJECT
 
-		signals:
-			void pageSelected(int n);
+signals:
+    void pageSelected(int n);
 
-		protected slots:
-			void goClicked();
+protected slots:
+    void goClicked();
 
-		public:
-			GoToPageWidget(QWidget *parent, int value, int max);
-			virtual ~GoToPageWidget();
-	};
-}
+public:
+    GoToPageWidget(QWidget *parent, int value, int max);
+    virtual ~GoToPageWidget();
+};
+} // namespace QComicBook
 
 #endif
-

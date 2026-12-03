@@ -16,15 +16,11 @@
 using namespace QComicBook;
 
 ArchiverStrategy::ArchiverStrategy(const QString &name, const FileSignature &sig)
-    : signature(sig)
-    , name(name)
-    , supported(false)
+    : signature(sig), name(name), supported(false)
 {
 }
 
-ArchiverStrategy::~ArchiverStrategy()
-{
-}
+ArchiverStrategy::~ArchiverStrategy() { }
 
 void ArchiverStrategy::setSupported(bool f)
 {
@@ -33,8 +29,7 @@ void ArchiverStrategy::setSupported(bool f)
 
 void ArchiverStrategy::addExtension(const QString &ext)
 {
-    if (extensions.indexOf(ext) < 0)
-    {
+    if (extensions.indexOf(ext) < 0) {
         extensions.append(ext);
     }
 }
@@ -44,17 +39,14 @@ void ArchiverStrategy::setFileMagic(const FileSignature &sig)
     signature = sig;
 }
 
-QStringList ArchiverStrategy::fillTemplateArguments(const QStringList & inargs, const QString &filename)
+QStringList ArchiverStrategy::fillTemplateArguments(const QStringList &inargs,
+                                                    const QString &filename)
 {
     QStringList args;
-    foreach (QString s, inargs)
-    {
-        if (s == "@F")
-        {
+    foreach (QString s, inargs) {
+        if (s == "@F") {
             args << filename;
-        }
-        else
-        {
+        } else {
             args << s;
         }
     }
@@ -71,16 +63,15 @@ void ArchiverStrategy::setListArguments(const QString &command)
     listArgs = command.split(" ", Qt::SkipEmptyParts);
 }
 
-void ArchiverStrategy::setExecutables(const QString &exec1, const QString &exec2, const QString &exec3)
+void ArchiverStrategy::setExecutables(const QString &exec1, const QString &exec2,
+                                      const QString &exec3)
 {
     executables.clear();
     executables.append(exec1);
-    if (exec2 != QString())
-    {
+    if (exec2 != QString()) {
         executables.append(exec2);
     }
-    if (exec3 != QString())
-    {
+    if (exec3 != QString()) {
         executables.append(exec3);
     }
 }
@@ -118,11 +109,10 @@ bool ArchiverStrategy::canOpen(QFile *f) const
 bool ArchiverStrategy::canOpen(const QString &filename) const
 {
     QFile file(filename);
-    if (file.open(QIODevice::ReadOnly))
-    {
+    if (file.open(QIODevice::ReadOnly)) {
         return canOpen(&file);
     }
-	return false;
+    return false;
 }
 
 QList<ArchiverHint> ArchiverStrategy::getHints() const

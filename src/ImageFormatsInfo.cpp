@@ -15,12 +15,11 @@
 
 using namespace QComicBook;
 
-ImageFormatsInfo* ImageFormatsInfo::sm_info(NULL);
+ImageFormatsInfo *ImageFormatsInfo::sm_info(NULL);
 
-ImageFormatsInfo& ImageFormatsInfo::instance()
+ImageFormatsInfo &ImageFormatsInfo::instance()
 {
-    if (!sm_info)
-    {
+    if (!sm_info) {
         sm_info = new ImageFormatsInfo();
     }
     return *sm_info;
@@ -28,13 +27,12 @@ ImageFormatsInfo& ImageFormatsInfo::instance()
 
 ImageFormatsInfo::ImageFormatsInfo()
 {
-    foreach (QByteArray b, QImageReader::supportedImageFormats())
-    {
+    foreach (QByteArray b, QImageReader::supportedImageFormats()) {
         //
         // Qt may support more formats, but this is to ensure only the ones that make sense for
         // QComicBook are included.
-        if (b == "jpg" || b == "jpeg" || b == "bmp" || b == "png" || b == "tiff" || b == "gif" || b == "xpm")
-        {
+        if (b == "jpg" || b == "jpeg" || b == "bmp" || b == "png" || b == "tiff" || b == "gif"
+            || b == "xpm") {
             m_extensions.append("." + b);
             m_formats.append(QString(b).toUpper());
         }

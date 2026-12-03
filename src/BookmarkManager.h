@@ -22,37 +22,35 @@
 
 class QTreeWidgetItem;
 
-namespace QComicBook
-{
-	class Bookmarks;
-	class Bookmark;
+namespace QComicBook {
+class Bookmarks;
+class Bookmark;
 
-	/**
+/**
 	 * @brief Widget for managing Bookmarks.
 	 */
-	class BookmarkManager: public QWidget, private Ui::BookmarkManager
-	{
-		Q_OBJECT
+class BookmarkManager : public QWidget, private Ui::BookmarkManager
+{
+    Q_OBJECT
 
-		private:
-			QSharedPointer<Bookmarks> bookmarks;
-			QList<QTreeWidgetItem *> invalid; //!<the list of invalid bookmarks
+private:
+    QSharedPointer<Bookmarks> bookmarks;
+    QList<QTreeWidgetItem *> invalid; //!<the list of invalid bookmarks
 
-			void initBookmarkView();
+    void initBookmarkView();
 
-		protected slots:
-			void selectionChanged();
+protected slots:
+    void selectionChanged();
 
-		public slots:
-			void removeSelected();
-			void selectInvalid();
-			void invertSelection();
+public slots:
+    void removeSelected();
+    void selectInvalid();
+    void invertSelection();
 
-		public:
-			BookmarkManager(QWidget *parent, QSharedPointer<Bookmarks> b);
-			virtual ~BookmarkManager();
-	};
-}
+public:
+    BookmarkManager(QWidget *parent, QSharedPointer<Bookmarks> b);
+    virtual ~BookmarkManager();
+};
+} // namespace QComicBook
 
 #endif
-

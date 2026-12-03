@@ -20,49 +20,37 @@ using namespace QComicBook;
 int Thumbnail::thwidth = 100;
 int Thumbnail::thheight = 120;
 
-Thumbnail::Thumbnail()
-    : num(-1)
-{
-}
+Thumbnail::Thumbnail() : num(-1) { }
 
-Thumbnail::Thumbnail(int n, const QString &comicbookName)
-  : num(n)
+Thumbnail::Thumbnail(int n, const QString &comicbookName) : num(n)
 {
     hash = getScrambledName(comicbookName + "." + QString::number(n));
 }
 
-Thumbnail::Thumbnail(int n, const QImage &i): num(n)
+Thumbnail::Thumbnail(int n, const QImage &i) : num(n)
 {
-	setImage(i);
+    setImage(i);
 }
 
-Thumbnail::Thumbnail(const Thumbnail &t)
-    : num(t.num)
-    , hash(t.hash)
-    , img(t.img)
-{
-}
+Thumbnail::Thumbnail(const Thumbnail &t) : num(t.num), hash(t.hash), img(t.img) { }
 
-Thumbnail::~Thumbnail()
-{
-}
+Thumbnail::~Thumbnail() { }
 
 int Thumbnail::page() const
 {
-	return num;
+    return num;
 }
 
-const QImage& Thumbnail::image() const
+const QImage &Thumbnail::image() const
 {
-	return img;
+    return img;
 }
 
 bool Thumbnail::tryLoad()
 {
     QImage tmp;
     const QString fname(getFullPath());
-    if (tmp.load(fname))
-    {
+    if (tmp.load(fname)) {
         Utility::touch(fname);
         setImage(tmp);
         return true;
@@ -86,20 +74,20 @@ bool Thumbnail::save()
 
 void Thumbnail::setImage(const QImage &i)
 {
-	if (i.width() > thwidth || i.height() > thheight)
-		img = i.scaled(thwidth, thheight, Qt::KeepAspectRatio);
-	else
-		img = i.copy();
+    if (i.width() > thwidth || i.height() > thheight)
+        img = i.scaled(thwidth, thheight, Qt::KeepAspectRatio);
+    else
+        img = i.copy();
 }
 
 int Thumbnail::maxWidth()
 {
-	return thwidth;
+    return thwidth;
 }
 
 int Thumbnail::maxHeight()
 {
-	return thheight;
+    return thheight;
 }
 
 QString Thumbnail::getFullPath() const
@@ -109,5 +97,5 @@ QString Thumbnail::getFullPath() const
 
 QByteArray Thumbnail::getScrambledName(const QString &in)
 {
-    return QCryptographicHash::hash( in.toLatin1(), QCryptographicHash::Sha1 );
+    return QCryptographicHash::hash(in.toLatin1(), QCryptographicHash::Sha1);
 }

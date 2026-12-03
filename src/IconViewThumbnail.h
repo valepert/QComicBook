@@ -18,15 +18,13 @@
 #include <QListWidgetItem>
 #include "ThumbnailItem.h"
 
-namespace QComicBook
+namespace QComicBook {
+class IconViewThumbnail : public QListWidgetItem, public ThumbnailItem
 {
-	class IconViewThumbnail: public QListWidgetItem, public ThumbnailItem
-	{
-		public:
-			IconViewThumbnail(QListWidget *view, int page, const QPixmap &pixmap);
-			virtual ~IconViewThumbnail();
-	};
-}
+public:
+    IconViewThumbnail(QListWidget *view, int page, const QPixmap &pixmap);
+    virtual ~IconViewThumbnail();
+};
+} // namespace QComicBook
 
 #endif
-

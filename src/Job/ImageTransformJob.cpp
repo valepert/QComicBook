@@ -18,9 +18,7 @@
 
 using namespace QComicBook;
 
-ImageTransformJob::ImageTransformJob(): m_ratio(1.0), m_matrix(0)
-{
-}
+ImageTransformJob::ImageTransformJob() : m_ratio(1.0), m_matrix(0) { }
 
 ImageTransformJob::~ImageTransformJob()
 {
@@ -33,7 +31,7 @@ void ImageTransformJob::setKey(const JobKey &k)
     m_key = k;
 }
 
-const JobKey& ImageTransformJob::key() const
+const JobKey &ImageTransformJob::key() const
 {
     return m_key;
 }
@@ -54,7 +52,7 @@ QSize ImageTransformJob::pixelSize(const QSize &size, qreal ratio)
     return QSize(qCeil(size.width() * ratio), qCeil(size.height() * ratio));
 }
 
-QImage* ImageTransformJob::createResultImage() const
+QImage *ImageTransformJob::createResultImage() const
 {
     const QSize size(pixelSize(QSize(m_width, m_height), m_ratio));
     QImage *img = new QImage(size, QImage::Format_ARGB32);

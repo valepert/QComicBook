@@ -15,30 +15,23 @@
 
 using namespace QComicBook;
 
-ThumbnailItem::ThumbnailItem(int page): pnum(page), loaded(false)
-{
-}
+ThumbnailItem::ThumbnailItem(int page) : pnum(page), loaded(false) { }
 
-ThumbnailItem::~ThumbnailItem()
-{
-}
+ThumbnailItem::~ThumbnailItem() { }
 
 int ThumbnailItem::page() const
 {
-	return pnum;
+    return pnum;
 }
 
 void ThumbnailItem::setLoaded(bool f)
 {
-	loaded = f;
+    loaded = f;
 }
 
 bool ThumbnailItem::isLoaded() const
 {
-	return loaded;
+    return loaded;
 }
 
-void ThumbnailItem::setThumbnail(const Thumbnail * /*t*/)
-{
-}
-
+void ThumbnailItem::setThumbnail(const Thumbnail * /*t*/) { }

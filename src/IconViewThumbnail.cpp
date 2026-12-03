@@ -14,11 +14,9 @@
 
 using namespace QComicBook;
 
-IconViewThumbnail::IconViewThumbnail(QListWidget *view, int page, const QPixmap &pixmap): QListWidgetItem(pixmap, QString::number(page+1), view), ThumbnailItem(page)
+IconViewThumbnail::IconViewThumbnail(QListWidget *view, int page, const QPixmap &pixmap)
+    : QListWidgetItem(pixmap, QString::number(page + 1), view), ThumbnailItem(page)
 {
 }
 
-IconViewThumbnail::~IconViewThumbnail()
-{
-}
-
+IconViewThumbnail::~IconViewThumbnail() { }

@@ -18,30 +18,30 @@
 #include <QStringList>
 #include "ArchiverStatus.h"
 
-namespace QComicBook
-{
-    class ArchiverStrategy;
+namespace QComicBook {
+class ArchiverStrategy;
 
-    class ArchiversConfiguration: public QObject
-    {
+class ArchiversConfiguration : public QObject
+{
     Q_OBJECT
 
-    public:
-        static ArchiversConfiguration& instance();
-        void getExtractArguments(const QString &filename, QStringList &extract, QStringList &list) const;
-        QStringList getExtractArguments(const QString &filename) const;
-        QStringList getListArguments(const QString &filename) const;
-        QStringList supportedOpenExtensions() const;
-        QList<ArchiverStatus> getArchiversStatus() const;
-        QList<ArchiverHint> getHints() const;
+public:
+    static ArchiversConfiguration &instance();
+    void getExtractArguments(const QString &filename, QStringList &extract,
+                             QStringList &list) const;
+    QStringList getExtractArguments(const QString &filename) const;
+    QStringList getListArguments(const QString &filename) const;
+    QStringList supportedOpenExtensions() const;
+    QList<ArchiverStatus> getArchiversStatus() const;
+    QList<ArchiverHint> getHints() const;
 
-    private:
-        ArchiversConfiguration();
-        ~ArchiversConfiguration();
-        ArchiverStrategy* findStrategy(const QString &filename) const;
+private:
+    ArchiversConfiguration();
+    ~ArchiversConfiguration();
+    ArchiverStrategy *findStrategy(const QString &filename) const;
 
-        QList<ArchiverStrategy *> archivers;
-    };
-}
+    QList<ArchiverStrategy *> archivers;
+};
+} // namespace QComicBook
 
 #endif

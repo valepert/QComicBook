@@ -20,15 +20,13 @@
 
 class QListWidget;
 
-namespace QComicBook
+namespace QComicBook {
+class ListViewThumbnail : public QListWidgetItem, public ThumbnailItem
 {
-	class ListViewThumbnail: public QListWidgetItem, public ThumbnailItem
-	{
-		public:
-			ListViewThumbnail(QListWidget *parent, QListWidgetItem *after, int page);
-			virtual ~ListViewThumbnail();
-	};
-}
+public:
+    ListViewThumbnail(QListWidget *parent, QListWidgetItem *after, int page);
+    virtual ~ListViewThumbnail();
+};
+} // namespace QComicBook
 
 #endif
-

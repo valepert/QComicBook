@@ -16,14 +16,9 @@
 using namespace QComicBook;
 using Utility::which;
 
-TargzArchiverStrategy::TargzArchiverStrategy()
-    : ArchiverStrategy("tar.gz", FileSignature())
-{
-}
+TargzArchiverStrategy::TargzArchiverStrategy() : ArchiverStrategy("tar.gz", FileSignature()) { }
 
-TargzArchiverStrategy::~TargzArchiverStrategy()
-{
-}
+TargzArchiverStrategy::~TargzArchiverStrategy() { }
 
 void TargzArchiverStrategy::configure()
 {
@@ -32,8 +27,7 @@ void TargzArchiverStrategy::configure()
     addExtension(".cbg");
     setExecutables("tar");
 
-    if (which("tar") != QString())
-    {
+    if (which("tar") != QString()) {
         setExtractArguments("tar -xvzf @F");
         setListArguments("tar -tzf @F");
         setSupported();

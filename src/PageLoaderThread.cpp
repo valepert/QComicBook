@@ -16,25 +16,18 @@
 
 using namespace QComicBook;
 
-PageLoaderThread::PageLoaderThread(): LoaderThreadBase()
-{
-}
+PageLoaderThread::PageLoaderThread() : LoaderThreadBase() { }
 
-PageLoaderThread::~PageLoaderThread()
-{
-}
+PageLoaderThread::~PageLoaderThread() { }
 
 bool PageLoaderThread::process(const LoadRequest &req)
 {
     int result;
-    if (req.twoPages)
-    {                
+    if (req.twoPages) {
         const Page page1(sink->getImage(req.pageNumber, result));
-        const Page page2(sink->getImage(req.pageNumber+1, result));
+        const Page page2(sink->getImage(req.pageNumber + 1, result));
         emit pageLoaded(page1, page2); //TODO errors
-    }
-    else
-    {
+    } else {
         const Page page(sink->getImage(req.pageNumber, result));
         emit pageLoaded(page);
     }

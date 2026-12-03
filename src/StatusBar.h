@@ -18,39 +18,37 @@
 class QLabel;
 class QProgressBar;
 
-namespace QComicBook
+namespace QComicBook {
+class Page;
+
+class StatusBar : public QStatusBar
 {
-    class Page;
+    Q_OBJECT
 
-    class StatusBar: public QStatusBar
-    {
-        Q_OBJECT
-            
-            private:
-			QLabel *page;
-			QLabel *imginfo;
-			QLabel *name;
-			QProgressBar *pbar;
+private:
+    QLabel *page;
+    QLabel *imginfo;
+    QLabel *name;
+    QProgressBar *pbar;
 
-		public slots:
-			void setPage(int n, int total);
-			void setName(const QString &n);
-			void setImageInfo(const Page *img1, const Page *img2 = NULL);
-			void setProgress(int n, int total);
-            void setShown(bool);
-			void clear();
+public slots:
+    void setPage(int n, int total);
+    void setName(const QString &n);
+    void setImageInfo(const Page *img1, const Page *img2 = NULL);
+    void setProgress(int n, int total);
+    void setShown(bool);
+    void clear();
 
-		protected:
-			void createInfoElements();
-			void removeInfoElements();
-			void createProgressBar();
-			void removeProgressBar();
+protected:
+    void createInfoElements();
+    void removeInfoElements();
+    void createProgressBar();
+    void removeProgressBar();
 
-		public:
-			StatusBar(QWidget *parent, bool elms=true);
-			virtual ~StatusBar();
-	};
-}
+public:
+    StatusBar(QWidget *parent, bool elms = true);
+    virtual ~StatusBar();
+};
+} // namespace QComicBook
 
 #endif
-

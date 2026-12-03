@@ -16,17 +16,16 @@
 #include <QDialog>
 #include "ui_SystemInfoDialog.h"
 
-namespace QComicBook
+namespace QComicBook {
+class SystemInfoDialog : public QDialog, private Ui::SystemInfoDialog
 {
-    class SystemInfoDialog: public QDialog, private Ui::SystemInfoDialog
-    {
-        Q_OBJECT
-    public:
-        SystemInfoDialog(QWidget *parent);
+    Q_OBJECT
+public:
+    SystemInfoDialog(QWidget *parent);
 
-    private:
-        void updateInfoText();
-    };
-}
+private:
+    void updateInfoText();
+};
+} // namespace QComicBook
 
 #endif

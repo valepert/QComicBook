@@ -22,84 +22,83 @@
 
 using namespace QComicBook;
 
-ThumbnailsView::ThumbnailsView(QWidget *parent): QListWidget(parent), numpages(0), selected(NULL)
+ThumbnailsView::ThumbnailsView(QWidget *parent) : QListWidget(parent), numpages(0), selected(NULL)
 {
-	//setFocusPolicy(QWidget::NoFocus);
-	setDragDropMode(QAbstractItemView::NoDragDrop);
-	setMovement(QListView::Static);
-	//arrangeItemsInGrid(true);
-	setViewMode(QListView::IconMode);
-	setIconSize(QSize(Thumbnail::maxWidth(), Thumbnail::maxHeight()));
-	setResizeMode(QListView::Adjust);
-	//setAutoArrange(true);
-	//setResizeMode(QIconView::Adjust);
-	//setMaxItemWidth(Thumbnail::maxWidth());
+    //setFocusPolicy(QWidget::NoFocus);
+    setDragDropMode(QAbstractItemView::NoDragDrop);
+    setMovement(QListView::Static);
+    //arrangeItemsInGrid(true);
+    setViewMode(QListView::IconMode);
+    setIconSize(QSize(Thumbnail::maxWidth(), Thumbnail::maxHeight()));
+    setResizeMode(QListView::Adjust);
+    //setAutoArrange(true);
+    //setResizeMode(QIconView::Adjust);
+    //setMaxItemWidth(Thumbnail::maxWidth());
 
-	//
-	// context menu
-	menu = new QMenu(this);
-	menu->addAction(tr("Go to"), this, SLOT(goToPageAction()));
-	
-	//
-	// create "empty page" image
-	emptypage = new QPixmap(Thumbnail::maxWidth(), Thumbnail::maxHeight());
-	emptypage->fill(Qt::white);
-	QPainter paint(emptypage);
-	QPen pen(Qt::black, 3);
-	paint.setPen(pen);
-	paint.drawRect(0, 0, Thumbnail::maxWidth(), Thumbnail::maxHeight());
+    //
+    // context menu
+    menu = new QMenu(this);
+    menu->addAction(tr("Go to"), this, SLOT(goToPageAction()));
 
-	connect(this, SIGNAL(itemClicked(QListWidgetItem *)), this, SLOT(onDoubleClick(QListWidgetItem *)));
+    //
+    // create "empty page" image
+    emptypage = new QPixmap(Thumbnail::maxWidth(), Thumbnail::maxHeight());
+    emptypage->fill(Qt::white);
+    QPainter paint(emptypage);
+    QPen pen(Qt::black, 3);
+    paint.setPen(pen);
+    paint.drawRect(0, 0, Thumbnail::maxWidth(), Thumbnail::maxHeight());
+
+    connect(this, SIGNAL(itemClicked(QListWidgetItem *)), this,
+            SLOT(onDoubleClick(QListWidgetItem *)));
 }
 
 ThumbnailsView::~ThumbnailsView()
 {
-	delete emptypage;
+    delete emptypage;
 }
 
 void ThumbnailsView::onDoubleClick(QListWidgetItem *item)
 {
-	emit requestedPage(dynamic_cast<ThumbnailItem *>(item)->page(), false);
+    emit requestedPage(dynamic_cast<ThumbnailItem *>(item)->page(), false);
 }
 
 void ThumbnailsView::setPages(int pages)
 {
-	clear();
+    clear();
 
-	icons.resize(numpages = pages);	
-	for (int i=0; i<numpages; i++)
-		icons.insert(i, new IconViewThumbnail(this, i, *emptypage));
+    icons.resize(numpages = pages);
+    for (int i = 0; i < numpages; i++)
+        icons.insert(i, new IconViewThumbnail(this, i, *emptypage));
 
-	//setArrangement(visibleWidth() > visibleHeight() ? QIconView::LeftToRight : QIconView::TopToBottom);
+    //setArrangement(visibleWidth() > visibleHeight() ? QIconView::LeftToRight : QIconView::TopToBottom);
 }
 
 void ThumbnailsView::setPage(int n, const QPixmap &img)
 {
-	if (n < icons.count())
-	{
-		IconViewThumbnail *th = icons[n];
-		th->setIcon(img);
-		th->setLoaded(true);
-	}
+    if (n < icons.count()) {
+        IconViewThumbnail *th = icons[n];
+        th->setIcon(img);
+        th->setLoaded(true);
+    }
 }
 
 void ThumbnailsView::setPage(const Thumbnail &t)
 {
-	setPage(t.page(), QPixmap::fromImage(t.image()));
+    setPage(t.page(), QPixmap::fromImage(t.image()));
 }
 
 void ThumbnailsView::clear()
 {
-	QListWidget::clear();
-	icons.clear();
-	numpages = 0;
-	selected = NULL;
+    QListWidget::clear();
+    icons.clear();
+    numpages = 0;
+    selected = NULL;
 }
 
 void ThumbnailsView::scrollToPage(int n)
 {
-    if (n>=0 && n < icons.count())
-    {
+    if (n >= 0 && n < icons.count()) {
         IconViewThumbnail *th = icons[n];
         setCurrentItem(th);
         if (isVisible())
@@ -110,23 +109,21 @@ void ThumbnailsView::scrollToPage(int n)
 
 void ThumbnailsView::contextMenuEvent(QContextMenuEvent *e)
 {
-	e->accept();
-	QListWidgetItem *cur = itemAt(e->pos());
-	if (cur)
-	{
-		selected = cur;
-		menu->popup(e->globalPos());
-	}
+    e->accept();
+    QListWidgetItem *cur = itemAt(e->pos());
+    if (cur) {
+        selected = cur;
+        menu->popup(e->globalPos());
+    }
 }
 
 void ThumbnailsView::goToPageAction()
 {
-	if (selected)
-		onDoubleClick(selected);
+    if (selected)
+        onDoubleClick(selected);
 }
 
 bool ThumbnailsView::isLoaded(int n) const
 {
-	return (n < icons.count()) ? icons[n]->isLoaded() : false;
+    return (n < icons.count()) ? icons[n]->isLoaded() : false;
 }
-

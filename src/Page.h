@@ -18,27 +18,26 @@
 #include <QImage>
 #include <QMetaType>
 
-namespace QComicBook
+namespace QComicBook {
+class Page
 {
-    class Page
-    {
-    public:
-        Page();
-        Page(int number, const QImage &image);
+public:
+    Page();
+    Page(int number, const QImage &image);
 
-        QImage getImage() const;
-        int getNumber() const;
-        int width() const;
-        int height() const;
+    QImage getImage() const;
+    int getNumber() const;
+    int width() const;
+    int height() const;
 
-        operator const QImage&() const { return m_image; }
-        operator int() const { return m_number; }
+    operator const QImage &() const { return m_image; }
+    operator int() const { return m_number; }
 
-    private:
-        int m_number;
-        QImage m_image;
-    };
-}
+private:
+    int m_number;
+    QImage m_image;
+};
+} // namespace QComicBook
 
 Q_DECLARE_METATYPE(QComicBook::Page)
 

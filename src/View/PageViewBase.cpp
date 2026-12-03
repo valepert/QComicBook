@@ -28,11 +28,7 @@ using namespace QComicBook;
 const float PageViewBase::JUMP_FACTOR = 0.85f;
 
 PageViewBase::PageViewBase(QWidget *parent, int physicalPages, const ViewProperties &props)
-    : QGraphicsView(parent)
-    , props(props)
-    , m_physicalPages(physicalPages)
-    , smallcursor(0)
-    , lens(0)
+    : QGraphicsView(parent), props(props), m_physicalPages(physicalPages), smallcursor(0), lens(0)
 {
     setFrameShape(QFrame::NoFrame);
     context_menu = new QMenu(this);
@@ -43,10 +39,10 @@ PageViewBase::PageViewBase(QWidget *parent, int physicalPages, const ViewPropert
 
     scene = new QGraphicsScene(this);
     setScene(scene);
-   
-//    setAlignment(Qt::AlignHCenter);
-    connect(ImageTransformThread::get(), SIGNAL(jobCompleted(const ImageJobResult &)), this, SLOT(jobCompleted(const ImageJobResult &)));
 
+    //    setAlignment(Qt::AlignHCenter);
+    connect(ImageTransformThread::get(), SIGNAL(jobCompleted(const ImageJobResult &)), this,
+            SLOT(jobCompleted(const ImageJobResult &)));
 }
 
 PageViewBase::~PageViewBase()
@@ -57,44 +53,33 @@ PageViewBase::~PageViewBase()
 
 void PageViewBase::setLensZoom(double ratio)
 {
-    if (lens)
-    {
+    if (lens) {
         lens->setZoom(ratio);
     }
 }
 
 void PageViewBase::showLens(bool f, double ratio)
 {
-    if (f)
-    {
-        if (!lens)
-        {
+    if (f) {
+        if (!lens) {
             setMouseTracking(true);
             lens = new Lens(QSize(300, 200), props.background(), ratio);
             scene->addItem(lens);
             lens->setPos(mapToScene(mapFromGlobal(QCursor::pos())));
+        } else {
+            lens->setZoom(ratio);
         }
-	else
-	{
-	    lens->setZoom(ratio);
-	}
         setCursor(Qt::BlankCursor); // hide mouse cursor
-    }
-    else
-    {
-        if (lens)
-        {
+    } else {
+        if (lens) {
             setMouseTracking(false);
             scene->removeItem(lens);
             delete lens;
             lens = 0;
         }
-        if (smallcursor)
-        {
+        if (smallcursor) {
             setCursor(*smallcursor);
-        }
-        else
-        {
+        } else {
             unsetCursor();
         }
     }
@@ -102,11 +87,11 @@ void PageViewBase::showLens(bool f, double ratio)
 
 void PageViewBase::scrollByDelta(int dx, int dy)
 {
-	QScrollBar *vbar = verticalScrollBar();
-	QScrollBar *hbar = horizontalScrollBar();
+    QScrollBar *vbar = verticalScrollBar();
+    QScrollBar *hbar = horizontalScrollBar();
 
-	vbar->setValue(vbar->value() + dy);
-	hbar->setValue(hbar->value() + dx);
+    vbar->setValue(vbar->value() + dy);
+    hbar->setValue(hbar->value() + dx);
 }
 
 void PageViewBase::contextMenuEvent(QContextMenuEvent *e)
@@ -117,174 +102,144 @@ void PageViewBase::contextMenuEvent(QContextMenuEvent *e)
 
 void PageViewBase::mouseMoveEvent(QMouseEvent *e)
 {
-    if (e->buttons())
-    {
+    if (e->buttons()) {
         const QPoint pos = e->position().toPoint();
-        if (lx >= 0)
-        {
-                const int dx = lx - pos.x();
-                const int dy = ly - pos.y();
+        if (lx >= 0) {
+            const int dx = lx - pos.x();
+            const int dy = ly - pos.y();
 
-		QScrollBar *vbar = verticalScrollBar();
-		QScrollBar *hbar = horizontalScrollBar();
+            QScrollBar *vbar = verticalScrollBar();
+            QScrollBar *hbar = horizontalScrollBar();
 
-		vbar->setValue(vbar->value() + dy);
-		hbar->setValue(hbar->value() + dx);
+            vbar->setValue(vbar->value() + dy);
+            hbar->setValue(hbar->value() + dx);
         }
         lx = pos.x();
         ly = pos.y();
-    }
-    else
-    {
-        if (lens)
-        {
-            lens->setPos(e->pos() + QPointF(horizontalScrollBar()->value(), verticalScrollBar()->value()));
+    } else {
+        if (lens) {
+            lens->setPos(e->pos()
+                         + QPointF(horizontalScrollBar()->value(), verticalScrollBar()->value()));
         }
     }
 }
 
 void PageViewBase::mousePressEvent(QMouseEvent * /*e*/)
 {
-        if (!smallcursor)
-                setCursor(Qt::PointingHandCursor);
+    if (!smallcursor)
+        setCursor(Qt::PointingHandCursor);
 }
 
 void PageViewBase::mouseReleaseEvent(QMouseEvent * /*e*/)
 {
-        lx = -1;
-	ly = -1;
-        
-        if (lens)
-        {
-            setCursor(Qt::BlankCursor); // hide cursor if lens visible
+    lx = -1;
+    ly = -1;
+
+    if (lens) {
+        setCursor(Qt::BlankCursor); // hide cursor if lens visible
+    } else {
+        if (!smallcursor) {
+            setCursor(Qt::ArrowCursor);
         }
-        else
-        {
-            if (!smallcursor)
-            {
-                setCursor(Qt::ArrowCursor);
-            }
-            // smallcursor enabled - do nothing
-        }
+        // smallcursor enabled - do nothing
+    }
 }
 
 void PageViewBase::mouseDoubleClickEvent(QMouseEvent *e)
 {
-	e->accept();
-	emit doubleClick();
+    e->accept();
+    emit doubleClick();
 }
 
 bool PageViewBase::onTop()
 {
-        return verticalScrollBar()->value() == verticalScrollBar()->minimum();
+    return verticalScrollBar()->value() == verticalScrollBar()->minimum();
 }
 
 bool PageViewBase::onBottom()
 {
-        return verticalScrollBar()->value() == verticalScrollBar()->maximum();
+    return verticalScrollBar()->value() == verticalScrollBar()->maximum();
 }
 
 void PageViewBase::scrollUp()
 {
-        if (onTop())
-        {
-                wheelupcnt = wheeldowncnt = 0;
-                emit topReached();
-        }
-        else
-        {
-		scrollByDelta(0, -spdy);
-        }
+    if (onTop()) {
+        wheelupcnt = wheeldowncnt = 0;
+        emit topReached();
+    } else {
+        scrollByDelta(0, -spdy);
+    }
 }
 
 void PageViewBase::scrollDown()
 {
-        if (onBottom())
-        {
-                wheelupcnt = wheeldowncnt = 0;
-                emit bottomReached();
-        }
-        else
-        {
-		scrollByDelta(0, spdy);
-        }
+    if (onBottom()) {
+        wheelupcnt = wheeldowncnt = 0;
+        emit bottomReached();
+    } else {
+        scrollByDelta(0, spdy);
+    }
 }
 
 void PageViewBase::scrollUpFast()
 {
-        if (onTop())
-        {
-                emit topReached();
-        }
-        else
-        {
-		scrollByDelta(0, -3*spdy);
-        }
+    if (onTop()) {
+        emit topReached();
+    } else {
+        scrollByDelta(0, -3 * spdy);
+    }
 }
 
 void PageViewBase::scrollDownFast()
-{       
-        if (onBottom())
-        {
-                emit bottomReached();
-        }
-        else
-        {
-		scrollByDelta(0, 3*spdy);
-        }
+{
+    if (onBottom()) {
+        emit bottomReached();
+    } else {
+        scrollByDelta(0, 3 * spdy);
+    }
 }
 
 void PageViewBase::scrollRight()
 {
-        scrollByDelta(spdx, 0);
+    scrollByDelta(spdx, 0);
 }
 
 void PageViewBase::scrollLeft()
 {
-        scrollByDelta(-spdx, 0);
+    scrollByDelta(-spdx, 0);
 }
 
 void PageViewBase::scrollRightFast()
 {
-        scrollByDelta(3*spdx, 0);
+    scrollByDelta(3 * spdx, 0);
 }
 
 void PageViewBase::scrollLeftFast()
 {
-        scrollByDelta(-3*spdx, 0);
+    scrollByDelta(-3 * spdx, 0);
 }
 
 void PageViewBase::jumpUp()
 {
-    if (onTop())
-    {
+    if (onTop()) {
         emit topReached();
-    }
-    else 
-    {
+    } else {
         scrollByDelta(0, -static_cast<int>(JUMP_FACTOR * viewport()->height()));
     }
 }
 
 void PageViewBase::jumpDown()
 {
-    if (onBottom())
-    {
+    if (onBottom()) {
         emit bottomReached();
-    }
-    else
-    {
+    } else {
         scrollByDelta(0, static_cast<int>(JUMP_FACTOR * viewport()->height()));
     }
 }
-			
-void PageViewBase::nextFrame()
-{
-}
 
-void PageViewBase::prevFrame()
-{
-}
+void PageViewBase::nextFrame() { }
+
+void PageViewBase::prevFrame() { }
 
 void PageViewBase::setNumOfPages(int n)
 {
@@ -303,17 +258,17 @@ void PageViewBase::setRotation(Rotation r)
 
 void PageViewBase::rotateRight()
 {
-        setRotation(QComicBook::Right);
+    setRotation(QComicBook::Right);
 }
 
 void PageViewBase::rotateLeft()
 {
-        setRotation(QComicBook::Left);
+    setRotation(QComicBook::Left);
 }
 
 void PageViewBase::resetRotation()
 {
-        setRotation(None);
+    setRotation(None);
 }
 
 void PageViewBase::setSize(Size s)
@@ -327,8 +282,7 @@ void PageViewBase::setBackground(const QColor &color)
     palette.setColor(backgroundRole(), color);
     setPalette(palette);
     props.setBackground(color);
-    if (lens)
-    {
+    if (lens) {
         lens->setBackground(color);
     }
 }
@@ -345,16 +299,14 @@ void PageViewBase::setMangaMode(bool f)
 
 void PageViewBase::setSmallCursor(bool f)
 {
-    if (f)
-    {
-        static unsigned char bmp_bits[4*32];
-        static unsigned char msk_bits[4*32];
-        
+    if (f) {
+        static unsigned char bmp_bits[4 * 32];
+        static unsigned char msk_bits[4 * 32];
+
         if (smallcursor)
             return;
-        
-        for (int i=0; i<4*32; i++)
-        {
+
+        for (int i = 0; i < 4 * 32; i++) {
             bmp_bits[i] = msk_bits[i] = 0;
         }
         bmp_bits[0] = msk_bits[0] = 0xe0;
@@ -368,9 +320,7 @@ void PageViewBase::setSmallCursor(bool f)
         {
             setCursor(*smallcursor);
         }
-    }
-    else
-    {
+    } else {
         delete smallcursor;
         smallcursor = NULL;
         if (!lens) // don't unset if lens are currently enabled
@@ -387,17 +337,17 @@ void PageViewBase::showPageNumbers(bool f)
 
 void PageViewBase::enableScrollbars(bool f)
 {
-        const Qt::ScrollBarPolicy s = f ? Qt::ScrollBarAsNeeded : Qt::ScrollBarAlwaysOff;
-        setVerticalScrollBarPolicy(s);
-        setHorizontalScrollBarPolicy(s);
+    const Qt::ScrollBarPolicy s = f ? Qt::ScrollBarAsNeeded : Qt::ScrollBarAlwaysOff;
+    setVerticalScrollBarPolicy(s);
+    setHorizontalScrollBarPolicy(s);
 }
 
 QMenu *PageViewBase::contextMenu() const
 {
-        return context_menu;
+    return context_menu;
 }
 
-ViewProperties& PageViewBase::properties()
+ViewProperties &PageViewBase::properties()
 {
     return props;
 }
@@ -419,11 +369,9 @@ void PageViewBase::addRequest(int page, bool twoPages)
 void PageViewBase::delRequest(int page, bool twoPages, bool cancel)
 {
     int idx = m_requestedPages.indexOf(page);
-    if (idx >= 0)
-    {
+    if (idx >= 0) {
         m_requestedPages.removeAt(idx);
-        if (cancel)
-        {
+        if (cancel) {
             if (twoPages)
                 emit cancelTwoPagesRequest(page);
             else
@@ -437,13 +385,10 @@ int PageViewBase::nextPage(int page) const
     if (props.twoPagesMode()) //TODO odd number of pages, single 1st page
     {
         page += 2;
+    } else {
+        ++page;
     }
-    else
-    {
-        ++page;    
-    }
-    if (page >= m_physicalPages)
-    {
+    if (page >= m_physicalPages) {
         page = -1;
     }
     return page;
@@ -451,12 +396,9 @@ int PageViewBase::nextPage(int page) const
 
 int PageViewBase::previousPage(int page) const
 {
-    if (props.twoPagesMode())
-    {
+    if (props.twoPagesMode()) {
         page -= 2;
-    }
-    else
-    {
+    } else {
         --page;
     }
     return page;
@@ -464,7 +406,7 @@ int PageViewBase::previousPage(int page) const
 
 int PageViewBase::roundPageNumber(int page) const
 {
-    return props.twoPagesMode() ? page - (page&1) : page;
+    return props.twoPagesMode() ? page - (page & 1) : page;
 }
 
 void PageViewBase::delRequests()
@@ -474,8 +416,8 @@ void PageViewBase::delRequests()
 
 void PageViewBase::recalculateScrollSpeeds()
 {
-    spdy = viewport()->height()/10;
-    spdx = viewport()->width()/10;
+    spdy = viewport()->height() / 10;
+    spdx = viewport()->width() / 10;
 }
 
 void PageViewBase::resizeEvent(QResizeEvent *e)
@@ -501,27 +443,21 @@ void PageViewBase::updateSceneRect()
 
     //
     // find items bounding rect, but skip lens item if present.
-    // this is the same QGraphicsScene::itemsBoundingRect(), except for it skips lens. 
-    foreach (QGraphicsItem *it, items())
-    {
-        if (it != lens)
-        {
+    // this is the same QGraphicsScene::itemsBoundingRect(), except for it skips lens.
+    foreach (QGraphicsItem *it, items()) {
+        if (it != lens) {
             const QRectF itbr(it->boundingRect());
-                  
-            if (x1 > it->x())
-            {
+
+            if (x1 > it->x()) {
                 x1 = it->x();
             }
-            if (y1 > it->y())
-            {
+            if (y1 > it->y()) {
                 y1 = it->y();
             }
-            if (it->x() + itbr.right() > x2)
-            {
+            if (it->x() + itbr.right() > x2) {
                 x2 = it->x() + itbr.right();
             }
-            if (it->y() + itbr.bottom() > y2)
-            {
+            if (it->y() + itbr.bottom() > y2) {
                 y2 = it->y() + itbr.bottom();
             }
         }

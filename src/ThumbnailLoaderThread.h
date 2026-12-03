@@ -18,30 +18,28 @@
 #include "LoaderThreadBase.h"
 #include <QMutex>
 
-namespace QComicBook
+namespace QComicBook {
+class Thumbnail;
+
+class ThumbnailLoaderThread : public LoaderThreadBase
 {
-    class Thumbnail;
-
-    class ThumbnailLoaderThread: public LoaderThreadBase
-    {
     Q_OBJECT
-            
-    signals:
-        void thumbnailLoaded(const Thumbnail &);
 
-    public:
-        ThumbnailLoaderThread(bool cache=false);
-        virtual ~ThumbnailLoaderThread();
-        virtual void setUseCache(bool f);
-        
-    protected:
-        virtual bool process(const LoadRequest &req);
-        
-    private:
-        QMutex mtx;
-        volatile bool usecache;
-    };
-}
+signals:
+    void thumbnailLoaded(const Thumbnail &);
+
+public:
+    ThumbnailLoaderThread(bool cache = false);
+    virtual ~ThumbnailLoaderThread();
+    virtual void setUseCache(bool f);
+
+protected:
+    virtual bool process(const LoadRequest &req);
+
+private:
+    QMutex mtx;
+    volatile bool usecache;
+};
+} // namespace QComicBook
 
 #endif
-

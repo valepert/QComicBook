@@ -19,44 +19,39 @@
 
 using namespace QComicBook;
 
-ImgSinkFactory::ImgSinkFactory()
-{
-}
+ImgSinkFactory::ImgSinkFactory() { }
 
-ImgSinkFactory::~ImgSinkFactory()
-{
-}
+ImgSinkFactory::~ImgSinkFactory() { }
 
-ImgSinkFactory& ImgSinkFactory::instance()
+ImgSinkFactory &ImgSinkFactory::instance()
 {
-	static ImgSinkFactory f;
-	return f;
+    static ImgSinkFactory f;
+    return f;
 }
 
 void ImgSinkFactory::deleteLater(ImgSink *sink)
 {
-	sink->deleteLater();
+    sink->deleteLater();
 }
 
 QSharedPointer<ImgSink> ImgSinkFactory::createImgSink(SinkType s)
 {
-	if (s == ArchiveSink)
-		return QSharedPointer<ImgSink>(new ImgArchiveSink(), ImgSinkFactory::deleteLater);
-	if (s == DirSink)
-		return QSharedPointer<ImgSink>(new ImgDirSink(), ImgSinkFactory::deleteLater);
-	if (s == PdfSink)
-		return QSharedPointer<ImgSink>(new ImgPdfSink(), ImgSinkFactory::deleteLater);
-	return QSharedPointer<ImgSink>();
+    if (s == ArchiveSink)
+        return QSharedPointer<ImgSink>(new ImgArchiveSink(), ImgSinkFactory::deleteLater);
+    if (s == DirSink)
+        return QSharedPointer<ImgSink>(new ImgDirSink(), ImgSinkFactory::deleteLater);
+    if (s == PdfSink)
+        return QSharedPointer<ImgSink>(new ImgPdfSink(), ImgSinkFactory::deleteLater);
+    return QSharedPointer<ImgSink>();
 }
 
 QSharedPointer<ImgSink> ImgSinkFactory::createImgSink(const QString &path)
 {
-	const QFileInfo finfo(path);
-	if (finfo.isDir())
-		return createImgSink(DirSink);
-	else if (path.endsWith("pdf")) //FIXME
-		return createImgSink(PdfSink);
-	else
-		return createImgSink(ArchiveSink);
+    const QFileInfo finfo(path);
+    if (finfo.isDir())
+        return createImgSink(DirSink);
+    else if (path.endsWith("pdf")) //FIXME
+        return createImgSink(PdfSink);
+    else
+        return createImgSink(ArchiveSink);
 }
-

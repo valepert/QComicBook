@@ -15,18 +15,15 @@
 
 using namespace QComicBook;
 
-GoToPageWidget::GoToPageWidget(QWidget *parent, int value, int max): QDialog(parent)
+GoToPageWidget::GoToPageWidget(QWidget *parent, int value, int max) : QDialog(parent)
 {
     setupUi(this);
 
     QIntValidator *validator = new QIntValidator(1, max, this);
     le_pagenumber->setValidator(validator);
-    if (value < 1)
-    {
+    if (value < 1) {
         value = 1;
-    }
-    else if (value > max)
-    {
+    } else if (value > max) {
         value = max;
     }
     le_pagenumber->setText(QString::number(value));
@@ -37,14 +34,11 @@ GoToPageWidget::GoToPageWidget(QWidget *parent, int value, int max): QDialog(par
     pb_go->setDefault(true);
 }
 
-GoToPageWidget::~GoToPageWidget()
-{
-}
+GoToPageWidget::~GoToPageWidget() { }
 
 void GoToPageWidget::goClicked()
 {
-	int n = le_pagenumber->text().toInt() - 1;
-        accept();
-	emit pageSelected(n);
+    int n = le_pagenumber->text().toInt() - 1;
+    accept();
+    emit pageSelected(n);
 }
-

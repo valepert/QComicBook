@@ -16,22 +16,22 @@
 #include <QPushButton>
 
 //! Push button implementation that displays a filled rectangle.
-class ColorPushButton: public QPushButton
+class ColorPushButton : public QPushButton
 {
-	public:
-		ColorPushButton(QWidget *parent = 0);
-		ColorPushButton(const QString &text, QWidget *parent = 0);
+public:
+    ColorPushButton(QWidget *parent = 0);
+    ColorPushButton(const QString &text, QWidget *parent = 0);
 
-		QColor getColor() const;
-	
-	public slots:
-		void setColor(const QColor &c);
+    QColor getColor() const;
 
-	protected:
-		virtual void paintEvent(QPaintEvent *e);
+public slots:
+    void setColor(const QColor &c);
 
-	private:
-		QColor color;
+protected:
+    virtual void paintEvent(QPaintEvent *e);
+
+private:
+    QColor color;
 };
 
 #endif

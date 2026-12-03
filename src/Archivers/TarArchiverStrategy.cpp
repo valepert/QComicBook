@@ -17,14 +17,11 @@ using namespace QComicBook;
 using Utility::which;
 
 // "ustar" marks POSIX and GNU tar archives, in the first header block
-TarArchiverStrategy::TarArchiverStrategy()
-    : ArchiverStrategy("tar", FileSignature(257, "ustar", 5))
+TarArchiverStrategy::TarArchiverStrategy() : ArchiverStrategy("tar", FileSignature(257, "ustar", 5))
 {
 }
 
-TarArchiverStrategy::~TarArchiverStrategy()
-{
-}
+TarArchiverStrategy::~TarArchiverStrategy() { }
 
 void TarArchiverStrategy::configure()
 {
@@ -32,8 +29,7 @@ void TarArchiverStrategy::configure()
     addExtension(".cbt");
     setExecutables("tar");
 
-    if (which("tar") != QString())
-    {
+    if (which("tar") != QString()) {
         setExtractArguments("tar -xvf @F");
         setListArguments("tar -tf @F");
         setSupported();

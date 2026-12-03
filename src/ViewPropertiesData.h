@@ -15,23 +15,22 @@
 
 #include <QColor>
 
-namespace QComicBook
+namespace QComicBook {
+enum Size { Original, FitWidth, FitHeight, WholePage, BestFit };
+enum Rotation { None, Left, Right };
+
+struct ViewPropertiesData
 {
-    enum Size { Original, FitWidth, FitHeight, WholePage, BestFit };
-    enum Rotation { None, Left, Right };
 
-    struct ViewPropertiesData
-    {
-
-        unsigned char angle; //rotation angle, 0..3, multipled by 90
-        Size size;
-        QColor background; //background color
-        bool pageNumbers;  //if page numbers should be embedded
-        bool twoPagesMode;
-        bool mangaMode;
-        bool contScroll;
-        bool smoothScaling;
-    };
-}
+    unsigned char angle; //rotation angle, 0..3, multipled by 90
+    Size size;
+    QColor background; //background color
+    bool pageNumbers; //if page numbers should be embedded
+    bool twoPagesMode;
+    bool mangaMode;
+    bool contScroll;
+    bool smoothScaling;
+};
+} // namespace QComicBook
 
 #endif

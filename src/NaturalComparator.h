@@ -14,13 +14,12 @@
 
 class NaturalComparator
 {
-	private:
-		const bool caseSenitive;
-		bool cmpLetters(QChar l, QChar r) const;
+private:
+    const bool caseSenitive;
+    bool cmpLetters(QChar l, QChar r) const;
 
-	public:
-		NaturalComparator(bool caseSens = false) : caseSenitive(caseSens)
-		{}
+public:
+    NaturalComparator(bool caseSens = false) : caseSenitive(caseSens) { }
 
-		bool operator()(QString const& l, QString const& r) const;
+    bool operator()(QString const &l, QString const &r) const;
 };

@@ -17,16 +17,15 @@
 
 class QImage;
 
-namespace QComicBook
+namespace QComicBook {
+class BinarizedImage : public AbstractImage<unsigned char>
 {
-	class BinarizedImage: public AbstractImage<unsigned char>
-	{
-		public:
-			BinarizedImage(const QImage &img, int thmin);
-			void invert();
+public:
+    BinarizedImage(const QImage &img, int thmin);
+    void invert();
 
-			QImage toImage();
-	};
-}
+    QImage toImage();
+};
+} // namespace QComicBook
 
 #endif // BINARIZEDIMAGE_H

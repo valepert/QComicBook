@@ -19,29 +19,27 @@
 
 class QAction;
 
-namespace QComicBook
+namespace QComicBook {
+class Bookmark
 {
-	class Bookmark
-	{
-		private:
-			QString name; //!<comic book full path
-			int page; //!<page number
-			QAction *id; //!<item identifier in popup menu
+private:
+    QString name; //!<comic book full path
+    int page; //!<page number
+    QAction *id; //!<item identifier in popup menu
 
-		public:
-			Bookmark();
-			Bookmark(const QString &cbname, int cbpage);
-			~Bookmark();
-			const QString& getName() const;
-			int getPage() const;
-			QAction* getId() const;
-			void setName(const QString &cbname);
-			void setPage(int cbpage);
-			void setId(QAction *n);
-			bool isValid();
-			QString menuItemName();
-	};
-}
+public:
+    Bookmark();
+    Bookmark(const QString &cbname, int cbpage);
+    ~Bookmark();
+    const QString &getName() const;
+    int getPage() const;
+    QAction *getId() const;
+    void setName(const QString &cbname);
+    void setPage(int cbpage);
+    void setId(QAction *n);
+    bool isValid();
+    QString menuItemName();
+};
+} // namespace QComicBook
 
 #endif
-

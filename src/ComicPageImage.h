@@ -15,49 +15,48 @@
 
 #include "ComicImage.h"
 
-namespace QComicBook
+namespace QComicBook {
+class Page;
+class PageViewBase;
+
+class ComicPageImage : public ComicImage
 {
-    class Page;
-    class PageViewBase;
+public:
+    ComicPageImage(PageViewBase *parent, int w, int h, int pageNum, bool twoPages = false);
+    virtual ~ComicPageImage();
 
-    class ComicPageImage: public ComicImage
-    {
-    public:
-        ComicPageImage(PageViewBase *parent, int w, int h, int pageNum, bool twoPages=false);
-        virtual ~ComicPageImage();
+    ImageTransformJob *createRedrawJob();
 
-        ImageTransformJob *createRedrawJob();
+    void setImage(const Page &img1);
+    void setImage(const Page &img1, const Page &img2);
+    Page getPage(int n);
 
-        void setImage(const Page &img1);
-        void setImage(const Page &img1, const Page &img2);
-        Page getPage(int n);
+    virtual void dispose();
+    virtual bool isDisposed() const;
 
-        virtual void dispose();
-        virtual bool isDisposed() const;
+    void redrawImages();
+    void setEstimatedSize(int w, int h);
+    bool isEstimated() const;
+    int pageNumber() const;
+    bool hasTwoPages() const;
+    int numOfPages() const;
+    QSize estimatedSize() const;
 
-        void redrawImages();
-        void setEstimatedSize(int w, int h);
-        bool isEstimated() const;
-        int pageNumber() const;
-        bool hasTwoPages() const;
-        int numOfPages() const;
-        QSize estimatedSize() const;
-		
-        virtual void propsChanged();
-        bool jobCompleted(const ImageJobResult &result);
+    virtual void propsChanged();
+    bool jobCompleted(const ImageJobResult &result);
 
-    protected:
-        void deletePages();
-        
-    private:
-        int m_pageNum; //number of physical page
-        Page *m_image[2];
-        QSize pageSize; //size of 1 or 2 pages without scaling
-        bool estimated;
-        bool m_twoPages; //whether this widget holds one or two pages; this is independent from current two pages mode setting
+protected:
+    void deletePages();
 
-        friend class ContinuousPageViewDebug;
-    };
-}
+private:
+    int m_pageNum; //number of physical page
+    Page *m_image[2];
+    QSize pageSize; //size of 1 or 2 pages without scaling
+    bool estimated;
+    bool m_twoPages; //whether this widget holds one or two pages; this is independent from current two pages mode setting
+
+    friend class ContinuousPageViewDebug;
+};
+} // namespace QComicBook
 
 #endif
