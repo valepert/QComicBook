@@ -30,11 +30,11 @@ signals:
 
 public:
     ThumbnailLoaderThread(bool cache = false);
-    virtual ~ThumbnailLoaderThread();
+    ~ThumbnailLoaderThread() override;
     virtual void setUseCache(bool f);
 
 protected:
-    virtual bool process(const LoadRequest &req);
+    bool process(const LoadRequest &req) override;
 
 private:
     QMutex mtx;

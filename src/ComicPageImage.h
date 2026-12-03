@@ -23,16 +23,16 @@ class ComicPageImage : public ComicImage
 {
 public:
     ComicPageImage(PageViewBase *parent, int w, int h, int pageNum, bool twoPages = false);
-    virtual ~ComicPageImage();
+    ~ComicPageImage() override;
 
-    ImageTransformJob *createRedrawJob();
+    ImageTransformJob *createRedrawJob() override;
 
     void setImage(const Page &img1);
     void setImage(const Page &img1, const Page &img2);
     Page getPage(int n);
 
-    virtual void dispose();
-    virtual bool isDisposed() const;
+    void dispose() override;
+    bool isDisposed() const override;
 
     void redrawImages();
     void setEstimatedSize(int w, int h);
@@ -42,8 +42,8 @@ public:
     int numOfPages() const;
     QSize estimatedSize() const;
 
-    virtual void propsChanged();
-    bool jobCompleted(const ImageJobResult &result);
+    void propsChanged() override;
+    bool jobCompleted(const ImageJobResult &result) override;
 
 protected:
     void deletePages();

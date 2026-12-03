@@ -74,10 +74,10 @@ private:
 #endif
 
 protected:
-    virtual void dragEnterEvent(QDragEnterEvent *e);
-    virtual void dropEvent(QDropEvent *e);
-    virtual void keyPressEvent(QKeyEvent *e);
-    virtual void closeEvent(QCloseEvent *e);
+    void dragEnterEvent(QDragEnterEvent *e) override;
+    void dropEvent(QDropEvent *e) override;
+    void keyPressEvent(QKeyEvent *e) override;
+    void closeEvent(QCloseEvent *e) override;
 
     bool confirmExit();
     void enableComicBookActions(bool f = true);
@@ -143,7 +143,7 @@ public slots:
 
 public:
     ComicMainWindow(QWidget *parent);
-    virtual ~ComicMainWindow();
+    ~ComicMainWindow() override;
 };
 } // namespace QComicBook
 

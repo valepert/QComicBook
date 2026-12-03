@@ -21,7 +21,7 @@ class AboutDialog : public QDialog, private Ui::AboutDialog
 {
 public:
     AboutDialog(QWidget *parent, const QString &caption, const QString &text, const QPixmap &logo);
-    virtual ~AboutDialog();
+    ~AboutDialog() override;
     void setText(const QString &text);
 };
 } // namespace QComicBook

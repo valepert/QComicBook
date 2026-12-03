@@ -23,7 +23,7 @@ class IconViewThumbnail : public QListWidgetItem, public ThumbnailItem
 {
 public:
     IconViewThumbnail(QListWidget *view, int page, const QPixmap &pixmap);
-    virtual ~IconViewThumbnail();
+    ~IconViewThumbnail() override;
 };
 } // namespace QComicBook
 

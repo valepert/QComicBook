@@ -28,9 +28,9 @@ class FrameDetectThread : public QThread
 
 public:
     FrameDetectThread();
-    ~FrameDetectThread();
+    ~FrameDetectThread() override;
 
-    virtual void run();
+    void run() override;
     void stop();
     void clear();
 

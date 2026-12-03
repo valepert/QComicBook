@@ -20,9 +20,9 @@ class P7zipArchiverStrategy : public ArchiverStrategy
 {
 public:
     P7zipArchiverStrategy();
-    virtual ~P7zipArchiverStrategy();
+    ~P7zipArchiverStrategy() override;
 
-    virtual void configure();
+    void configure() override;
 };
 } // namespace QComicBook
 

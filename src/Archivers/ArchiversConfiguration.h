@@ -37,7 +37,7 @@ public:
 
 private:
     ArchiversConfiguration();
-    ~ArchiversConfiguration();
+    ~ArchiversConfiguration() override;
     ArchiverStrategy *findStrategy(const QString &filename) const;
 
     QList<ArchiverStrategy *> archivers;

@@ -28,7 +28,7 @@ public slots:
     void setColor(const QColor &c);
 
 protected:
-    virtual void paintEvent(QPaintEvent *e);
+    void paintEvent(QPaintEvent *e) override;
 
 private:
     QColor color;

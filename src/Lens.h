@@ -25,15 +25,16 @@ class Lens : public QGraphicsItem
 {
 public:
     Lens(const QSize &size, const QColor &background, double ratio = 2.0f, int delay = 25);
-    ~Lens();
+    ~Lens() override;
 
     void setBackground(const QColor &background);
     void setZoom(double ratio);
-    QRectF boundingRect() const;
-    void paint(QPainter *painter, const QStyleOptionGraphicsItem *opt, QWidget *widget = 0);
+    QRectF boundingRect() const override;
+    void paint(QPainter *painter, const QStyleOptionGraphicsItem *opt,
+               QWidget *widget = 0) override;
 
 protected:
-    QVariant itemChange(GraphicsItemChange change, const QVariant &value);
+    QVariant itemChange(GraphicsItemChange change, const QVariant &value) override;
 
 private:
     QSharedPointer<QPixmap> m_pixmap;

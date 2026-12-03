@@ -37,7 +37,7 @@ protected:
 
 public:
     ComicBookInfo(QWidget *parent, ImgSink &sink, const QFont &f);
-    virtual ~ComicBookInfo();
+    ~ComicBookInfo() override;
 };
 } // namespace QComicBook
 

@@ -33,7 +33,7 @@ signals:
     void shown();
 
 protected:
-    virtual void showEvent(QShowEvent *e);
+    void showEvent(QShowEvent *e) override;
 
 protected slots:
     //void onOrientationChanged(Orientation o); -- nie ma w Qt4
@@ -43,7 +43,7 @@ public slots:
 
 public:
     ThumbnailsWindow(QWidget *parent = 0);
-    virtual ~ThumbnailsWindow();
+    ~ThumbnailsWindow() override;
     ThumbnailsView *view() const;
 };
 } // namespace QComicBook

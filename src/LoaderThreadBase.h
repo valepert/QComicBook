@@ -54,13 +54,13 @@ protected:
                  *  Stop if stopped flag is true.
                  *  @see ImgDirSink::getImage
                  */
-    virtual void run();
+    void run() override;
 
     virtual bool process(const LoadRequest &req) = 0;
 
 public:
     LoaderThreadBase();
-    virtual ~LoaderThreadBase();
+    ~LoaderThreadBase() override;
 
     //! Changes priority of the loader thread.
     /*! @param p new priority

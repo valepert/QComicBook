@@ -31,10 +31,10 @@ signals:
 
 public:
     PageLoaderThread();
-    virtual ~PageLoaderThread();
+    ~PageLoaderThread() override;
 
 protected:
-    virtual bool process(const LoadRequest &req);
+    bool process(const LoadRequest &req) override;
 };
 } // namespace QComicBook
 

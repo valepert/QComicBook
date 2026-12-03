@@ -84,7 +84,7 @@ protected slots:
 
 public:
     PageViewBase(QWidget *parent, int physicalPages, const ViewProperties &props);
-    virtual ~PageViewBase();
+    ~PageViewBase() override;
 
     void enableScrollbars(bool f);
     QMenu *contextMenu() const;
@@ -102,12 +102,12 @@ public:
     virtual int roundPageNumber(int page) const;
 
 protected:
-    virtual void resizeEvent(QResizeEvent *e);
-    virtual void contextMenuEvent(QContextMenuEvent *e);
-    virtual void mouseMoveEvent(QMouseEvent *e);
-    virtual void mousePressEvent(QMouseEvent *e);
-    virtual void mouseReleaseEvent(QMouseEvent *e);
-    virtual void mouseDoubleClickEvent(QMouseEvent *e);
+    void resizeEvent(QResizeEvent *e) override;
+    void contextMenuEvent(QContextMenuEvent *e) override;
+    void mouseMoveEvent(QMouseEvent *e) override;
+    void mousePressEvent(QMouseEvent *e) override;
+    void mouseReleaseEvent(QMouseEvent *e) override;
+    void mouseDoubleClickEvent(QMouseEvent *e) override;
     void center(ComicImage *w, bool horizontal = true, bool vertical = true);
     void scrollByDelta(int dx, int dy);
     void recalculateScrollSpeeds();

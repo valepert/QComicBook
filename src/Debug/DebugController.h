@@ -30,7 +30,7 @@ class DebugController : public QObject
 
 public:
     DebugController(QObject *parent);
-    ~DebugController();
+    ~DebugController() override;
 
 public Q_SLOTS:
     void showDebugContinuousView();

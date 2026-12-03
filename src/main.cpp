@@ -44,7 +44,7 @@ public:
     FileOpenFilter(QComicBook::ComicMainWindow *win) : QObject(win), m_win(win) { }
 
 protected:
-    bool eventFilter(QObject *obj, QEvent *e)
+    bool eventFilter(QObject *obj, QEvent *e) override
     {
         if (e->type() == QEvent::FileOpen) {
             m_win->open(static_cast<QFileOpenEvent *>(e)->file());

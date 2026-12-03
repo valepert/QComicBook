@@ -28,30 +28,30 @@ class SimplePageView : public PageViewBase
 
 protected:
     void recreateComicPageImage();
-    virtual void resizeEvent(QResizeEvent *e);
-    virtual void wheelEvent(QWheelEvent *e);
-    virtual void scrollContentsBy(int dx, int dy);
+    void resizeEvent(QResizeEvent *e) override;
+    void wheelEvent(QWheelEvent *e) override;
+    void scrollContentsBy(int dx, int dy) override;
 
 protected slots:
-    void propsChanged();
-    void jobCompleted(const ImageJobResult &result);
+    void propsChanged() override;
+    void jobCompleted(const ImageJobResult &result) override;
 
 public slots:
-    virtual void setImage(const Page &img1);
-    virtual void setImage(const Page &img1, const Page &img2);
-    virtual void gotoPage(int n);
-    virtual void scrollToTop();
-    virtual void scrollToBottom();
-    virtual void clear();
+    void setImage(const Page &img1) override;
+    void setImage(const Page &img1, const Page &img2) override;
+    void gotoPage(int n) override;
+    void scrollToTop() override;
+    void scrollToBottom() override;
+    void clear() override;
 
 public:
     SimplePageView(QWidget *parent, int physicalPages, const ViewProperties &props);
-    virtual ~SimplePageView();
+    ~SimplePageView() override;
 
-    virtual int visiblePages() const;
-    virtual int viewWidth() const;
-    virtual void setNumOfPages(int n);
-    virtual int currentPage() const;
+    int visiblePages() const override;
+    int viewWidth() const override;
+    void setNumOfPages(int n) override;
+    int currentPage() const override;
 
 private:
     int wheelupcnt, wheeldowncnt;

@@ -20,9 +20,9 @@ class ZipArchiverStrategy : public ArchiverStrategy
 {
 public:
     ZipArchiverStrategy();
-    virtual ~ZipArchiverStrategy();
+    ~ZipArchiverStrategy() override;
 
-    virtual void configure();
+    void configure() override;
 };
 } // namespace QComicBook
 

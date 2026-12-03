@@ -28,11 +28,11 @@ class ImageTransformThread : public QThread
 
 public:
     ImageTransformThread();
-    ~ImageTransformThread();
+    ~ImageTransformThread() override;
 
     static ImageTransformThread *get();
 
-    void run();
+    void run() override;
 
 public slots:
     void stop();

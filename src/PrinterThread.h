@@ -30,8 +30,8 @@ class PrinterThread : public QThread
 public:
     PrinterThread(QSharedPointer<ImgSink> sink, QSharedPointer<QPrinter> printer,
                   QAbstractPrintDialog::PrintRange range, int from, int to);
-    ~PrinterThread();
-    void run();
+    ~PrinterThread() override;
+    void run() override;
 
 public slots:
     void abort();

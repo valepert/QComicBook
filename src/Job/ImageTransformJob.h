@@ -26,7 +26,7 @@ class ImageTransformJob : public Counted<ImageTransformJob>
 {
 public:
     ImageTransformJob();
-    virtual ~ImageTransformJob();
+    ~ImageTransformJob() override;
 
     void setSize(int w, int h);
     void setDevicePixelRatio(qreal ratio);

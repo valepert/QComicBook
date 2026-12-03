@@ -47,7 +47,7 @@ protected:
 
 public:
     StatusBar(QWidget *parent, bool elms = true);
-    virtual ~StatusBar();
+    ~StatusBar() override;
 };
 } // namespace QComicBook
 
