@@ -74,7 +74,8 @@ After changing `data/qcomicbook.desktop`, check it with `desktop-file-validate`
 
 - One goal per pull request, against `master` of `valepert/QComicBook`, split
   into logical commits. `master` is protected: changes go through a PR, and the
-  checks `build (ubuntu-24.04)`, `build (ubuntu-26.04)` and `dmg` must pass.
+  checks `build (ubuntu-24.04)`, `build (ubuntu-26.04)`, `dmg`,
+  `freebsd (14)` and `freebsd (15)` must pass.
 - Commit subjects are short and imperative ("Open CBT comics with tar"); the
   body explains why.
 - Documentation (README.md, the man page, ChangeLog) is updated with small
