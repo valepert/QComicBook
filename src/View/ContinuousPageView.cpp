@@ -27,9 +27,9 @@ using namespace QComicBook;
 
 ContinuousPageView::ContinuousPageView(QWidget *parent, int physicalPages, const ViewProperties& props)
     : PageViewBase(parent, physicalPages, props)
+    , m_requestedPage(-1)
     , m_firstVisible(-1)
     , m_firstVisibleOffset(0)
-    , m_requestedPage(-1)
 {
     _DEBUG;
 
@@ -88,7 +88,7 @@ void ContinuousPageView::jobCompleted(const ImageJobResult &result)
     }
 }
 
-void ContinuousPageView::scrollbarRangeChanged(int min, int max)
+void ContinuousPageView::scrollbarRangeChanged(int /*min*/, int /*max*/)
 {
     _DEBUG;
     //
@@ -175,8 +175,6 @@ void ContinuousPageView::disposeOrRequestPages()
 
     const int vy1 = verticalScrollBar()->value();
     const int vy2 = vy1 + viewport()->height();
-
-    int y = 0;
 
     m_firstVisible = -1;
     m_firstVisibleOffset = 0.0f;

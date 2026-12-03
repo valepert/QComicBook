@@ -18,7 +18,7 @@ ColorPushButton::ColorPushButton(QWidget *parent): QPushButton(parent)
 {
 }
 
-ColorPushButton::ColorPushButton(const QString &text, QWidget *parent): QPushButton(parent)
+ColorPushButton::ColorPushButton(const QString & /*text*/, QWidget *parent): QPushButton(parent)
 {
 }
 

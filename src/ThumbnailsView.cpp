@@ -22,7 +22,7 @@
 
 using namespace QComicBook;
 
-ThumbnailsView::ThumbnailsView(QWidget *parent): QListWidget(parent), selected(NULL), numpages(0)
+ThumbnailsView::ThumbnailsView(QWidget *parent): QListWidget(parent), numpages(0), selected(NULL)
 {
 	//setFocusPolicy(QWidget::NoFocus);
 	setDragDropMode(QAbstractItemView::NoDragDrop);

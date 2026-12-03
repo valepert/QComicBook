@@ -17,9 +17,8 @@
 
 using namespace QComicBook;
 
-ComicFrameList::ComicFrameList(int page, int width, int height)
+ComicFrameList::ComicFrameList(int page, int /*width*/, int height)
 	: m_page(page)
-	  , m_pageWidth(width)
 	  , m_pageHeight(height)
 {
 }

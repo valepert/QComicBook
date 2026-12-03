@@ -60,7 +60,7 @@ void FrameView::setImage(const Page &img1)
     }
 }
 
-void FrameView::setImage(const Page &img1, const Page &img2)
+void FrameView::setImage(const Page &img1, const Page & /*img2*/)
 {   
     _DEBUG << img1.getNumber();
     if (img1.getNumber() == m_currentPage)

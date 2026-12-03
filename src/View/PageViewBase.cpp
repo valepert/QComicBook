@@ -29,8 +29,8 @@ const float PageViewBase::JUMP_FACTOR = 0.85f;
 
 PageViewBase::PageViewBase(QWidget *parent, int physicalPages, const ViewProperties &props)
     : QGraphicsView(parent)
-    , m_physicalPages(physicalPages)
     , props(props)
+    , m_physicalPages(physicalPages)
     , smallcursor(0)
     , lens(0)
 {
@@ -143,13 +143,13 @@ void PageViewBase::mouseMoveEvent(QMouseEvent *e)
     }
 }
 
-void PageViewBase::mousePressEvent(QMouseEvent *e)
+void PageViewBase::mousePressEvent(QMouseEvent * /*e*/)
 {
         if (!smallcursor)
                 setCursor(Qt::PointingHandCursor);
 }
 
-void PageViewBase::mouseReleaseEvent(QMouseEvent *e)
+void PageViewBase::mouseReleaseEvent(QMouseEvent * /*e*/)
 {
         lx = -1;
 	ly = -1;

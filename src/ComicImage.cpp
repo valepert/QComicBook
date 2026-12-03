@@ -25,9 +25,9 @@ using namespace QComicBook;
 ComicImage::ComicImage(PageViewBase *parent)
     : QGraphicsItem()
     , m_view(parent)
+    , m_pixmap(0)
     , m_sourceSize(0, 0)
     , m_scaledSize(0, 0)
-    , m_pixmap(0)
 {
 }
 
@@ -134,7 +134,7 @@ void ComicImage::recalcScaledSize()
         pixmapWidth = static_cast<int>(static_cast<double>(totalWidth) * hRatio);
         pixmapHeight = viewH;
     }
-    else if (size == WholePage)
+    else // WholePage
     {
         const double ratio = std::min(wRatio, hRatio);
         pixmapWidth = static_cast<int>(static_cast<double>(ratio) * totalWidth);
@@ -176,7 +176,7 @@ void ComicImage::recalcScaledSize()
     update();
 }
 
-void ComicImage::paint(QPainter *painter, const QStyleOptionGraphicsItem *opt, QWidget *widget)
+void ComicImage::paint(QPainter *painter, const QStyleOptionGraphicsItem *opt, QWidget * /*widget*/)
 {
     if (m_pixmap)
     {
@@ -190,8 +190,6 @@ void ComicImage::paint(QPainter *painter, const QStyleOptionGraphicsItem *opt, Q
 
 void ComicImage::requestRedraw(const QSize& requestedSize, const QTransform &rotationMatrix)
 {
-    ViewProperties &props(m_view->properties());
-
     ImageTransformJob *j = createRedrawJob();
     if (j)
     {

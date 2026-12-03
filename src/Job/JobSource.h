@@ -15,7 +15,7 @@
 
 namespace QComicBook
 {
-    class ImageJobResult;
+    struct ImageJobResult;
     class ImageTransformJob;
 
     class JobSource

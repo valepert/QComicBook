@@ -25,10 +25,10 @@ using namespace QComicBook;
 Lens::Lens(const QSize &size, const QColor &background, double ratio, int delay): QGraphicsItem()
                                         , m_pixmap(0)
                                         , m_time(0)
-                                        , m_delay(delay)
                                         , m_size(size)
                                         , m_background(background)
 					, m_ratio(ratio)
+                                        , m_delay(delay)
 {
     setZValue(1000.0f);
     setFlags(ItemSendsGeometryChanges);
@@ -53,7 +53,7 @@ void Lens::setZoom(double ratio)
 	// TODO force redraw
 }
 
-void Lens::paint(QPainter *painter, const QStyleOptionGraphicsItem *opt, QWidget *widget)
+void Lens::paint(QPainter *painter, const QStyleOptionGraphicsItem *opt, QWidget * /*widget*/)
 {
     _DEBUG;
     if (m_pixmap)

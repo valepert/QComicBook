@@ -26,7 +26,7 @@ namespace QComicBook
     class Page;
     class Lens;
     class ComicImage;
-    class ImageJobResult;
+    struct ImageJobResult;
 
 	enum Scaling { Smooth, Fast };
 

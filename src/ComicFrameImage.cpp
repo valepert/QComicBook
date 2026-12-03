@@ -23,7 +23,7 @@
 
 using namespace QComicBook;
 
-ComicFrameImage::ComicFrameImage(FrameView *parent, int w, int h)
+ComicFrameImage::ComicFrameImage(FrameView *parent, int /*w*/, int /*h*/)
     : ComicImage(parent)
     , m_image(0), m_framekey(-1)
 {

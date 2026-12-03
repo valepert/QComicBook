@@ -26,11 +26,11 @@ using namespace QComicBook;
 // maximum size of description file (won't load files larger than that)
 const int ImgDirSink::MAX_TEXTFILE_SIZE = 65535;
                         
-ImgDirSink::ImgDirSink(bool dirs, int cacheSize): ImgSink(cacheSize), dirpath(QString()), DirReader(QDir::DirsLast|QDir::Name|QDir::IgnoreCase, 6)
+ImgDirSink::ImgDirSink(bool /*dirs*/, int cacheSize): ImgSink(cacheSize), DirReader(QDir::DirsLast|QDir::Name|QDir::IgnoreCase, 6), dirpath(QString())
 {
 }
 
-ImgDirSink::ImgDirSink(const QString &path, bool dirs, int cacheSize): ImgSink(cacheSize), dirpath(QString()), DirReader(QDir::DirsLast|QDir::Name|QDir::IgnoreCase, 6)
+ImgDirSink::ImgDirSink(const QString &path, bool /*dirs*/, int cacheSize): ImgSink(cacheSize), DirReader(QDir::DirsLast|QDir::Name|QDir::IgnoreCase, 6), dirpath(QString())
 {
 	open(path);
 }
@@ -163,7 +163,7 @@ QImage ImgDirSink::image(unsigned int num, int &result)
 	const int imgcnt = imgfiles.count();
 	QImage im;
 
-	if (num < imgcnt)
+	if (num < static_cast<unsigned int>(imgcnt))
 	{
 		const QString fname = imgfiles[num];
 		listmtx.unlock();

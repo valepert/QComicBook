@@ -32,7 +32,6 @@ namespace QComicBook
 
 		private:
 			int m_page;
-			int m_pageWidth;
 			int m_pageHeight;
 			QVector<ComicFrame> m_frames;
 	};
