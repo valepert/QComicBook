@@ -100,12 +100,12 @@ int main(int argc, char *argv[])
     ComicBookSettings::instance().load();
 
     if (!ComicBookSettings::instance().checkDirs()) {
-        QMessageBox::critical(NULL, errcaption,
+        QMessageBox::critical(nullptr, errcaption,
                               ComicMainWindow::tr("Can't initialize QComicBook directories"),
                               QMessageBox::Ok, QMessageBox::NoButton);
     }
 
-    ComicMainWindow *win = new ComicMainWindow(NULL);
+    ComicMainWindow *win = new ComicMainWindow(nullptr);
     //app.setMainWidget(win);
     win->show();
     app.installEventFilter(new FileOpenFilter(win));

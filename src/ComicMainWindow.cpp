@@ -386,7 +386,7 @@ void ComicMainWindow::setupContextMenu()
 void ComicMainWindow::setupComicImageView()
 {
     _DEBUG;
-    const int n = (sink != NULL ? sink->numOfImages() : 0);
+    const int n = (sink != nullptr ? sink->numOfImages() : 0);
     if (view) {
         _DEBUG << "disconnecting old view";
         view->disconnect();
@@ -966,14 +966,14 @@ void ComicMainWindow::currentPageChanged(int n)
 
     //
     // enable or disable next/prev/backward/forward page actions if first/last page shown
-    if (sink == NULL || view->nextPage(n) < 0) {
+    if (sink == nullptr || view->nextPage(n) < 0) {
         actionNextPage->setDisabled(true);
         actionForwardPage->setDisabled(true);
     } else {
         actionNextPage->setDisabled(false);
         actionForwardPage->setDisabled(false);
     }
-    if (sink == NULL || view->previousPage(n) < 0) {
+    if (sink == nullptr || view->previousPage(n) < 0) {
         actionPreviousPage->setDisabled(true);
         actionBackwardPage->setDisabled(true);
     } else {

@@ -53,7 +53,7 @@ public:
 
 protected:
     void paint(QPainter *painter, const QStyleOptionGraphicsItem *opt,
-               QWidget *widget = 0) override;
+               QWidget *widget = nullptr) override;
     void redraw(const QImage &img);
     virtual void requestRedraw(const QSize &requestedSize, const QTransform &rotationMatrix);
 

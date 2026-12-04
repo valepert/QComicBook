@@ -33,7 +33,7 @@ bool RarArchiverStrategy::isNonfreeUnrar()
     bool nonfree = false;
     //
     // determine which unrar it is - free or non-free
-    if ((f = popen("unrar", "r")) != NULL) {
+    if ((f = popen("unrar", "r")) != nullptr) {
         QRegularExpression regexp("^UNRAR.+freeware");
         for (QTextStream s(f); !s.atEnd();) {
             if (regexp.match(s.readLine()).hasMatch()) {

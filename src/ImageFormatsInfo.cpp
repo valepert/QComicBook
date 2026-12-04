@@ -15,7 +15,7 @@
 
 using namespace QComicBook;
 
-ImageFormatsInfo *ImageFormatsInfo::sm_info(NULL);
+ImageFormatsInfo *ImageFormatsInfo::sm_info(nullptr);
 
 ImageFormatsInfo &ImageFormatsInfo::instance()
 {

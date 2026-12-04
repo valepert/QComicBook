@@ -28,7 +28,7 @@ FrameView::FrameView(QWidget *parent, int physicalPages, const ViewProperties &p
       m_currentPage(0) //??
       ,
       m_currentFrame(0),
-      m_frame(0)
+      m_frame(nullptr)
 {
     /*  QWidget *w = new QWidget(this);
     w->setSizePolicy(QSizePolicy(QSizePolicy::MinimumExpanding, QSizePolicy::MinimumExpanding));

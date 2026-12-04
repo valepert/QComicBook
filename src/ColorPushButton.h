@@ -19,8 +19,8 @@
 class ColorPushButton : public QPushButton
 {
 public:
-    ColorPushButton(QWidget *parent = 0);
-    ColorPushButton(const QString &text, QWidget *parent = 0);
+    ColorPushButton(QWidget *parent = nullptr);
+    ColorPushButton(const QString &text, QWidget *parent = nullptr);
 
     QColor getColor() const;
 

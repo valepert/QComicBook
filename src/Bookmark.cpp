@@ -18,7 +18,7 @@ using namespace QComicBook;
 
 Bookmark::Bookmark() { }
 
-Bookmark::Bookmark(const QString &cbname, int cbpage) : name(cbname), page(cbpage), id(NULL) { }
+Bookmark::Bookmark(const QString &cbname, int cbpage) : name(cbname), page(cbpage), id(nullptr) { }
 
 Bookmark::~Bookmark() { }
 

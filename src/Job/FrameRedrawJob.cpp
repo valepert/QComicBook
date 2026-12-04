@@ -17,7 +17,7 @@
 
 using namespace QComicBook;
 
-FrameRedrawJob::FrameRedrawJob() : ImageTransformJob(), m_img(0), m_result(0) { }
+FrameRedrawJob::FrameRedrawJob() : ImageTransformJob(), m_img(nullptr), m_result(nullptr) { }
 
 FrameRedrawJob::~FrameRedrawJob()
 {

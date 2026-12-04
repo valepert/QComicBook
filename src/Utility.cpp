@@ -40,7 +40,7 @@ QString Utility::which(const QString &command)
 
 void Utility::touch(const QString &fname)
 {
-    utime(fname.toLocal8Bit(), NULL);
+    utime(fname.toLocal8Bit(), nullptr);
 }
 
 QString Utility::shortenPath(const QString &path, const QString &filler, int maxlen)

@@ -20,7 +20,7 @@
 namespace QComicBook {
 
 DebugController::DebugController(QObject * /*parent*/)
-    : m_debugContinuousView(NULL), m_debugMemory(NULL)
+    : m_debugContinuousView(nullptr), m_debugMemory(nullptr)
 {
     m_timer = new QTimer(this);
     connect(m_timer, SIGNAL(timeout()), this, SLOT(timerTimeout()));
@@ -62,9 +62,9 @@ void DebugController::showDebugMemory()
 void DebugController::debugWindowDestroyed(QObject *object)
 {
     if (object == m_debugMemory) {
-        m_debugMemory = 0;
+        m_debugMemory = nullptr;
     } else if (object == m_debugContinuousView) {
-        m_debugContinuousView = 0;
+        m_debugContinuousView = nullptr;
     } else {
         qCritical() << "Debug window destroyed, but not handled";
     }

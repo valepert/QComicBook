@@ -18,7 +18,7 @@
 using namespace QComicBook;
 
 StatusBar::StatusBar(QWidget *parent, bool elms)
-    : QStatusBar(parent), page(NULL), imginfo(NULL), name(NULL), pbar(NULL)
+    : QStatusBar(parent), page(nullptr), imginfo(nullptr), name(nullptr), pbar(nullptr)
 {
     if (elms) {
         createInfoElements();
@@ -54,17 +54,17 @@ void StatusBar::removeInfoElements()
     if (page) {
         removeWidget(page);
         delete page;
-        page = NULL;
+        page = nullptr;
     }
     if (imginfo) {
         removeWidget(imginfo);
         delete imginfo;
-        imginfo = NULL;
+        imginfo = nullptr;
     }
     if (name) {
         removeWidget(name);
         delete name;
-        name = NULL;
+        name = nullptr;
     }
 }
 
@@ -84,7 +84,7 @@ void StatusBar::removeProgressBar()
     if (pbar) {
         removeWidget(pbar);
         delete pbar;
-        pbar = NULL;
+        pbar = nullptr;
     }
 }
 
@@ -99,7 +99,7 @@ void StatusBar::setShown(bool v)
 void StatusBar::clear()
 {
     setPage(0, 0);
-    setImageInfo(NULL, NULL);
+    setImageInfo(nullptr, nullptr);
     setName(QString());
 }
 

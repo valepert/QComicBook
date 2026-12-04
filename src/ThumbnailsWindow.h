@@ -42,7 +42,7 @@ public slots:
     void setThumbnail(const Thumbnail &t);
 
 public:
-    ThumbnailsWindow(QWidget *parent = 0);
+    ThumbnailsWindow(QWidget *parent = nullptr);
     ~ThumbnailsWindow() override;
     ThumbnailsView *view() const;
 };

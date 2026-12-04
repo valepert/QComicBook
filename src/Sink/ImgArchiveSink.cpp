@@ -232,7 +232,7 @@ QString ImgArchiveSink::makeTempDir(const QString &parent)
     //
     // make sure srand is called only once
     if (!initsrand) {
-        srand(time(NULL));
+        srand(time(nullptr));
         initsrand = true;
     }
 

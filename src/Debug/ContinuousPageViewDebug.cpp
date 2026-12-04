@@ -17,7 +17,7 @@
 
 namespace QComicBook {
 
-ContinuousPageViewDebug::ContinuousPageViewDebug(QWidget *parent) : QWidget(parent), m_view(NULL)
+ContinuousPageViewDebug::ContinuousPageViewDebug(QWidget *parent) : QWidget(parent), m_view(nullptr)
 {
     setupUi(this);
     setAttribute(Qt::WA_DeleteOnClose);
@@ -36,7 +36,7 @@ ContinuousPageViewDebug::~ContinuousPageViewDebug() { }
 
 void ContinuousPageViewDebug::refreshClicked()
 {
-    if (m_view == NULL) {
+    if (m_view == nullptr) {
         return;
     }
 

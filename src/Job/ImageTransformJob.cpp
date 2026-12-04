@@ -18,7 +18,7 @@
 
 using namespace QComicBook;
 
-ImageTransformJob::ImageTransformJob() : m_ratio(1.0), m_matrix(0) { }
+ImageTransformJob::ImageTransformJob() : m_ratio(1.0), m_matrix(nullptr) { }
 
 ImageTransformJob::~ImageTransformJob()
 {

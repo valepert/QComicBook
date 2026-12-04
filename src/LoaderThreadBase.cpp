@@ -17,7 +17,7 @@
 
 using namespace QComicBook;
 LoaderThreadBase::LoaderThreadBase()
-    : QThread(), prio(QThread::LowPriority), sink(NULL), stopped(false)
+    : QThread(), prio(QThread::LowPriority), sink(nullptr), stopped(false)
 {
 }
 

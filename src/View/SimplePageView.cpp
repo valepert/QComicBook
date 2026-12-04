@@ -31,7 +31,7 @@ SimplePageView::SimplePageView(QWidget *parent, int physicalPages, const ViewPro
     : PageViewBase(parent, physicalPages, props),
       wheelupcnt(0),
       wheeldowncnt(0),
-      imgLabel(NULL),
+      imgLabel(nullptr),
       m_currentPage(0) //??
 {
     _DEBUG;
@@ -52,7 +52,7 @@ void SimplePageView::recreateComicPageImage()
     _DEBUG;
 
     delete imgLabel;
-    imgLabel = NULL;
+    imgLabel = nullptr;
 
     // size of default empty page widget (until first image is loaded)
     int w = viewport()->width() - 10;

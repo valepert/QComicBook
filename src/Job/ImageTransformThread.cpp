@@ -17,7 +17,7 @@
 
 using namespace QComicBook;
 
-ImageTransformThread *ImageTransformThread::sm_thread = 0;
+ImageTransformThread *ImageTransformThread::sm_thread = nullptr;
 
 ImageTransformThread::ImageTransformThread() : QThread()
 {

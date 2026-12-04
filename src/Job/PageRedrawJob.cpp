@@ -20,9 +20,9 @@
 
 using namespace QComicBook;
 
-PageRedrawJob::PageRedrawJob() : ImageTransformJob(), m_result(0)
+PageRedrawJob::PageRedrawJob() : ImageTransformJob(), m_result(nullptr)
 {
-    m_image[0] = m_image[1] = 0;
+    m_image[0] = m_image[1] = nullptr;
 }
 
 PageRedrawJob::~PageRedrawJob()
