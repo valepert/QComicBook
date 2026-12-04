@@ -68,7 +68,8 @@ TARGET_LINK_LIBRARIES(qcomicbook ${POPPLER_LINK_LIBRARIES})
 
 # the build has no warnings with these; keep it that way
 IF(CMAKE_CXX_COMPILER_ID MATCHES "GNU|Clang")
-	TARGET_COMPILE_OPTIONS(qcomicbook PRIVATE -Wall -Wextra -Wpedantic -Wsuggest-override)
+	TARGET_COMPILE_OPTIONS(qcomicbook PRIVATE -Wall -Wextra -Wpedantic -Wsuggest-override
+		-Wzero-as-null-pointer-constant)
 ENDIF()
 IF(CMAKE_CXX_COMPILER_ID MATCHES "Clang")
 	TARGET_COMPILE_OPTIONS(qcomicbook PRIVATE -Wsuggest-destructor-override)
