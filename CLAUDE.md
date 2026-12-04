@@ -31,9 +31,10 @@ The binary is `build/src/qcomicbook` on Linux and
   cmake after adding or removing a file.
 - `-DCMAKE_BUILD_TYPE=Debug` defines `DEBUG`, which adds the Debug menu and
   debug output. Other build types define `QT_NO_DEBUG_OUTPUT`.
-- The build has no compiler warnings with `-Wall -Wextra -Wpedantic` and
-  `-Wsuggest-override`, set for GCC and Clang in `src/CMakeLists.txt`; keep it
-  that way. Overriding functions and destructors say `override`, not `virtual`.
+- The build has no compiler warnings with `-Wall -Wextra -Wpedantic`,
+  `-Wsuggest-override` and `-Wzero-as-null-pointer-constant`, set for GCC and
+  Clang in `src/CMakeLists.txt`; keep it that way. Overriding functions and
+  destructors say `override`, not `virtual`; null pointers are `nullptr`.
 
 ## Code layout
 
