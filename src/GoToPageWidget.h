@@ -29,7 +29,7 @@ protected slots:
 
 public:
     GoToPageWidget(QWidget *parent, int value, int max);
-    virtual ~GoToPageWidget();
+    ~GoToPageWidget() override;
 };
 } // namespace QComicBook
 

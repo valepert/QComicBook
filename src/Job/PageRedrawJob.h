@@ -24,14 +24,14 @@ class PageRedrawJob : public ImageTransformJob
 {
 public:
     PageRedrawJob();
-    ~PageRedrawJob();
+    ~PageRedrawJob() override;
 
     void setImage(const Page &p1);
     void setImage(const Page &p1, const Page &p2);
     void setSourceSize(const QSize &size);
 
-    void execute();
-    QImage getResult() const;
+    void execute() override;
+    QImage getResult() const override;
 
 protected:
     void drawPageNumber(int page, QPainter &p, int x, int y);

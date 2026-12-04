@@ -20,10 +20,10 @@ class RarArchiverStrategy : public ArchiverStrategy
 {
 public:
     RarArchiverStrategy();
-    virtual ~RarArchiverStrategy();
+    ~RarArchiverStrategy() override;
 
-    virtual void configure();
-    virtual QList<ArchiverHint> getHints() const;
+    void configure() override;
+    QList<ArchiverHint> getHints() const override;
 
 private:
     static bool isNonfreeUnrar();

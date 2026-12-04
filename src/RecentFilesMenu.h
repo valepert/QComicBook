@@ -24,7 +24,7 @@ class RecentFilesMenu : public QMenu
     Q_OBJECT
 public:
     RecentFilesMenu(const QString &title, QWidget *parent, int size = 0);
-    ~RecentFilesMenu();
+    ~RecentFilesMenu() override;
 
 public slots:
     void set(const QStringList &files);

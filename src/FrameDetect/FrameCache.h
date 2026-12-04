@@ -34,7 +34,7 @@ public slots:
 private:
     FrameCache();
     FrameCache(const FrameCache &);
-    ~FrameCache();
+    ~FrameCache() override;
 
     QMap<int, ComicFrameList> m_frames;
 };

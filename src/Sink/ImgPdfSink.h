@@ -23,21 +23,21 @@ class ImgPdfSink : public ImgSink
 {
 public:
     ImgPdfSink(int cacheSize = 0);
-    ~ImgPdfSink();
+    ~ImgPdfSink() override;
 
-    int open(const QString &path);
-    void close();
-    QImage image(unsigned int num, int &result);
-    int numOfImages() const;
+    int open(const QString &path) override;
+    void close() override;
+    QImage image(unsigned int num, int &result) override;
+    int numOfImages() const override;
     QString getName(int /*maxlen*/ = 50) { return ""; }
     QString getFullName() const { return ""; }
-    QString getFullFileName(int /*page*/) const { return ""; }
-    QStringList getDescription() const { return QStringList(); }
-    bool timestampDiffers(int /*page*/) const { return false; }
-    bool hasModifiedFiles() const { return false; }
-    bool supportsNext() const { return false; }
-    QString getNext() const { return ""; }
-    QString getPrevious() const { return ""; }
+    QString getFullFileName(int /*page*/) const override { return ""; }
+    QStringList getDescription() const override { return QStringList(); }
+    bool timestampDiffers(int /*page*/) const override { return false; }
+    bool hasModifiedFiles() const override { return false; }
+    bool supportsNext() const override { return false; }
+    QString getNext() const override { return ""; }
+    QString getPrevious() const override { return ""; }
 
 private:
     Poppler::Document *pdfdoc;

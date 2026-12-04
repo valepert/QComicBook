@@ -145,7 +145,7 @@ private:
     ComicBookSettings();
     ComicBookSettings(const ComicBookSettings &);
     ComicBookSettings operator=(const ComicBookSettings &);
-    virtual ~ComicBookSettings();
+    ~ComicBookSettings() override;
 };
 } // namespace QComicBook
 

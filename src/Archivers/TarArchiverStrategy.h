@@ -20,9 +20,9 @@ class TarArchiverStrategy : public ArchiverStrategy
 {
 public:
     TarArchiverStrategy();
-    virtual ~TarArchiverStrategy();
+    ~TarArchiverStrategy() override;
 
-    virtual void configure();
+    void configure() override;
 };
 } // namespace QComicBook
 

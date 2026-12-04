@@ -49,7 +49,7 @@ public slots:
 
 public:
     BookmarkManager(QWidget *parent, QSharedPointer<Bookmarks> b);
-    virtual ~BookmarkManager();
+    ~BookmarkManager() override;
 };
 } // namespace QComicBook
 

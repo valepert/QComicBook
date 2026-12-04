@@ -41,11 +41,11 @@ signals:
 protected slots:
     void onDoubleClick(QListWidgetItem *item);
     void goToPageAction();
-    virtual void contextMenuEvent(QContextMenuEvent *e);
+    void contextMenuEvent(QContextMenuEvent *e) override;
 
 public:
     ThumbnailsView(QWidget *parent);
-    virtual ~ThumbnailsView();
+    ~ThumbnailsView() override;
     virtual bool isLoaded(int n) const;
 
 public slots:

@@ -32,14 +32,14 @@ signals:
     void displaySettingsChanged();
 
 protected slots:
-    virtual void accept();
+    void accept() override;
     void showBackgroundDialog();
     void showFontDialog();
     void showTempDirDialog();
 
 public:
     ComicBookCfgDialog(QWidget *parent, ComicBookSettings *cfg);
-    virtual ~ComicBookCfgDialog();
+    ~ComicBookCfgDialog() override;
 };
 } // namespace QComicBook
 

@@ -21,12 +21,12 @@ class FrameRedrawJob : public ImageTransformJob
 {
 public:
     FrameRedrawJob();
-    ~FrameRedrawJob();
+    ~FrameRedrawJob() override;
 
     void setImage(const QImage &img, const QRect &frame);
 
-    void execute();
-    QImage getResult() const;
+    void execute() override;
+    QImage getResult() const override;
 
 private:
     QImage *m_img;

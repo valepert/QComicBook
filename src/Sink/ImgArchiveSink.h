@@ -48,7 +48,7 @@ protected:
     void init();
     virtual void doCleanup();
 
-    virtual bool fileHandler(const QFileInfo &finfo);
+    bool fileHandler(const QFileInfo &finfo) override;
 
 protected slots:
     void extractExited(int code, QProcess::ExitStatus exitStatus);
@@ -60,14 +60,14 @@ public:
     ImgArchiveSink();
     ImgArchiveSink(const QString &path);
     ImgArchiveSink(const ImgDirSink &sink);
-    virtual ~ImgArchiveSink();
+    ~ImgArchiveSink() override;
 
-    virtual int open(const QString &path);
-    virtual void close();
+    int open(const QString &path) override;
+    void close() override;
 
-    virtual bool supportsNext() const;
-    virtual QString getNext() const;
-    virtual QString getPrevious() const;
+    bool supportsNext() const override;
+    QString getNext() const override;
+    QString getPrevious() const override;
 
     static QString makeTempDir(const QString &parent = QDir::tempPath());
 };

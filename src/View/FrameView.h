@@ -29,28 +29,28 @@ class FrameView : public PageViewBase
 
 public:
     FrameView(QWidget *parent, int physicalPages, const ViewProperties &props);
-    virtual ~FrameView();
+    ~FrameView() override;
 
-    virtual void resizeEvent(QResizeEvent *e);
+    void resizeEvent(QResizeEvent *e) override;
 
 public Q_SLOTS:
-    virtual void setImage(const Page &img1);
-    virtual void setImage(const Page &img1, const Page &img2);
+    void setImage(const Page &img1) override;
+    void setImage(const Page &img1, const Page &img2) override;
     virtual void setFrames(const ComicFrameList &frames);
-    virtual void nextFrame();
-    virtual void prevFrame();
-    virtual void clear();
-    virtual void gotoPage(int n);
-    virtual void scrollToTop();
-    virtual void scrollToBottom();
-    virtual void propsChanged();
-    virtual int visiblePages() const;
-    virtual int viewWidth() const;
-    virtual int currentPage() const;
+    void nextFrame() override;
+    void prevFrame() override;
+    void clear() override;
+    void gotoPage(int n) override;
+    void scrollToTop() override;
+    void scrollToBottom() override;
+    void propsChanged() override;
+    int visiblePages() const override;
+    int viewWidth() const override;
+    int currentPage() const override;
     void gotoFrame(int n);
 
 protected Q_SLOTS:
-    void jobCompleted(const ImageJobResult &result);
+    void jobCompleted(const ImageJobResult &result) override;
 
 protected:
     int m_currentPage;

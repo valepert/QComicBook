@@ -20,9 +20,9 @@ class TargzArchiverStrategy : public ArchiverStrategy
 {
 public:
     TargzArchiverStrategy();
-    virtual ~TargzArchiverStrategy();
+    ~TargzArchiverStrategy() override;
 
-    virtual void configure();
+    void configure() override;
 };
 } // namespace QComicBook
 

@@ -20,9 +20,9 @@ class AceArchiverStrategy : public ArchiverStrategy
 {
 public:
     AceArchiverStrategy();
-    virtual ~AceArchiverStrategy();
+    ~AceArchiverStrategy() override;
 
-    virtual void configure();
+    void configure() override;
 };
 } // namespace QComicBook
 

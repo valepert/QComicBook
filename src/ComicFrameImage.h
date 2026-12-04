@@ -27,13 +27,13 @@ class ComicFrameImage : public ComicImage
 {
 public:
     ComicFrameImage(FrameView *parent, int w, int h);
-    virtual ~ComicFrameImage();
+    ~ComicFrameImage() override;
 
     void setFrame(const Page &p, const ComicFrame &f);
     void clear();
-    ImageTransformJob *createRedrawJob();
-    bool jobCompleted(const ImageJobResult &result);
-    void propsChanged();
+    ImageTransformJob *createRedrawJob() override;
+    bool jobCompleted(const ImageJobResult &result) override;
+    void propsChanged() override;
 
 private:
     QImage *m_image;

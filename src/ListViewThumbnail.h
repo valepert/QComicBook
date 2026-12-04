@@ -25,7 +25,7 @@ class ListViewThumbnail : public QListWidgetItem, public ThumbnailItem
 {
 public:
     ListViewThumbnail(QListWidget *parent, QListWidgetItem *after, int page);
-    virtual ~ListViewThumbnail();
+    ~ListViewThumbnail() override;
 };
 } // namespace QComicBook
 

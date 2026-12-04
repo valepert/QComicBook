@@ -28,9 +28,9 @@ class ContinuousPageView : public PageViewBase
     Q_OBJECT
 
 protected:
-    virtual void resizeEvent(QResizeEvent *e);
-    virtual void wheelEvent(QWheelEvent *e);
-    virtual void scrollContentsBy(int dx, int dy);
+    void resizeEvent(QResizeEvent *e) override;
+    void wheelEvent(QWheelEvent *e) override;
+    void scrollContentsBy(int dx, int dy) override;
 
     void recreateComicPageImages();
     ComicPageImage *findComicPageImage(int pageNum) const;
@@ -40,8 +40,8 @@ protected:
     ComicPageImage *currentComicPageImage() const;
 
 protected slots:
-    void propsChanged();
-    void jobCompleted(const ImageJobResult &result);
+    void propsChanged() override;
+    void jobCompleted(const ImageJobResult &result) override;
 
     void scrollbarRangeChanged(int min, int max);
     static bool isInView(int y1, int y2, int vy1, int vy2)
@@ -50,21 +50,21 @@ protected slots:
     }
 
 public slots:
-    virtual void setImage(const Page &img1);
-    virtual void setImage(const Page &img1, const Page &img2);
-    virtual void clear();
-    virtual void gotoPage(int n);
-    virtual void scrollToTop();
-    virtual void scrollToBottom();
+    void setImage(const Page &img1) override;
+    void setImage(const Page &img1, const Page &img2) override;
+    void clear() override;
+    void gotoPage(int n) override;
+    void scrollToTop() override;
+    void scrollToBottom() override;
 
 public:
     ContinuousPageView(QWidget *parent, int physicalPages, const ViewProperties &props);
-    virtual ~ContinuousPageView();
+    ~ContinuousPageView() override;
 
-    virtual int visiblePages() const;
-    virtual int viewWidth() const;
-    virtual void setNumOfPages(int n);
-    virtual int currentPage() const;
+    int visiblePages() const override;
+    int viewWidth() const override;
+    void setNumOfPages(int n) override;
+    int currentPage() const override;
 
 private:
     QVector<ComicPageImage *> imgLabel;

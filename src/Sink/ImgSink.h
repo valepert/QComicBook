@@ -50,7 +50,7 @@ signals:
 public:
     ImgSink(int cacheSize = 0);
 
-    virtual ~ImgSink();
+    ~ImgSink() override;
 
     virtual void setCacheSize(int cacheSize, bool autoAdjust);
 

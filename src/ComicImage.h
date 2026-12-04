@@ -31,7 +31,7 @@ class ComicImage : public QGraphicsItem, public JobSource, public Counted<ComicI
 {
 public:
     ComicImage(PageViewBase *parent);
-    virtual ~ComicImage();
+    ~ComicImage() override;
 
     virtual void dispose();
     virtual bool isDisposed() const;
@@ -41,7 +41,7 @@ public:
     QSize getSourceSize() const;
     QSize getScaledSize() const;
     const QPixmap *pixmap() const;
-    QRectF boundingRect() const;
+    QRectF boundingRect() const override;
 
     void requestRedraw();
     PageViewBase *view() const;
@@ -52,7 +52,8 @@ public:
     virtual void propsChanged() = 0;
 
 protected:
-    void paint(QPainter *painter, const QStyleOptionGraphicsItem *opt, QWidget *widget = 0);
+    void paint(QPainter *painter, const QStyleOptionGraphicsItem *opt,
+               QWidget *widget = 0) override;
     void redraw(const QImage &img);
     virtual void requestRedraw(const QSize &requestedSize, const QTransform &rotationMatrix);
 
