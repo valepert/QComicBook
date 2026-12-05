@@ -32,6 +32,9 @@ public:
     ~FrameView() override;
 
     void resizeEvent(QResizeEvent *e) override;
+    int visiblePages() const override;
+    int viewWidth() const override;
+    int currentPage() const override;
 
 public Q_SLOTS:
     void setImage(const Page &img1) override;
@@ -44,9 +47,6 @@ public Q_SLOTS:
     void scrollToTop() override;
     void scrollToBottom() override;
     void propsChanged() override;
-    int visiblePages() const override;
-    int viewWidth() const override;
-    int currentPage() const override;
     void gotoFrame(int n);
 
 protected Q_SLOTS:

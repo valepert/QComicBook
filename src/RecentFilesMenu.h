@@ -25,10 +25,10 @@ class RecentFilesMenu : public QMenu
 public:
     RecentFilesMenu(const QString &title, QWidget *parent, int size = 0);
     ~RecentFilesMenu() override;
+    QStringList get() const;
 
 public slots:
     void set(const QStringList &files);
-    QStringList get() const;
     void add(const QString &fname);
     void remove(const QString &fname);
     void removeAll();
