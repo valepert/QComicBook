@@ -26,7 +26,7 @@ ComicBookCfgDialog::ComicBookCfgDialog(QWidget *parent, ComicBookSettings *cfg)
 
     //
     // setup buttons
-    connect(buttons, SIGNAL(accepted()), this, SLOT(accept()));
+    connect(buttons, &QDialogButtonBox::accepted, this, &ComicBookCfgDialog::accept);
     connect(buttons, &QDialogButtonBox::rejected, this, &QDialog::reject);
 
     font = cfg->infoFont();
