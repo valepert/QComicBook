@@ -39,7 +39,7 @@ ThumbnailsView::ThumbnailsView(QWidget *parent)
     //
     // context menu
     menu = new QMenu(this);
-    menu->addAction(tr("Go to"), this, SLOT(goToPageAction()));
+    menu->addAction(tr("Go to"), this, &ThumbnailsView::goToPageAction);
 
     //
     // create "empty page" image
@@ -50,8 +50,7 @@ ThumbnailsView::ThumbnailsView(QWidget *parent)
     paint.setPen(pen);
     paint.drawRect(0, 0, Thumbnail::maxWidth(), Thumbnail::maxHeight());
 
-    connect(this, SIGNAL(itemClicked(QListWidgetItem *)), this,
-            SLOT(onDoubleClick(QListWidgetItem *)));
+    connect(this, &QListWidget::itemClicked, this, &ThumbnailsView::onDoubleClick);
 }
 
 ThumbnailsView::~ThumbnailsView()

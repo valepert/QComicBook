@@ -36,7 +36,7 @@ PageViewBase::PageViewBase(QWidget *parent, int physicalPages, const ViewPropert
 {
     setFrameShape(QFrame::NoFrame);
     context_menu = new QMenu(this);
-    connect(&this->props, SIGNAL(changed()), this, SLOT(propsChanged()));
+    connect(&this->props, &ViewProperties::changed, this, &PageViewBase::propsChanged);
     recalculateScrollSpeeds();
 
     //  setViewport(new QGLWidget);
@@ -45,8 +45,8 @@ PageViewBase::PageViewBase(QWidget *parent, int physicalPages, const ViewPropert
     setScene(scene);
 
     //    setAlignment(Qt::AlignHCenter);
-    connect(ImageTransformThread::get(), SIGNAL(jobCompleted(const ImageJobResult &)), this,
-            SLOT(jobCompleted(const ImageJobResult &)));
+    connect(ImageTransformThread::get(), &ImageTransformThread::jobCompleted, this,
+            &PageViewBase::jobCompleted);
 }
 
 PageViewBase::~PageViewBase()

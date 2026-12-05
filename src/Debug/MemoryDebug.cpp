@@ -20,8 +20,8 @@ MemoryDebug::MemoryDebug(QWidget *parent) : QWidget(parent)
     setupUi(this);
     setAttribute(Qt::WA_DeleteOnClose);
 
-    connect(refreshButton, SIGNAL(clicked()), this, SLOT(refreshClicked()));
-    connect(closeButton, SIGNAL(clicked()), this, SLOT(close()));
+    connect(refreshButton, &QAbstractButton::clicked, this, &MemoryDebug::refreshClicked);
+    connect(closeButton, &QAbstractButton::clicked, this, &QWidget::close);
 }
 
 MemoryDebug::~MemoryDebug() { }

@@ -23,7 +23,7 @@ DebugController::DebugController(QObject * /*parent*/)
     : m_debugContinuousView(nullptr), m_debugMemory(nullptr)
 {
     m_timer = new QTimer(this);
-    connect(m_timer, SIGNAL(timeout()), this, SLOT(timerTimeout()));
+    connect(m_timer, &QTimer::timeout, this, &DebugController::timerTimeout);
 }
 
 DebugController::~DebugController()
@@ -44,8 +44,8 @@ void DebugController::showDebugContinuousView()
 {
     QComicBookDebug(
             delete m_debugContinuousView; m_debugContinuousView = new ContinuousPageViewDebug();
-            connect(m_debugContinuousView, SIGNAL(destroyed(QObject *)), this,
-                    SLOT(debugWindowDestroyed(QObject *)));
+            connect(m_debugContinuousView, &QObject::destroyed, this,
+                    &DebugController::debugWindowDestroyed);
             if (m_view) {
                 m_debugContinuousView->setView(dynamic_cast<ContinuousPageView *>(m_view.data()));
             } m_debugContinuousView->show(););
@@ -54,8 +54,8 @@ void DebugController::showDebugContinuousView()
 void DebugController::showDebugMemory()
 {
     QComicBookDebug(delete m_debugMemory; m_debugMemory = new MemoryDebug();
-                    connect(m_debugMemory, SIGNAL(destroyed(QObject *)), this,
-                            SLOT(debugWindowDestroyed(QObject *)));
+                    connect(m_debugMemory, &QObject::destroyed, this,
+                            &DebugController::debugWindowDestroyed);
                     m_debugMemory->show(););
 }
 

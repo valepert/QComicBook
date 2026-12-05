@@ -24,7 +24,7 @@ ThumbnailsWindow::ThumbnailsWindow(QWidget *parent) : QDockWidget(parent)
 
     tview = new ThumbnailsView(this);
     setWidget(tview);
-    connect(tview, SIGNAL(requestedPage(int, bool)), this, SIGNAL(requestedPage(int, bool)));
+    connect(tview, &ThumbnailsView::requestedPage, this, &ThumbnailsWindow::requestedPage);
     //connect(this, SIGNAL(orientationChanged(Orientation)), this, SLOT(onOrientationChanged(Orientation)));
 }
 

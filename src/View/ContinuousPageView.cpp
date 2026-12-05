@@ -41,8 +41,8 @@ ContinuousPageView::ContinuousPageView(QWidget *parent, int physicalPages,
     setSizePolicy(QSizePolicy::Ignored, QSizePolicy::Ignored);
 
     // track scrollbar range changes to restore its relative position
-    connect(verticalScrollBar(), SIGNAL(rangeChanged(int, int)), this,
-            SLOT(scrollbarRangeChanged(int, int)));
+    connect(verticalScrollBar(), &QAbstractSlider::rangeChanged, this,
+            &ContinuousPageView::scrollbarRangeChanged);
 }
 
 ContinuousPageView::~ContinuousPageView()

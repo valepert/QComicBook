@@ -90,12 +90,10 @@ void ImgArchiveSink::init()
 {
     pinf = new QProcess(this);
     pext = new QProcess(this);
-    connect(pinf, SIGNAL(readyReadStandardOutput()), this, SLOT(infoStdoutReady()));
-    connect(pinf, SIGNAL(finished(int, QProcess::ExitStatus)), this,
-            SLOT(infoExited(int, QProcess::ExitStatus)));
-    connect(pext, SIGNAL(readyReadStandardOutput()), this, SLOT(extractStdoutReady()));
-    connect(pext, SIGNAL(finished(int, QProcess::ExitStatus)), this,
-            SLOT(extractExited(int, QProcess::ExitStatus)));
+    connect(pinf, &QProcess::readyReadStandardOutput, this, &ImgArchiveSink::infoStdoutReady);
+    connect(pinf, &QProcess::finished, this, &ImgArchiveSink::infoExited);
+    connect(pext, &QProcess::readyReadStandardOutput, this, &ImgArchiveSink::extractStdoutReady);
+    connect(pext, &QProcess::finished, this, &ImgArchiveSink::extractExited);
 }
 
 void ImgArchiveSink::doCleanup()

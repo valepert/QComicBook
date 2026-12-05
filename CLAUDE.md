@@ -88,6 +88,13 @@ After changing `data/qcomicbook.desktop`, check it with `desktop-file-validate`
 - Documentation (README.md, the man page, ChangeLog) is updated with small
   edits in its existing style. A rename or format change goes in its own commit.
 - New user-visible strings use `tr()`.
+- Signals and slots are connected with member function pointers
+  (`connect(button, &QAbstractButton::clicked, this, &Foo::bar)`), not
+  `SIGNAL()`/`SLOT()`, so the compiler checks them. clazy's `old-style-connect`
+  check finds old ones (`brew install clazy`); it only sees them in a Debug
+  build, so configure one with `-DCMAKE_EXPORT_COMPILE_COMMANDS=ON` and run
+  `clazy-standalone -p <build> -checks=old-style-connect
+  --extra-arg=-resource-dir="$(brew --prefix llvm)/lib/clang/<version>" <files>`.
 - Code in `src/` follows Qt's style in `.clang-format`: run `clang-format -i`
   on the `.cpp` and `.h` files you change (`brew install clang-format` on
   macOS). A commit that only reformats goes in `.git-blame-ignore-revs`, and a

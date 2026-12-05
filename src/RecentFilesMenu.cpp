@@ -23,7 +23,7 @@ RecentFilesMenu::RecentFilesMenu(const QString &title, QWidget *parent, int size
     separator = addSeparator();
     clearRecent = addAction(tr("Cleanup list"));
 
-    connect(this, SIGNAL(triggered(QAction *)), this, SLOT(recentSelected(QAction *)));
+    connect(this, &QMenu::triggered, this, &RecentFilesMenu::recentSelected);
 }
 
 RecentFilesMenu::~RecentFilesMenu() { }

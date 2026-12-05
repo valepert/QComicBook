@@ -26,18 +26,18 @@ ComicBookCfgDialog::ComicBookCfgDialog(QWidget *parent, ComicBookSettings *cfg)
 
     //
     // setup buttons
-    connect(buttons, SIGNAL(accepted()), this, SLOT(accept()));
-    connect(buttons, SIGNAL(rejected()), this, SLOT(reject()));
+    connect(buttons, &QDialogButtonBox::accepted, this, &ComicBookCfgDialog::accept);
+    connect(buttons, &QDialogButtonBox::rejected, this, &QDialog::reject);
 
     font = cfg->infoFont();
-    connect(pb_font, SIGNAL(clicked()), this, SLOT(showFontDialog()));
+    connect(pb_font, &QAbstractButton::clicked, this, &ComicBookCfgDialog::showFontDialog);
     updateFontPreview();
 
     //
     // background color
     pb_color->setColor(cfg->background());
 
-    connect(pb_color, SIGNAL(clicked()), this, SLOT(showBackgroundDialog()));
+    connect(pb_color, &QAbstractButton::clicked, this, &ComicBookCfgDialog::showBackgroundDialog);
 
     cb_hidetoolbar->setChecked(cfg->fullScreenHideToolbar());
     cb_hidemenu->setChecked(cfg->fullScreenHideMenu());
@@ -56,7 +56,7 @@ ComicBookCfgDialog::ComicBookCfgDialog(QWidget *parent, ComicBookSettings *cfg)
     cb_splash->setChecked(cfg->showSplash());
     cb_confirmexit->setChecked(cfg->confirmExit());
     le_tempdir->setText(cfg->tmpDir());
-    connect(b_browsetemp, SIGNAL(clicked()), this, SLOT(showTempDirDialog()));
+    connect(b_browsetemp, &QAbstractButton::clicked, this, &ComicBookCfgDialog::showTempDirDialog);
 }
 
 ComicBookCfgDialog::~ComicBookCfgDialog() { }
