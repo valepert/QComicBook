@@ -26,7 +26,7 @@ bool PageLoaderThread::process(const LoadRequest &req)
     if (req.twoPages) {
         const Page page1(sink->getImage(req.pageNumber, result));
         const Page page2(sink->getImage(req.pageNumber + 1, result));
-        emit pageLoaded(page1, page2); //TODO errors
+        emit twoPagesLoaded(page1, page2); //TODO errors
     } else {
         const Page page(sink->getImage(req.pageNumber, result));
         emit pageLoaded(page);

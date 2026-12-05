@@ -24,11 +24,11 @@ class FrameCache : public QObject
 
 public:
     static FrameCache &instance();
+    bool has(int page) const;
+    ComicFrameList get(int page) const;
 
 public slots:
     void insert(const ComicFrameList &frames);
-    bool has(int page) const;
-    ComicFrameList get(int page) const;
     void clear();
 
 private:

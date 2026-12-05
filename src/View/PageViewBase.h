@@ -43,7 +43,7 @@ signals:
     void cancelPageRequest(int);
     void cancelTwoPagesRequest(int);
     void pageReady(const Page &);
-    void pageReady(const Page &, const Page &);
+    void twoPagesReady(const Page &, const Page &);
 
 public slots:
     void showLens(bool f, double ratio);

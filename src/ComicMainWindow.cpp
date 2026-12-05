@@ -422,7 +422,7 @@ void ComicMainWindow::setupComicImageView()
         actionMangaMode->setDisabled(false);
         //
         // connect frame processing thread
-        connect(pageLoader, qOverload<const Page &>(&PageLoaderThread::pageLoaded), frameDetect,
+        connect(pageLoader, &PageLoaderThread::pageLoaded, frameDetect,
                 &FrameDetectThread::process);
         connect(frameDetect, &FrameDetectThread::framesReady, frameView, &FrameView::setFrames);
     } break;
@@ -465,13 +465,13 @@ void ComicMainWindow::setupComicImageView()
 
     connect(view.data(), &PageViewBase::currentPageChanged, this,
             &ComicMainWindow::currentPageChanged);
-    connect(pageLoader, qOverload<const Page &>(&PageLoaderThread::pageLoaded), view.data(),
+    connect(pageLoader, &PageLoaderThread::pageLoaded, view.data(),
             qOverload<const Page &>(&PageViewBase::setImage));
-    connect(pageLoader, qOverload<const Page &, const Page &>(&PageLoaderThread::pageLoaded),
-            view.data(), qOverload<const Page &, const Page &>(&PageViewBase::setImage));
-    connect(view.data(), qOverload<const Page &>(&PageViewBase::pageReady), this,
+    connect(pageLoader, &PageLoaderThread::twoPagesLoaded, view.data(),
+            qOverload<const Page &, const Page &>(&PageViewBase::setImage));
+    connect(view.data(), &PageViewBase::pageReady, this,
             qOverload<const Page &>(&ComicMainWindow::pageLoaded));
-    connect(view.data(), qOverload<const Page &, const Page &>(&PageViewBase::pageReady), this,
+    connect(view.data(), &PageViewBase::twoPagesReady, this,
             qOverload<const Page &, const Page &>(&ComicMainWindow::pageLoaded));
     connect(view.data(), &PageViewBase::requestPage, pageLoader,
             qOverload<int>(&LoaderThreadBase::request));

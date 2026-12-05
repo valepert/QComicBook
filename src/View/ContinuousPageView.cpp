@@ -188,8 +188,11 @@ void ContinuousPageView::disposeOrRequestPages()
                 }
             } else {
                 _DEBUG << "already loaded" << w->pageNumber();
-                emit w->hasTwoPages() ? pageReady(w->getPage(0), w->getPage(1))
-                                      : pageReady(w->getPage(0));
+                if (w->hasTwoPages()) {
+                    emit twoPagesReady(w->getPage(0), w->getPage(1));
+                } else {
+                    emit pageReady(w->getPage(0));
+                }
             }
             if (m_firstVisible < 0) {
                 m_firstVisible = i;
@@ -345,7 +348,7 @@ void ContinuousPageView::setImage(const Page &img1, const Page &img2)
         m_firstVisibleOffset = 0;
         m_requestedPage = -1;
     }
-    emit pageReady(img1, img2);
+    emit twoPagesReady(img1, img2);
 }
 
 void ContinuousPageView::resizeEvent(QResizeEvent *e)
