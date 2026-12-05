@@ -34,7 +34,7 @@ private:
 public slots:
     void setPage(int n, int total);
     void setName(const QString &n);
-    void setImageInfo(const Page *img1, const Page *img2 = nullptr);
+    void setImageInfo(const QComicBook::Page *img1, const QComicBook::Page *img2 = nullptr);
     void setProgress(int n, int total);
     void setShown(bool);
     void clear();

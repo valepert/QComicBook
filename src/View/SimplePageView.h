@@ -34,11 +34,11 @@ protected:
 
 protected slots:
     void propsChanged() override;
-    void jobCompleted(const ImageJobResult &result) override;
+    void jobCompleted(const QComicBook::ImageJobResult &result) override;
 
 public slots:
-    void setImage(const Page &img1) override;
-    void setImage(const Page &img1, const Page &img2) override;
+    void setImage(const QComicBook::Page &img1) override;
+    void setImage(const QComicBook::Page &img1, const QComicBook::Page &img2) override;
     void gotoPage(int n) override;
     void scrollToTop() override;
     void scrollToBottom() override;

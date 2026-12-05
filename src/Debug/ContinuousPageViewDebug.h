@@ -31,7 +31,7 @@ public:
     ~ContinuousPageViewDebug() override;
 
 public Q_SLOTS:
-    void setView(ContinuousPageView *view);
+    void setView(QComicBook::ContinuousPageView *view);
     void refresh();
 
 private Q_SLOTS:

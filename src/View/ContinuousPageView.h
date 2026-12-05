@@ -41,7 +41,7 @@ protected:
 
 protected slots:
     void propsChanged() override;
-    void jobCompleted(const ImageJobResult &result) override;
+    void jobCompleted(const QComicBook::ImageJobResult &result) override;
 
     void scrollbarRangeChanged(int min, int max);
     static bool isInView(int y1, int y2, int vy1, int vy2)
@@ -50,8 +50,8 @@ protected slots:
     }
 
 public slots:
-    void setImage(const Page &img1) override;
-    void setImage(const Page &img1, const Page &img2) override;
+    void setImage(const QComicBook::Page &img1) override;
+    void setImage(const QComicBook::Page &img1, const QComicBook::Page &img2) override;
     void clear() override;
     void gotoPage(int n) override;
     void scrollToTop() override;

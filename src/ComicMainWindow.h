@@ -88,8 +88,8 @@ protected:
     void applyFullscreenSettings();
 
 protected slots:
-    void pageLoaded(const Page &page);
-    void pageLoaded(const Page &page1, const Page &page2);
+    void pageLoaded(const QComicBook::Page &page);
+    void pageLoaded(const QComicBook::Page &page1, const QComicBook::Page &page2);
     void sinkReady(const QString &path);
     void sinkError(int code);
     void updateCaption();

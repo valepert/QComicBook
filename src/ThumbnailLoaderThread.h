@@ -26,7 +26,7 @@ class ThumbnailLoaderThread : public LoaderThreadBase
     Q_OBJECT
 
 signals:
-    void thumbnailLoaded(const Thumbnail &);
+    void thumbnailLoaded(const QComicBook::Thumbnail &);
 
 public:
     ThumbnailLoaderThread(bool cache = false);

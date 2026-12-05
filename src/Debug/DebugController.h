@@ -35,7 +35,7 @@ public:
 public Q_SLOTS:
     void showDebugContinuousView();
     void showDebugMemory();
-    void setView(PageViewBase *view);
+    void setView(QComicBook::PageViewBase *view);
     void autoRefreshEvery1sec();
     void autoRefreshEvery5sec();
     void autoRefreshEvery30sec();

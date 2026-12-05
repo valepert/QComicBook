@@ -51,7 +51,7 @@ public:
 public slots:
     void setPages(int pages);
     void setPage(int n, const QPixmap &img);
-    void setPage(const Thumbnail &t);
+    void setPage(const QComicBook::Thumbnail &t);
     void clear();
     void scrollToPage(int n);
 };

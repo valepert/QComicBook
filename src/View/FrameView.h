@@ -37,9 +37,9 @@ public:
     int currentPage() const override;
 
 public Q_SLOTS:
-    void setImage(const Page &img1) override;
-    void setImage(const Page &img1, const Page &img2) override;
-    virtual void setFrames(const ComicFrameList &frames);
+    void setImage(const QComicBook::Page &img1) override;
+    void setImage(const QComicBook::Page &img1, const QComicBook::Page &img2) override;
+    virtual void setFrames(const QComicBook::ComicFrameList &frames);
     void nextFrame() override;
     void prevFrame() override;
     void clear() override;
@@ -50,7 +50,7 @@ public Q_SLOTS:
     void gotoFrame(int n);
 
 protected Q_SLOTS:
-    void jobCompleted(const ImageJobResult &result) override;
+    void jobCompleted(const QComicBook::ImageJobResult &result) override;
 
 protected:
     int m_currentPage;
