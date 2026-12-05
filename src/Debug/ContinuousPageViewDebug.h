@@ -27,7 +27,7 @@ class ContinuousPageViewDebug : public QWidget, private Ui::ContinuousPageViewDe
     Q_OBJECT
 
 public:
-    ContinuousPageViewDebug(QWidget *parent = 0);
+    ContinuousPageViewDebug(QWidget *parent = nullptr);
     ~ContinuousPageViewDebug() override;
 
 public Q_SLOTS:

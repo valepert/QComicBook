@@ -19,7 +19,7 @@
 
 using namespace QComicBook;
 
-ImgPdfSink::ImgPdfSink(int cacheSize) : ImgSink(cacheSize), pdfdoc(0) { }
+ImgPdfSink::ImgPdfSink(int cacheSize) : ImgSink(cacheSize), pdfdoc(nullptr) { }
 
 ImgPdfSink::~ImgPdfSink()
 {
@@ -32,7 +32,7 @@ int ImgPdfSink::open(const QString &path)
     pdfdoc = Poppler::Document::load(path).release();
     if (!pdfdoc || pdfdoc->isLocked()) {
         delete pdfdoc;
-        pdfdoc = 0;
+        pdfdoc = nullptr;
         return SINKERR_NOTFOUND;
     }
 
@@ -49,7 +49,7 @@ int ImgPdfSink::open(const QString &path)
 void ImgPdfSink::close()
 {
     delete pdfdoc;
-    pdfdoc = 0;
+    pdfdoc = nullptr;
 }
 
 QImage ImgPdfSink::image(unsigned int num, int &result)

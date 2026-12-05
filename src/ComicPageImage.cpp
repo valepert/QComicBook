@@ -28,7 +28,7 @@ using namespace QComicBook;
 ComicPageImage::ComicPageImage(PageViewBase *parent, int w, int h, int pageNum, bool twoPages)
     : ComicImage(parent), m_pageNum(pageNum), pageSize(w, h), estimated(true), m_twoPages(twoPages)
 {
-    m_image[0] = m_image[1] = NULL;
+    m_image[0] = m_image[1] = nullptr;
 }
 
 ComicPageImage::~ComicPageImage()
@@ -45,7 +45,7 @@ void ComicPageImage::deletePages()
 {
     for (int i = 0; i < 2; i++) {
         delete m_image[i];
-        m_image[i] = NULL;
+        m_image[i] = nullptr;
     }
 }
 
@@ -84,7 +84,7 @@ void ComicPageImage::dispose()
 
 bool ComicPageImage::isDisposed() const
 {
-    return ComicImage::isDisposed() || (m_image[0] == NULL);
+    return ComicImage::isDisposed() || (m_image[0] == nullptr);
 }
 
 void ComicPageImage::setEstimatedSize(int w, int h)
@@ -116,7 +116,7 @@ bool ComicPageImage::hasTwoPages() const
 ImageTransformJob *ComicPageImage::createRedrawJob()
 {
     _DEBUG;
-    PageRedrawJob *j = NULL;
+    PageRedrawJob *j = nullptr;
     if (m_image[0]) {
         j = new PageRedrawJob();
         j->setKey(JobKey(PAGE_REDRAW, m_image[0]->getNumber()));

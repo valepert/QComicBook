@@ -69,7 +69,7 @@ ArchiverStrategy *ArchiversConfiguration::findStrategy(const QString &filename) 
             }
         }
     }
-    return NULL;
+    return nullptr;
 }
 
 void ArchiversConfiguration::getExtractArguments(const QString &filename, QStringList &extract,

@@ -24,8 +24,8 @@ using namespace QComicBook;
 
 Lens::Lens(const QSize &size, const QColor &background, double ratio, int delay)
     : QGraphicsItem(),
-      m_pixmap(0),
-      m_time(0),
+      m_pixmap(nullptr),
+      m_time(nullptr),
       m_size(size),
       m_background(background),
       m_ratio(ratio),
@@ -77,7 +77,8 @@ QVariant Lens::itemChange(GraphicsItemChange change, const QVariant &value)
 
     if (scene()
         && (change == ItemVisibleChange
-            || (change == ItemPositionChange && (m_time == NULL || m_time->elapsed() > m_delay)))) {
+            || (change == ItemPositionChange
+                && (m_time == nullptr || m_time->elapsed() > m_delay)))) {
         QPointF newPos = (change == ItemVisibleChange)
                 ? pos()
                 : value.toPointF(); //lens global position (scroll area coordinates)

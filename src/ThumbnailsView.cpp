@@ -22,7 +22,8 @@
 
 using namespace QComicBook;
 
-ThumbnailsView::ThumbnailsView(QWidget *parent) : QListWidget(parent), numpages(0), selected(NULL)
+ThumbnailsView::ThumbnailsView(QWidget *parent)
+    : QListWidget(parent), numpages(0), selected(nullptr)
 {
     //setFocusPolicy(QWidget::NoFocus);
     setDragDropMode(QAbstractItemView::NoDragDrop);
@@ -93,7 +94,7 @@ void ThumbnailsView::clear()
     QListWidget::clear();
     icons.clear();
     numpages = 0;
-    selected = NULL;
+    selected = nullptr;
 }
 
 void ThumbnailsView::scrollToPage(int n)

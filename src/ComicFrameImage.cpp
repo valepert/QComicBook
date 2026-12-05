@@ -24,7 +24,7 @@
 using namespace QComicBook;
 
 ComicFrameImage::ComicFrameImage(FrameView *parent, int /*w*/, int /*h*/)
-    : ComicImage(parent), m_image(0), m_framekey(-1)
+    : ComicImage(parent), m_image(nullptr), m_framekey(-1)
 {
 }
 
@@ -46,7 +46,7 @@ void ComicFrameImage::setFrame(const Page &p, const ComicFrame &f)
 ImageTransformJob *ComicFrameImage::createRedrawJob()
 {
     _DEBUG;
-    FrameRedrawJob *j = NULL;
+    FrameRedrawJob *j = nullptr;
     if (m_image) {
         j = new FrameRedrawJob();
         j->setKey(JobKey(FRAME_REDRAW, m_framekey));
@@ -69,7 +69,7 @@ bool ComicFrameImage::jobCompleted(const ImageJobResult &result)
 void ComicFrameImage::clear()
 {
     delete m_image;
-    m_image = 0;
+    m_image = nullptr;
     dispose();
 }
 

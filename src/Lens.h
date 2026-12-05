@@ -31,7 +31,7 @@ public:
     void setZoom(double ratio);
     QRectF boundingRect() const override;
     void paint(QPainter *painter, const QStyleOptionGraphicsItem *opt,
-               QWidget *widget = 0) override;
+               QWidget *widget = nullptr) override;
 
 protected:
     QVariant itemChange(GraphicsItemChange change, const QVariant &value) override;

@@ -157,7 +157,7 @@ ComicPageImage *ContinuousPageView::findComicPageImage(int pageNum) const
             return imgLabel[pageNum];
         }
     }
-    return NULL;
+    return nullptr;
 }
 
 void ContinuousPageView::disposeOrRequestPages()
@@ -311,7 +311,7 @@ void ContinuousPageView::setImage(const Page &img1)
     delRequest(img1.getNumber(), false, false);
 
     ComicPageImage *w = findComicPageImage(img1.getNumber());
-    Q_ASSERT(w != NULL);
+    Q_ASSERT(w != nullptr);
     _DEBUG << img1.getNumber();
     w->setImage(img1);
     recalculatePageSizes();
@@ -333,7 +333,7 @@ void ContinuousPageView::setImage(const Page &img1, const Page &img2)
     delRequest(img1.getNumber(), true, false);
 
     ComicPageImage *w = findComicPageImage(img1.getNumber());
-    Q_ASSERT(w != NULL);
+    Q_ASSERT(w != nullptr);
     _DEBUG << img1.getNumber() << img2.getNumber() << "widget page" << w->pageNumber();
     w->setImage(img1, img2);
     recalculatePageSizes();
@@ -434,7 +434,7 @@ int ContinuousPageView::viewWidth() const
 ComicPageImage *ContinuousPageView::currentComicPageImage() const
 {
     double maxv(0.0f);
-    ComicPageImage *current(NULL);
+    ComicPageImage *current(nullptr);
     const int vy1 = verticalScrollBar()->value();
     const int vy2 = vy1 + viewport()->height();
     //

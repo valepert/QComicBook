@@ -28,7 +28,11 @@ using namespace QComicBook;
 const float PageViewBase::JUMP_FACTOR = 0.85f;
 
 PageViewBase::PageViewBase(QWidget *parent, int physicalPages, const ViewProperties &props)
-    : QGraphicsView(parent), props(props), m_physicalPages(physicalPages), smallcursor(0), lens(0)
+    : QGraphicsView(parent),
+      props(props),
+      m_physicalPages(physicalPages),
+      smallcursor(nullptr),
+      lens(nullptr)
 {
     setFrameShape(QFrame::NoFrame);
     context_menu = new QMenu(this);
@@ -75,7 +79,7 @@ void PageViewBase::showLens(bool f, double ratio)
             setMouseTracking(false);
             scene->removeItem(lens);
             delete lens;
-            lens = 0;
+            lens = nullptr;
         }
         if (smallcursor) {
             setCursor(*smallcursor);
@@ -322,7 +326,7 @@ void PageViewBase::setSmallCursor(bool f)
         }
     } else {
         delete smallcursor;
-        smallcursor = NULL;
+        smallcursor = nullptr;
         if (!lens) // don't unset if lens are currently enabled
         {
             unsetCursor();

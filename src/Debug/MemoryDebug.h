@@ -22,7 +22,7 @@ class MemoryDebug : public QWidget, private Ui::MemoryDebug
     Q_OBJECT
 
 public:
-    MemoryDebug(QWidget *parent = 0);
+    MemoryDebug(QWidget *parent = nullptr);
     ~MemoryDebug() override;
 
 public Q_SLOTS:

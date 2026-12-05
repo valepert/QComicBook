@@ -23,7 +23,7 @@
 using namespace QComicBook;
 
 ComicImage::ComicImage(PageViewBase *parent)
-    : QGraphicsItem(), m_view(parent), m_pixmap(0), m_sourceSize(0, 0), m_scaledSize(0, 0)
+    : QGraphicsItem(), m_view(parent), m_pixmap(nullptr), m_sourceSize(0, 0), m_scaledSize(0, 0)
 {
 }
 
@@ -35,13 +35,13 @@ ComicImage::~ComicImage()
 void ComicImage::dispose()
 {
     delete m_pixmap;
-    m_pixmap = 0;
+    m_pixmap = nullptr;
     //	m_scaledSize = QSize(0, 0); //?
 }
 
 bool ComicImage::isDisposed() const
 {
-    return m_pixmap == NULL;
+    return m_pixmap == nullptr;
 }
 
 QRectF ComicImage::boundingRect() const
@@ -190,7 +190,7 @@ void ComicImage::redraw(const QImage &img)
     // sanity check; should match size requested in requestRedraw(..)
     if (img.size() == ImageTransformJob::pixelSize(m_scaledSize, img.devicePixelRatio())) {
         // reuse existing pixmap if of right size and pixel ratio
-        if (m_pixmap != NULL && m_pixmap->size() == img.size()
+        if (m_pixmap != nullptr && m_pixmap->size() == img.size()
             && m_pixmap->devicePixelRatio() == img.devicePixelRatio()) {
             QPainter p(m_pixmap);
             p.drawImage(0, 0, img);
