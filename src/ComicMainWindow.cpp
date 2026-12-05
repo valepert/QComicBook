@@ -86,10 +86,12 @@ ComicMainWindow::ComicMainWindow(QWidget *parent)
     thumbswin->setObjectName("ThumbnailsWindow");
     thumbswin->setAllowedAreas(Qt::AllDockWidgetAreas);
     addDockWidget(Qt::LeftDockWidgetArea, thumbswin);
-    connect(thumbswin, SIGNAL(requestedPage(int, bool)), this, SLOT(jumpToPage(int, bool)));
-    connect(thumbswin, SIGNAL(shown()), this, SLOT(thumbnailsWindowShown()));
+    connect(thumbswin.data(), &ThumbnailsWindow::requestedPage, this, &ComicMainWindow::jumpToPage);
+    connect(thumbswin.data(), &ThumbnailsWindow::shown, this,
+            &ComicMainWindow::thumbnailsWindowShown);
     // queued, so that the main window has laid out the docks first
-    connect(thumbswin, SIGNAL(shown()), this, SLOT(repairDockLayout()), Qt::QueuedConnection);
+    connect(thumbswin.data(), &ThumbnailsWindow::shown, this, &ComicMainWindow::repairDockLayout,
+            Qt::QueuedConnection);
 
     //
     // Actions
@@ -99,13 +101,13 @@ ComicMainWindow::ComicMainWindow(QWidget *parent)
     scaleActions->addAction(actionWholePage);
     scaleActions->addAction(actionOriginalSize);
     scaleActions->addAction(actionBestFit);
-    connect(scaleActions, SIGNAL(triggered(QAction *)), this, SLOT(setPageSize(QAction *)));
+    connect(scaleActions, &QActionGroup::triggered, this, &ComicMainWindow::setPageSize);
 
     QActionGroup *viewTypeActions = new QActionGroup(this);
     viewTypeActions->addAction(actionContinuousView);
     viewTypeActions->addAction(actionSimpleView);
     viewTypeActions->addAction(actionFrameView);
-    connect(viewTypeActions, SIGNAL(triggered(QAction *)), this, SLOT(changeViewType(QAction *)));
+    connect(viewTypeActions, &QActionGroup::triggered, this, &ComicMainWindow::changeViewType);
 
     actionExitFullScreen = new QAction(QString(), this);
     actionExitFullScreen->setShortcut(tr("Escape"));
@@ -117,32 +119,32 @@ ComicMainWindow::ComicMainWindow(QWidget *parent)
     actionToggleThumbnails->setCheckable(true);
     toolBar->insertAction(actionShowInfo, actionToggleThumbnails);
 
-    connect(actionOpenArchive, SIGNAL(triggered(bool)), this, SLOT(browseArchive()));
-    connect(actionOpenDirectory, SIGNAL(triggered(bool)), this, SLOT(browseDirectory()));
-    connect(actionOpenNext, SIGNAL(triggered(bool)), this, SLOT(openNext()));
-    connect(actionOpenPrevious, SIGNAL(triggered(bool)), this, SLOT(openPrevious()));
-    connect(actionPrint, SIGNAL(triggered(bool)), this, SLOT(openPrintDialog()));
-    connect(actionSavePageAs, SIGNAL(triggered(bool)), this, SLOT(savePageAs()));
-    connect(actionShowInfo, SIGNAL(triggered(bool)), this, SLOT(showInfo()));
-    connect(actionExitFullScreen, SIGNAL(triggered(bool)), this, SLOT(exitFullscreen()));
-    connect(actionNextPage, SIGNAL(triggered(bool)), this, SLOT(nextPage()));
-    connect(actionForwardPage, SIGNAL(triggered(bool)), this, SLOT(forwardPages()));
-    connect(actionFirstPage, SIGNAL(triggered(bool)), this, SLOT(firstPage()));
-    connect(actionLastPage, SIGNAL(triggered(bool)), this, SLOT(lastPage()));
-    connect(actionBackwardPage, SIGNAL(triggered(bool)), this, SLOT(backwardPages()));
-    connect(actionQuit, SIGNAL(triggered(bool)), this, SLOT(close()));
-    connect(actionFullscreen, SIGNAL(triggered(bool)), this, SLOT(toggleFullScreen()));
-    connect(actionPreviousPage, SIGNAL(triggered(bool)), this, SLOT(prevPage()));
-    connect(actionMangaMode, SIGNAL(toggled(bool)), this, SLOT(toggleJapaneseMode(bool)));
-    connect(actionTwoPages, SIGNAL(toggled(bool)), this, SLOT(toggleTwoPages(bool)));
-    connect(actionNextFrame, SIGNAL(triggered(bool)), this, SLOT(nextFrame()));
-    connect(actionPreviousFrame, SIGNAL(triggered(bool)), this, SLOT(prevFrame()));
+    connect(actionOpenArchive, &QAction::triggered, this, &ComicMainWindow::browseArchive);
+    connect(actionOpenDirectory, &QAction::triggered, this, &ComicMainWindow::browseDirectory);
+    connect(actionOpenNext, &QAction::triggered, this, &ComicMainWindow::openNext);
+    connect(actionOpenPrevious, &QAction::triggered, this, &ComicMainWindow::openPrevious);
+    connect(actionPrint, &QAction::triggered, this, &ComicMainWindow::openPrintDialog);
+    connect(actionSavePageAs, &QAction::triggered, this, &ComicMainWindow::savePageAs);
+    connect(actionShowInfo, &QAction::triggered, this, &ComicMainWindow::showInfo);
+    connect(actionExitFullScreen, &QAction::triggered, this, &ComicMainWindow::exitFullscreen);
+    connect(actionNextPage, &QAction::triggered, this, &ComicMainWindow::nextPage);
+    connect(actionForwardPage, &QAction::triggered, this, &ComicMainWindow::forwardPages);
+    connect(actionFirstPage, &QAction::triggered, this, &ComicMainWindow::firstPage);
+    connect(actionLastPage, &QAction::triggered, this, &ComicMainWindow::lastPage);
+    connect(actionBackwardPage, &QAction::triggered, this, &ComicMainWindow::backwardPages);
+    connect(actionQuit, &QAction::triggered, this, &QWidget::close);
+    connect(actionFullscreen, &QAction::triggered, this, &ComicMainWindow::toggleFullScreen);
+    connect(actionPreviousPage, &QAction::triggered, this, &ComicMainWindow::prevPage);
+    connect(actionMangaMode, &QAction::toggled, this, &ComicMainWindow::toggleJapaneseMode);
+    connect(actionTwoPages, &QAction::toggled, this, &ComicMainWindow::toggleTwoPages);
+    connect(actionNextFrame, &QAction::triggered, this, &ComicMainWindow::nextFrame);
+    connect(actionPreviousFrame, &QAction::triggered, this, &ComicMainWindow::prevFrame);
 
     //
     // Statusbar
     statusbar = new StatusBar(this);
     setStatusBar(statusbar);
-    connect(actionToggleStatusbar, SIGNAL(toggled(bool)), statusbar, SLOT(setVisible(bool)));
+    connect(actionToggleStatusbar, &QAction::toggled, statusbar, &QWidget::setVisible);
     actionToggleStatusbar->setChecked(cfg->showStatusbar());
     statusbar->setShown(cfg->showStatusbar());
 
@@ -159,7 +161,7 @@ ComicMainWindow::ComicMainWindow(QWidget *parent)
     zoomgrp->addAction(action300);
     zoomgrp->addAction(action400);
     zoomgrp->addAction(action800);
-    connect(zoomgrp, SIGNAL(triggered(QAction *)), this, SLOT(setLensZoom(QAction *)));
+    connect(zoomgrp, &QActionGroup::triggered, this, &ComicMainWindow::setLensZoom);
 
     setupComicImageView();
 
@@ -167,10 +169,10 @@ ComicMainWindow::ComicMainWindow(QWidget *parent)
     // File menu
     menuRecentFiles = new RecentFilesMenu(tr("Recently opened"), this, 10);
     menuFile->insertMenu(actionOpenNext, menuRecentFiles);
-    connect(menuRecentFiles, SIGNAL(selected(const QString &)), this,
-            SLOT(recentSelected(const QString &)));
-    connect(menuRecentFiles, SIGNAL(cleanupRequest()), menuRecentFiles, SLOT(removeAll()));
-    connect(actionClose, SIGNAL(triggered()), this, SLOT(closeSink()));
+    connect(menuRecentFiles, &RecentFilesMenu::selected, this, &ComicMainWindow::recentSelected);
+    connect(menuRecentFiles, &RecentFilesMenu::cleanupRequest, menuRecentFiles,
+            &RecentFilesMenu::removeAll);
+    connect(actionClose, &QAction::triggered, this, &ComicMainWindow::closeSink);
 
     // View menu
     menuView->insertAction(actionFullscreen, actionToggleThumbnails);
@@ -178,8 +180,8 @@ ComicMainWindow::ComicMainWindow(QWidget *parent)
 
     //
     // Navigation menu
-    connect(actionJumpToPage, SIGNAL(triggered()), this, SLOT(showJumpToPage()));
-    connect(actionContinuousView, SIGNAL(toggled(bool)), this, SLOT(toggleContinousView(bool)));
+    connect(actionJumpToPage, &QAction::triggered, this, [this] { showJumpToPage(); });
+    connect(actionContinuousView, &QAction::toggled, this, &ComicMainWindow::toggleContinousView);
     actionTwoPages->setChecked(cfg->twoPagesMode());
     actionMangaMode->setChecked(cfg->japaneseMode());
     actionContinuousView->setChecked(cfg->continuousScrolling());
@@ -187,38 +189,39 @@ ComicMainWindow::ComicMainWindow(QWidget *parent)
     //
     // Bookmarks menu
     bookmarks = QSharedPointer<Bookmarks>(new Bookmarks(menuBookmarks));
-    connect(actionSetBookmark, SIGNAL(triggered()), this, SLOT(setBookmark()));
-    connect(actionRemoveBookmark, SIGNAL(triggered()), this, SLOT(removeBookmark()));
-    connect(menuBookmarks, SIGNAL(triggered(QAction *)), this, SLOT(bookmarkSelected(QAction *)));
-    connect(actionManageBookmarks, SIGNAL(triggered()), this, SLOT(openBookmarksManager()));
+    connect(actionSetBookmark, &QAction::triggered, this, &ComicMainWindow::setBookmark);
+    connect(actionRemoveBookmark, &QAction::triggered, this, &ComicMainWindow::removeBookmark);
+    connect(menuBookmarks, &QMenu::triggered, this, &ComicMainWindow::bookmarkSelected);
+    connect(actionManageBookmarks, &QAction::triggered, this,
+            &ComicMainWindow::openBookmarksManager);
     bookmarks->load();
 
     //
     // Settings menu
-    connect(actionToggleScrollbars, SIGNAL(toggled(bool)), this, SLOT(toggleScrollbars(bool)));
+    connect(actionToggleScrollbars, &QAction::toggled, this, &ComicMainWindow::toggleScrollbars);
     actionToggleScrollbars->setChecked(cfg->scrollbarsVisible());
-    connect(actionConfigure, SIGNAL(triggered()), this, SLOT(showConfigDialog()));
+    connect(actionConfigure, &QAction::triggered, this, &ComicMainWindow::showConfigDialog);
     menuSettings->insertAction(actionToggleStatusbar, toolBar->toggleViewAction());
 
     //
     // Help menu
-    connect(actionShowSystemInfo, SIGNAL(triggered()), this, SLOT(showSysInfo()));
-    connect(actionShowAbout, SIGNAL(triggered()), this, SLOT(showAbout()));
-    connect(actionAboutQt, SIGNAL(triggered()), this, SLOT(showAboutQt()));
+    connect(actionShowSystemInfo, &QAction::triggered, this, &ComicMainWindow::showSysInfo);
+    connect(actionShowAbout, &QAction::triggered, this, &ComicMainWindow::showAbout);
+    connect(actionAboutQt, &QAction::triggered, this, &ComicMainWindow::showAboutQt);
 
     //
     // Debug menu
     QComicBookDebug(QMenu *debugMenu = new QMenu(tr("Debug"), this);
                     QAction *actionDebugContinuousView = new QAction(tr("Continuous View"), this);
 
-                    connect(actionDebugContinuousView, SIGNAL(triggered()), debugController,
-                            SLOT(showDebugContinuousView()));
+                    connect(actionDebugContinuousView, &QAction::triggered, debugController,
+                            &DebugController::showDebugContinuousView);
                     debugMenu->addAction(actionDebugContinuousView);
                     menubar->insertMenu(menuHelp->menuAction(), debugMenu);
 
                     QAction *actionDebugMemory = new QAction(tr("Memory"), this);
-                    connect(actionDebugMemory, SIGNAL(triggered()), debugController,
-                            SLOT(showDebugMemory()));
+                    connect(actionDebugMemory, &QAction::triggered, debugController,
+                            &DebugController::showDebugMemory);
                     debugMenu->addAction(actionDebugMemory);
 
                     debugMenu->addSeparator();
@@ -229,29 +232,29 @@ ComicMainWindow::ComicMainWindow(QWidget *parent)
                             new QAction(tr("Disable auto-refresh"), this);
                     actionDebugDisableRefresh->setCheckable(true);
                     actionDebugDisableRefresh->setChecked(true);
-                    connect(actionDebugDisableRefresh, SIGNAL(triggered()), debugController,
-                            SLOT(disableAutoRefresh()));
+                    connect(actionDebugDisableRefresh, &QAction::triggered, debugController,
+                            &DebugController::disableAutoRefresh);
                     debugMenu->addAction(actionDebugDisableRefresh);
                     debugRefreshGroup->addAction(actionDebugDisableRefresh);
 
                     QAction *actionDebugRefresh1s = new QAction(tr("Refresh every 1s."), this);
                     actionDebugRefresh1s->setCheckable(true);
-                    connect(actionDebugRefresh1s, SIGNAL(triggered()), debugController,
-                            SLOT(autoRefreshEvery1sec()));
+                    connect(actionDebugRefresh1s, &QAction::triggered, debugController,
+                            &DebugController::autoRefreshEvery1sec);
                     debugMenu->addAction(actionDebugRefresh1s);
                     debugRefreshGroup->addAction(actionDebugRefresh1s);
 
                     QAction *actionDebugRefresh5s = new QAction(tr("Refresh every 5s."), this);
                     actionDebugRefresh5s->setCheckable(true);
-                    connect(actionDebugRefresh5s, SIGNAL(triggered()), debugController,
-                            SLOT(autoRefreshEvery5sec()));
+                    connect(actionDebugRefresh5s, &QAction::triggered, debugController,
+                            &DebugController::autoRefreshEvery5sec);
                     debugMenu->addAction(actionDebugRefresh5s);
                     debugRefreshGroup->addAction(actionDebugRefresh5s);
 
                     QAction *actionDebugRefresh30s = new QAction(tr("Refresh every 30s."), this);
                     actionDebugRefresh30s->setCheckable(true);
-                    connect(actionDebugRefresh30s, SIGNAL(triggered()), debugController,
-                            SLOT(autoRefreshEvery30sec()));
+                    connect(actionDebugRefresh30s, &QAction::triggered, debugController,
+                            &DebugController::autoRefreshEvery30sec);
                     debugMenu->addAction(actionDebugRefresh30s);
                     debugRefreshGroup->addAction(actionDebugRefresh30s);
 
@@ -437,22 +440,23 @@ void ComicMainWindow::setupComicImageView()
 
     reconfigureDisplay();
 
-    connect(actionPageTop, SIGNAL(triggered(bool)), view, SLOT(scrollToTop()));
-    connect(actionPageBottom, SIGNAL(triggered(bool)), view, SLOT(scrollToBottom()));
-    connect(actionScrollRight, SIGNAL(triggered(bool)), view, SLOT(scrollRight()));
-    connect(actionScrollLeft, SIGNAL(triggered(bool)), view, SLOT(scrollLeft()));
-    connect(actionScrollRightFast, SIGNAL(triggered(bool)), view, SLOT(scrollRightFast()));
-    connect(actionScrollLeftFast, SIGNAL(triggered(bool)), view, SLOT(scrollLeftFast()));
-    connect(actionScrollUp, SIGNAL(triggered(bool)), view, SLOT(scrollUp()));
-    connect(actionScrollDown, SIGNAL(triggered(bool)), view, SLOT(scrollDown()));
-    connect(actionScrollUpFast, SIGNAL(triggered(bool)), view, SLOT(scrollUpFast()));
-    connect(actionScrollDownFast, SIGNAL(triggered(bool)), view, SLOT(scrollDownFast()));
-    connect(actionRotateRight, SIGNAL(triggered(bool)), view, SLOT(rotateRight()));
-    connect(actionRotateLeft, SIGNAL(triggered(bool)), view, SLOT(rotateLeft()));
-    connect(actionNoRotation, SIGNAL(triggered(bool)), view, SLOT(resetRotation()));
-    connect(actionJumpDown, SIGNAL(triggered()), view, SLOT(jumpDown()));
-    connect(actionJumpUp, SIGNAL(triggered()), view, SLOT(jumpUp()));
-    connect(actionLens, SIGNAL(triggered(bool)), this, SLOT(showLens(bool)));
+    connect(actionPageTop, &QAction::triggered, view.data(), &PageViewBase::scrollToTop);
+    connect(actionPageBottom, &QAction::triggered, view.data(), &PageViewBase::scrollToBottom);
+    connect(actionScrollRight, &QAction::triggered, view.data(), &PageViewBase::scrollRight);
+    connect(actionScrollLeft, &QAction::triggered, view.data(), &PageViewBase::scrollLeft);
+    connect(actionScrollRightFast, &QAction::triggered, view.data(),
+            &PageViewBase::scrollRightFast);
+    connect(actionScrollLeftFast, &QAction::triggered, view.data(), &PageViewBase::scrollLeftFast);
+    connect(actionScrollUp, &QAction::triggered, view.data(), &PageViewBase::scrollUp);
+    connect(actionScrollDown, &QAction::triggered, view.data(), &PageViewBase::scrollDown);
+    connect(actionScrollUpFast, &QAction::triggered, view.data(), &PageViewBase::scrollUpFast);
+    connect(actionScrollDownFast, &QAction::triggered, view.data(), &PageViewBase::scrollDownFast);
+    connect(actionRotateRight, &QAction::triggered, view.data(), &PageViewBase::rotateRight);
+    connect(actionRotateLeft, &QAction::triggered, view.data(), &PageViewBase::rotateLeft);
+    connect(actionNoRotation, &QAction::triggered, view.data(), &PageViewBase::resetRotation);
+    connect(actionJumpDown, &QAction::triggered, view.data(), &PageViewBase::jumpDown);
+    connect(actionJumpUp, &QAction::triggered, view.data(), &PageViewBase::jumpUp);
+    connect(actionLens, &QAction::triggered, this, &ComicMainWindow::showLens);
 
     connect(view, SIGNAL(bottomReached()), this, SLOT(nextPage()));
     connect(view, SIGNAL(topReached()), this, SLOT(prevPageBottom()));
@@ -1018,7 +1022,8 @@ void ComicMainWindow::showAbout()
 void ComicMainWindow::showConfigDialog()
 {
     ComicBookCfgDialog *d = new ComicBookCfgDialog(this, cfg);
-    connect(d, SIGNAL(displaySettingsChanged()), this, SLOT(reconfigureDisplay()));
+    connect(d, &ComicBookCfgDialog::displaySettingsChanged, this,
+            &ComicMainWindow::reconfigureDisplay);
     d->show();
 }
 
@@ -1026,7 +1031,7 @@ void ComicMainWindow::showJumpToPage(const QString &number)
 {
     if (sink) {
         GoToPageWidget win(this, number.toInt(), sink->numOfImages());
-        connect(&win, SIGNAL(pageSelected(int)), this, SLOT(jumpToPage(int)));
+        connect(&win, &GoToPageWidget::pageSelected, this, [this](int n) { jumpToPage(n); });
         win.exec();
     }
 }
@@ -1117,10 +1122,10 @@ void ComicMainWindow::openPrintDialog()
         PrintProgressDialog *progressdlg = new PrintProgressDialog(this);
         printThread = new PrinterThread(sink, printer, printdlg.printRange(), printdlg.fromPage(),
                                         printdlg.toPage());
-        connect(printThread, SIGNAL(printing(int)), progressdlg, SLOT(setPage(int)));
-        connect(printThread, SIGNAL(finished()), progressdlg, SLOT(close()));
-        connect(printThread, SIGNAL(finished()), this, SLOT(printingFinished()));
-        connect(progressdlg, SIGNAL(abort()), printThread, SLOT(abort()));
+        connect(printThread, &PrinterThread::printing, progressdlg, &PrintProgressDialog::setPage);
+        connect(printThread, &QThread::finished, progressdlg, &QWidget::close);
+        connect(printThread, &QThread::finished, this, &ComicMainWindow::printingFinished);
+        connect(progressdlg, &PrintProgressDialog::abort, printThread, &PrinterThread::abort);
         progressdlg->show();
         printThread->start();
     }
