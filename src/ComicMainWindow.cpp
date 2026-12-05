@@ -326,8 +326,8 @@ ComicMainWindow::ComicMainWindow(QWidget *parent)
     frameDetect->start();
 
     thumbnailLoader = new ThumbnailLoaderThread();
-    connect(thumbnailLoader, SIGNAL(thumbnailLoaded(const Thumbnail &)), thumbswin,
-            SLOT(setThumbnail(const Thumbnail &)));
+    connect(thumbnailLoader, &ThumbnailLoaderThread::thumbnailLoaded, thumbswin.data(),
+            &ThumbnailsWindow::setThumbnail);
     thumbnailLoader->start();
 }
 
@@ -422,10 +422,9 @@ void ComicMainWindow::setupComicImageView()
         actionMangaMode->setDisabled(false);
         //
         // connect frame processing thread
-        connect(pageLoader, SIGNAL(pageLoaded(const Page &)), frameDetect,
-                SLOT(process(const Page &)));
-        connect(frameDetect, SIGNAL(framesReady(const ComicFrameList &)), frameView,
-                SLOT(setFrames(const ComicFrameList &)));
+        connect(pageLoader, qOverload<const Page &>(&PageLoaderThread::pageLoaded), frameDetect,
+                &FrameDetectThread::process);
+        connect(frameDetect, &FrameDetectThread::framesReady, frameView, &FrameView::setFrames);
     } break;
     default:
         break;
@@ -458,23 +457,29 @@ void ComicMainWindow::setupComicImageView()
     connect(actionJumpUp, &QAction::triggered, view.data(), &PageViewBase::jumpUp);
     connect(actionLens, &QAction::triggered, this, &ComicMainWindow::showLens);
 
-    connect(view, SIGNAL(bottomReached()), this, SLOT(nextPage()));
-    connect(view, SIGNAL(topReached()), this, SLOT(prevPageBottom()));
+    connect(view.data(), &PageViewBase::bottomReached, this, &ComicMainWindow::nextPage);
+    connect(view.data(), &PageViewBase::topReached, this, &ComicMainWindow::prevPageBottom);
 
-    connect(view, SIGNAL(doubleClick()), this, SLOT(nextPage()));
+    connect(view.data(), &PageViewBase::doubleClick, this, &ComicMainWindow::nextPage);
     view->enableScrollbars(cfg->scrollbarsVisible());
 
-    connect(view, SIGNAL(currentPageChanged(int)), this, SLOT(currentPageChanged(int)));
-    connect(pageLoader, SIGNAL(pageLoaded(const Page &)), view, SLOT(setImage(const Page &)));
-    connect(pageLoader, SIGNAL(pageLoaded(const Page &, const Page &)), view,
-            SLOT(setImage(const Page &, const Page &)));
-    connect(view, SIGNAL(pageReady(const Page &)), this, SLOT(pageLoaded(const Page &)));
-    connect(view, SIGNAL(pageReady(const Page &, const Page &)), this,
-            SLOT(pageLoaded(const Page &, const Page &)));
-    connect(view, SIGNAL(requestPage(int)), pageLoader, SLOT(request(int)));
-    connect(view, SIGNAL(requestTwoPages(int)), pageLoader, SLOT(requestTwoPages(int)));
-    connect(view, SIGNAL(cancelPageRequest(int)), pageLoader, SLOT(cancel(int)));
-    connect(view, SIGNAL(cancelTwoPagesRequest(int)), pageLoader, SLOT(cancelTwoPages(int)));
+    connect(view.data(), &PageViewBase::currentPageChanged, this,
+            &ComicMainWindow::currentPageChanged);
+    connect(pageLoader, qOverload<const Page &>(&PageLoaderThread::pageLoaded), view.data(),
+            qOverload<const Page &>(&PageViewBase::setImage));
+    connect(pageLoader, qOverload<const Page &, const Page &>(&PageLoaderThread::pageLoaded),
+            view.data(), qOverload<const Page &, const Page &>(&PageViewBase::setImage));
+    connect(view.data(), qOverload<const Page &>(&PageViewBase::pageReady), this,
+            qOverload<const Page &>(&ComicMainWindow::pageLoaded));
+    connect(view.data(), qOverload<const Page &, const Page &>(&PageViewBase::pageReady), this,
+            qOverload<const Page &, const Page &>(&ComicMainWindow::pageLoaded));
+    connect(view.data(), &PageViewBase::requestPage, pageLoader,
+            qOverload<int>(&LoaderThreadBase::request));
+    connect(view.data(), &PageViewBase::requestTwoPages, pageLoader,
+            &LoaderThreadBase::requestTwoPages);
+    connect(view.data(), &PageViewBase::cancelPageRequest, pageLoader, &LoaderThreadBase::cancel);
+    connect(view.data(), &PageViewBase::cancelTwoPagesRequest, pageLoader,
+            &LoaderThreadBase::cancelTwoPages);
 
     setupContextMenu();
 
@@ -822,7 +827,7 @@ void ComicMainWindow::open(const QString &path, int page)
     thumbnailLoader->setSink(sink);
     thumbnailLoader->setUseCache(cfg->cacheThumbnails());
 
-    connect(sink.data(), SIGNAL(progress(int, int)), statusbar, SLOT(setProgress(int, int)));
+    connect(sink.data(), &ImgSink::progress, statusbar, &StatusBar::setProgress);
 
     statusbar->setShown(
             true); //ensures status bar is visible when opening regardless of user settings
