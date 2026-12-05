@@ -1,3 +1,7 @@
+2026-12-06:  0.10.1  -- fixed a crash when switching to Continuous view on the
+                        last page.
+                     -- code cleanup; no other behavioral changes.
+
 2026-10-27:  0.10.0  -- ported to Qt 6; requires Qt 6.4 or later and poppler-qt6.
                      -- added macOS app (QComicBook.app and .dmg) for Apple silicon,
                         macOS 15 or later.
