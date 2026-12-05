@@ -121,7 +121,7 @@ void FrameView::gotoPage(int n)
         emit currentPageChanged(n);
 
         ComicBookSettings &cfg(ComicBookSettings::instance());
-        if (cfg.preloadPages() && n < numOfPages()) {
+        if (cfg.preloadPages() && n + 1 < numOfPages()) {
             ++n;
             _DEBUG << "preloading" << n;
             addRequest(n, false);
