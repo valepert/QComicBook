@@ -27,7 +27,7 @@ class PageLoaderThread : public LoaderThreadBase
 
 signals:
     void pageLoaded(const Page &);
-    void pageLoaded(const Page &, const Page &);
+    void twoPagesLoaded(const Page &, const Page &);
 
 public:
     PageLoaderThread();

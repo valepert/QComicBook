@@ -125,7 +125,7 @@ void SimplePageView::setImage(const Page &img1, const Page &img2)
         updateSceneRect();
         horizontalScrollBar()->triggerAction(QAbstractSlider::SliderToMinimum);
         verticalScrollBar()->triggerAction(QAbstractSlider::SliderToMinimum);
-        emit pageReady(img1, img2);
+        emit twoPagesReady(img1, img2);
     }
 }
 
