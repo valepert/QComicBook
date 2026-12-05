@@ -52,7 +52,7 @@ void Bookmark::setId(QAction *n)
     id = n;
 }
 
-bool Bookmark::isValid()
+bool Bookmark::isValid() const
 {
     QFileInfo inf(name);
     return inf.exists();

@@ -448,7 +448,8 @@ void PageViewBase::updateSceneRect()
     //
     // find items bounding rect, but skip lens item if present.
     // this is the same QGraphicsScene::itemsBoundingRect(), except for it skips lens.
-    foreach (QGraphicsItem *it, items()) {
+    const QList<QGraphicsItem *> allItems = items();
+    for (QGraphicsItem *it : allItems) {
         if (it != lens) {
             const QRectF itbr(it->boundingRect());
 

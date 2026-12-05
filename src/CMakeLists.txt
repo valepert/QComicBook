@@ -75,6 +75,9 @@ IF(CMAKE_CXX_COMPILER_ID MATCHES "Clang")
 	TARGET_COMPILE_OPTIONS(qcomicbook PRIVATE -Wsuggest-destructor-override)
 ENDIF()
 
+# loops use range-based for: Qt's foreach keyword is not available
+TARGET_COMPILE_DEFINITIONS(qcomicbook PRIVATE QT_NO_FOREACH)
+
 IF(APPLE)
 	SET_TARGET_PROPERTIES(qcomicbook PROPERTIES
 		OUTPUT_NAME QComicBook

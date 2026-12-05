@@ -104,9 +104,9 @@ void ImgArchiveSink::doCleanup()
         QDir dir(tmppath);
         //
         // remove temporary files and dirs
-        foreach (const QString f, archfiles)
+        for (const QString &f : std::as_const(archfiles))
             dir.remove(f);
-        foreach (const QString f, archdirs) {
+        for (const QString &f : std::as_const(archdirs)) {
             dir.rmdir(f);
         }
         dir.rmdir(tmppath);
@@ -200,7 +200,7 @@ void ImgArchiveSink::extractExited(int /*code*/, QProcess::ExitStatus /*exitStat
     //
     // fix permissions of files; this is needed for ace archives as unace
     // is buggy and sets empty permissions.
-    foreach (const QString f, archfiles) {
+    for (const QString &f : std::as_const(archfiles)) {
         QFileInfo finfo(f);
         if (!finfo.isReadable())
             chmod(f.toLocal8Bit(), S_IRUSR | S_IWUSR);

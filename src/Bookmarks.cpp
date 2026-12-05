@@ -55,7 +55,7 @@ bool Bookmarks::save()
     QFile f(fname);
     if (f.open(QIODevice::WriteOnly)) {
         QTextStream str(&f);
-        foreach (Bookmark *b, blist)
+        for (Bookmark *b : std::as_const(blist))
             str << b->getName() << Qt::endl << b->getPage() << Qt::endl;
         f.close();
         changed = false;
@@ -67,7 +67,7 @@ bool Bookmarks::save()
 void Bookmarks::set(const QString &cbname, int page)
 {
     QAction *action;
-    foreach (Bookmark *b, blist) {
+    for (Bookmark *b : std::as_const(blist)) {
         if ((b->getName() == cbname)) {
             if (b->getPage() == page) //same page, do nothing
                 return;
@@ -94,7 +94,7 @@ void Bookmarks::set(const QString &cbname, int page)
 
 bool Bookmarks::remove(const QString &cbname)
 {
-    foreach (Bookmark *b, blist) {
+    for (Bookmark *b : std::as_const(blist)) {
         if ((b->getName() == cbname))
             return remove(b->getId());
     }
@@ -130,14 +130,14 @@ bool Bookmarks::get(QAction *action, Bookmark &b)
 QList<Bookmark> Bookmarks::get() const
 {
     QList<Bookmark> res;
-    foreach (Bookmark *b, blist)
+    for (Bookmark *b : blist)
         res.push_back(*b);
     return res;
 }
 
 bool Bookmarks::exists(const QString &cbname)
 {
-    foreach (Bookmark *b, blist)
+    for (Bookmark *b : std::as_const(blist))
         if (b->getName() == cbname)
             return true;
     return false;

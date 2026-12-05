@@ -116,7 +116,7 @@ QVariant Lens::itemChange(GraphicsItemChange change, const QVariant &value)
             tbr.setWidth(tbr.width() / m_ratio);
             tbr.setHeight(tbr.height() / m_ratio);
 
-            foreach (QGraphicsItem *it, items) {
+            for (QGraphicsItem *it : std::as_const(items)) {
                 //
                 // translate item rect to global coords
                 QRectF itbr(it->boundingRect());

@@ -271,7 +271,8 @@ void ImgDirSink::removeThumbnails(int days)
 
 bool ImgDirSink::knownImageExtension(const QString &path)
 {
-    foreach (QString ext, ImageFormatsInfo::instance().extensions()) {
+    const QStringList exts = ImageFormatsInfo::instance().extensions();
+    for (const QString &ext : exts) {
         if (path.endsWith(ext, Qt::CaseInsensitive)) {
             return true;
         }
@@ -281,7 +282,8 @@ bool ImgDirSink::knownImageExtension(const QString &path)
 
 QString ImgDirSink::getKnownImageExtension(const QString &path)
 {
-    foreach (QString ext, ImageFormatsInfo::instance().extensions()) {
+    const QStringList exts = ImageFormatsInfo::instance().extensions();
+    for (const QString &ext : exts) {
         if (path.endsWith(ext, Qt::CaseInsensitive))
             return ext;
     }
@@ -291,7 +293,8 @@ QString ImgDirSink::getKnownImageExtension(const QString &path)
 QStringList ImgDirSink::getKnownImageExtensionsList()
 {
     QStringList list;
-    foreach (QString ext, ImageFormatsInfo::instance().extensions()) {
+    const QStringList exts = ImageFormatsInfo::instance().extensions();
+    for (const QString &ext : exts) {
         QString p("*");
         p.append(ext);
         list << p;

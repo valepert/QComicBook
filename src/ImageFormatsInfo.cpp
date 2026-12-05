@@ -27,7 +27,8 @@ ImageFormatsInfo &ImageFormatsInfo::instance()
 
 ImageFormatsInfo::ImageFormatsInfo()
 {
-    foreach (QByteArray b, QImageReader::supportedImageFormats()) {
+    const QList<QByteArray> supported = QImageReader::supportedImageFormats();
+    for (const QByteArray &b : supported) {
         //
         // Qt may support more formats, but this is to ensure only the ones that make sense for
         // QComicBook are included.
