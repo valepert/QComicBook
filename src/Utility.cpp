@@ -26,11 +26,11 @@ QString Utility::which(const QString &command)
 #else
     QStringList plist = paths.split(":");
 #endif
-    for (QStringList::const_iterator it = plist.begin(); it != plist.end(); it++) {
+    for (const QString &dir : std::as_const(plist)) {
 #ifdef Q_WS_WIN
-        QFileInfo finfo(*it + "/" + command + ".exe");
+        QFileInfo finfo(dir + "/" + command + ".exe");
 #else
-        QFileInfo finfo(*it + "/" + command);
+        QFileInfo finfo(dir + "/" + command);
 #endif
         if (finfo.isExecutable())
             return finfo.absoluteFilePath();

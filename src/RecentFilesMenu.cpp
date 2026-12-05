@@ -48,7 +48,7 @@ void RecentFilesMenu::add(const QString &fname)
     // add the file as the first item on the list
     QAction *a = new QAction(Utility::shortenPath(fname, "...", 64), this);
     a->setData(fname);
-    insertAction(actions().first(), a);
+    insertAction(actions().constFirst(), a);
 
     //
     // remove actions if max number of actions is exceeded
