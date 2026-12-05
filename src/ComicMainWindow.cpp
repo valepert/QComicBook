@@ -180,7 +180,7 @@ ComicMainWindow::ComicMainWindow(QWidget *parent)
 
     //
     // Navigation menu
-    connect(actionJumpToPage, SIGNAL(triggered()), this, SLOT(showJumpToPage()));
+    connect(actionJumpToPage, &QAction::triggered, this, [this] { showJumpToPage(); });
     connect(actionContinuousView, &QAction::toggled, this, &ComicMainWindow::toggleContinousView);
     actionTwoPages->setChecked(cfg->twoPagesMode());
     actionMangaMode->setChecked(cfg->japaneseMode());
@@ -214,14 +214,14 @@ ComicMainWindow::ComicMainWindow(QWidget *parent)
     QComicBookDebug(QMenu *debugMenu = new QMenu(tr("Debug"), this);
                     QAction *actionDebugContinuousView = new QAction(tr("Continuous View"), this);
 
-                    connect(actionDebugContinuousView, SIGNAL(triggered()), debugController,
-                            SLOT(showDebugContinuousView()));
+                    connect(actionDebugContinuousView, &QAction::triggered, debugController,
+                            &DebugController::showDebugContinuousView);
                     debugMenu->addAction(actionDebugContinuousView);
                     menubar->insertMenu(menuHelp->menuAction(), debugMenu);
 
                     QAction *actionDebugMemory = new QAction(tr("Memory"), this);
-                    connect(actionDebugMemory, SIGNAL(triggered()), debugController,
-                            SLOT(showDebugMemory()));
+                    connect(actionDebugMemory, &QAction::triggered, debugController,
+                            &DebugController::showDebugMemory);
                     debugMenu->addAction(actionDebugMemory);
 
                     debugMenu->addSeparator();
@@ -232,29 +232,29 @@ ComicMainWindow::ComicMainWindow(QWidget *parent)
                             new QAction(tr("Disable auto-refresh"), this);
                     actionDebugDisableRefresh->setCheckable(true);
                     actionDebugDisableRefresh->setChecked(true);
-                    connect(actionDebugDisableRefresh, SIGNAL(triggered()), debugController,
-                            SLOT(disableAutoRefresh()));
+                    connect(actionDebugDisableRefresh, &QAction::triggered, debugController,
+                            &DebugController::disableAutoRefresh);
                     debugMenu->addAction(actionDebugDisableRefresh);
                     debugRefreshGroup->addAction(actionDebugDisableRefresh);
 
                     QAction *actionDebugRefresh1s = new QAction(tr("Refresh every 1s."), this);
                     actionDebugRefresh1s->setCheckable(true);
-                    connect(actionDebugRefresh1s, SIGNAL(triggered()), debugController,
-                            SLOT(autoRefreshEvery1sec()));
+                    connect(actionDebugRefresh1s, &QAction::triggered, debugController,
+                            &DebugController::autoRefreshEvery1sec);
                     debugMenu->addAction(actionDebugRefresh1s);
                     debugRefreshGroup->addAction(actionDebugRefresh1s);
 
                     QAction *actionDebugRefresh5s = new QAction(tr("Refresh every 5s."), this);
                     actionDebugRefresh5s->setCheckable(true);
-                    connect(actionDebugRefresh5s, SIGNAL(triggered()), debugController,
-                            SLOT(autoRefreshEvery5sec()));
+                    connect(actionDebugRefresh5s, &QAction::triggered, debugController,
+                            &DebugController::autoRefreshEvery5sec);
                     debugMenu->addAction(actionDebugRefresh5s);
                     debugRefreshGroup->addAction(actionDebugRefresh5s);
 
                     QAction *actionDebugRefresh30s = new QAction(tr("Refresh every 30s."), this);
                     actionDebugRefresh30s->setCheckable(true);
-                    connect(actionDebugRefresh30s, SIGNAL(triggered()), debugController,
-                            SLOT(autoRefreshEvery30sec()));
+                    connect(actionDebugRefresh30s, &QAction::triggered, debugController,
+                            &DebugController::autoRefreshEvery30sec);
                     debugMenu->addAction(actionDebugRefresh30s);
                     debugRefreshGroup->addAction(actionDebugRefresh30s);
 
@@ -1031,7 +1031,7 @@ void ComicMainWindow::showJumpToPage(const QString &number)
 {
     if (sink) {
         GoToPageWidget win(this, number.toInt(), sink->numOfImages());
-        connect(&win, SIGNAL(pageSelected(int)), this, SLOT(jumpToPage(int)));
+        connect(&win, &GoToPageWidget::pageSelected, this, [this](int n) { jumpToPage(n); });
         win.exec();
     }
 }
