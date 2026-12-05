@@ -121,7 +121,7 @@ int main(int argc, char *argv[])
             //
             // close splashscreen after a few seconds
             QTimer *timer = new QTimer(win);
-            QObject::connect(timer, SIGNAL(timeout()), splash, SLOT(close()));
+            QObject::connect(timer, &QTimer::timeout, splash, &QWidget::close);
             timer->setSingleShot(true);
             timer->start(2 * 1000);
         }

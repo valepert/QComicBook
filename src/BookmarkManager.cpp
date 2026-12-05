@@ -27,13 +27,13 @@ BookmarkManager::BookmarkManager(QWidget *parent, QSharedPointer<Bookmarks> b)
 
     initBookmarkView();
 
-    connect(lview, SIGNAL(itemSelectionChanged()), this, SLOT(selectionChanged()));
-    connect(b_remsel, SIGNAL(clicked()), this, SLOT(removeSelected()));
-    connect(b_selinv, SIGNAL(clicked()), this, SLOT(selectInvalid()));
+    connect(lview, &QTreeWidget::itemSelectionChanged, this, &BookmarkManager::selectionChanged);
+    connect(b_remsel, &QAbstractButton::clicked, this, &BookmarkManager::removeSelected);
+    connect(b_selinv, &QAbstractButton::clicked, this, &BookmarkManager::selectInvalid);
     connect(b_selall, SIGNAL(clicked()), lview, SLOT(selectAll()));
-    connect(b_selnone, SIGNAL(clicked()), lview, SLOT(clearSelection()));
-    connect(b_selrev, SIGNAL(clicked()), this, SLOT(invertSelection()));
-    connect(b_ok, SIGNAL(clicked()), this, SLOT(close()));
+    connect(b_selnone, &QAbstractButton::clicked, lview, &QAbstractItemView::clearSelection);
+    connect(b_selrev, &QAbstractButton::clicked, this, &BookmarkManager::invertSelection);
+    connect(b_ok, &QAbstractButton::clicked, this, &QWidget::close);
 
     selectionChanged();
 }

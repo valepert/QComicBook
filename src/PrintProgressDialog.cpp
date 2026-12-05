@@ -18,7 +18,7 @@ PrintProgressDialog::PrintProgressDialog(QWidget *parent) : QDialog(parent)
 {
     setupUi(this);
     setAttribute(Qt::WA_DeleteOnClose);
-    connect(bcancel, SIGNAL(clicked()), this, SIGNAL(abort()));
+    connect(bcancel, &QAbstractButton::clicked, this, &PrintProgressDialog::abort);
 }
 
 void PrintProgressDialog::setPage(int n)

@@ -30,7 +30,7 @@ AboutDialog::AboutDialog(QWidget *parent, const QString &caption, const QString 
     if (!logo.isNull())
         about_logo->setPixmap(logo);
 
-    connect(bclose, SIGNAL(clicked()), this, SLOT(accept()));
+    connect(bclose, &QAbstractButton::clicked, this, &QDialog::accept);
 }
 
 AboutDialog::~AboutDialog() { }

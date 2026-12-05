@@ -27,9 +27,11 @@ ContinuousPageViewDebug::ContinuousPageViewDebug(QWidget *parent) : QWidget(pare
 
     setZoomFactor(zoomFactor->value());
 
-    connect(zoomFactor, SIGNAL(valueChanged(double)), this, SLOT(setZoomFactor(double)));
-    connect(refreshButton, SIGNAL(clicked()), this, SLOT(refreshClicked()));
-    connect(closeButton, SIGNAL(clicked()), this, SLOT(close()));
+    connect(zoomFactor, &QDoubleSpinBox::valueChanged, this,
+            &ContinuousPageViewDebug::setZoomFactor);
+    connect(refreshButton, &QAbstractButton::clicked, this,
+            &ContinuousPageViewDebug::refreshClicked);
+    connect(closeButton, &QAbstractButton::clicked, this, &QWidget::close);
 }
 
 ContinuousPageViewDebug::~ContinuousPageViewDebug() { }

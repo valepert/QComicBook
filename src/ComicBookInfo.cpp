@@ -40,7 +40,7 @@ ComicBookInfo::ComicBookInfo(QWidget *parent, ImgSink &sink, const QFont &f)
     // setup buttons
     QDialogButtonBox *buttons = new QDialogButtonBox(QDialogButtonBox::Close, Qt::Horizontal, this);
     lay->addWidget(buttons);
-    connect(buttons, SIGNAL(rejected()), this, SLOT(accept()));
+    connect(buttons, &QDialogButtonBox::rejected, this, &QDialog::accept);
 }
 
 void ComicBookInfo::setupDescriptionTabs(const ImgSink &sink)

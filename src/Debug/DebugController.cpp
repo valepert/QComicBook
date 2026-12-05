@@ -23,7 +23,7 @@ DebugController::DebugController(QObject * /*parent*/)
     : m_debugContinuousView(nullptr), m_debugMemory(nullptr)
 {
     m_timer = new QTimer(this);
-    connect(m_timer, SIGNAL(timeout()), this, SLOT(timerTimeout()));
+    connect(m_timer, &QTimer::timeout, this, &DebugController::timerTimeout);
 }
 
 DebugController::~DebugController()

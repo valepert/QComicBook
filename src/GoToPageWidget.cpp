@@ -28,9 +28,9 @@ GoToPageWidget::GoToPageWidget(QWidget *parent, int value, int max) : QDialog(pa
     }
     le_pagenumber->setText(QString::number(value));
 
-    connect(le_pagenumber, SIGNAL(returnPressed()), this, SLOT(goClicked()));
+    connect(le_pagenumber, &QLineEdit::returnPressed, this, &GoToPageWidget::goClicked);
     lb_total->setText(QString("/") + QString::number(max));
-    connect(pb_go, SIGNAL(clicked()), this, SLOT(goClicked()));
+    connect(pb_go, &QAbstractButton::clicked, this, &GoToPageWidget::goClicked);
     pb_go->setDefault(true);
 }
 
