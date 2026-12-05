@@ -35,6 +35,10 @@ The binary is `build/src/qcomicbook` on Linux and
   `-Wsuggest-override` and `-Wzero-as-null-pointer-constant`, set for GCC and
   Clang in `src/CMakeLists.txt`; keep it that way. Overriding functions and
   destructors say `override`, not `virtual`; null pointers are `nullptr`.
+  `QT_NO_FOREACH` is defined there too, so loops are range-based `for` (a
+  `foreach` fails to build: "expected expression" with Clang, "'foreach' was
+  not declared" with GCC): wrap a non-const Qt container in `std::as_const`,
+  and store a returned list in a `const` local first.
 
 ## Code layout
 
