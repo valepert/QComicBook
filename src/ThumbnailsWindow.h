@@ -39,7 +39,7 @@ protected slots:
     //void onOrientationChanged(Orientation o); -- nie ma w Qt4
 
 public slots:
-    void setThumbnail(const Thumbnail &t);
+    void setThumbnail(const QComicBook::Thumbnail &t);
 
 public:
     ThumbnailsWindow(QWidget *parent = nullptr);

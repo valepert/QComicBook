@@ -37,10 +37,10 @@ public:
 public slots:
     void stop();
     void cancel();
-    void addJob(ImageTransformJob *job);
+    void addJob(QComicBook::ImageTransformJob *job);
 
 signals:
-    void jobCompleted(const ImageJobResult &);
+    void jobCompleted(const QComicBook::ImageJobResult &);
 
 private:
     QMutex m_jobmtx;

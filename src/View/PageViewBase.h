@@ -42,14 +42,14 @@ signals:
     void requestTwoPages(int);
     void cancelPageRequest(int);
     void cancelTwoPagesRequest(int);
-    void pageReady(const Page &);
-    void twoPagesReady(const Page &, const Page &);
+    void pageReady(const QComicBook::Page &);
+    void twoPagesReady(const QComicBook::Page &, const QComicBook::Page &);
 
 public slots:
     void showLens(bool f, double ratio);
     void setLensZoom(double ratio);
-    virtual void setImage(const Page &img1) = 0;
-    virtual void setImage(const Page &img1, const Page &img2) = 0;
+    virtual void setImage(const QComicBook::Page &img1) = 0;
+    virtual void setImage(const QComicBook::Page &img1, const QComicBook::Page &img2) = 0;
     virtual void clear() = 0;
     virtual void gotoPage(int n) = 0;
     virtual void scrollToTop() = 0;
@@ -64,11 +64,11 @@ public slots:
     virtual void setBackground(const QColor &color);
     virtual void setSmallCursor(bool f);
     virtual void showPageNumbers(bool f);
-    virtual void setRotation(Rotation r);
+    virtual void setRotation(QComicBook::Rotation r);
     virtual void rotateRight();
     virtual void rotateLeft();
     virtual void resetRotation();
-    virtual void setSize(Size s);
+    virtual void setSize(QComicBook::Size s);
     virtual void scrollUp();
     virtual void scrollDown();
     virtual void scrollUpFast();
@@ -80,7 +80,7 @@ public slots:
     virtual void propsChanged() = 0;
 
 protected slots:
-    virtual void jobCompleted(const ImageJobResult &job) = 0;
+    virtual void jobCompleted(const QComicBook::ImageJobResult &job) = 0;
 
 public:
     PageViewBase(QWidget *parent, int physicalPages, const ViewProperties &props);

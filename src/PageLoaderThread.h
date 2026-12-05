@@ -26,8 +26,8 @@ class PageLoaderThread : public LoaderThreadBase
     Q_OBJECT
 
 signals:
-    void pageLoaded(const Page &);
-    void twoPagesLoaded(const Page &, const Page &);
+    void pageLoaded(const QComicBook::Page &);
+    void twoPagesLoaded(const QComicBook::Page &, const QComicBook::Page &);
 
 public:
     PageLoaderThread();

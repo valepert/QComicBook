@@ -35,10 +35,10 @@ public:
     void clear();
 
 public slots:
-    void process(const Page &p);
+    void process(const QComicBook::Page &p);
 
 signals:
-    void framesReady(const ComicFrameList &frames);
+    void framesReady(const QComicBook::ComicFrameList &frames);
 
 private:
     volatile bool m_stop;

@@ -28,7 +28,7 @@ public:
     ComicFrameList get(int page) const;
 
 public slots:
-    void insert(const ComicFrameList &frames);
+    void insert(const QComicBook::ComicFrameList &frames);
     void clear();
 
 private:
