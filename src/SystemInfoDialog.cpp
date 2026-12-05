@@ -29,7 +29,9 @@ void SystemInfoDialog::updateInfoText()
     QList<ArchiverStatus> supported, unsupported;
     const QList<ArchiverHint> hints(ArchiversConfiguration::instance().getHints());
 
-    foreach (ArchiverStatus s, ArchiversConfiguration::instance().getArchiversStatus()) {
+    const QList<ArchiverStatus> statusList =
+            ArchiversConfiguration::instance().getArchiversStatus();
+    for (const ArchiverStatus &s : statusList) {
         if (s.isSupported()) {
             supported.append(s);
         } else {
@@ -52,7 +54,7 @@ void SystemInfoDialog::updateInfoText()
         text.append(tr("Supported file extensions"));
         text.append("</th>");
         text.append("</tr>");
-        foreach (ArchiverStatus s, supported) {
+        for (const ArchiverStatus &s : std::as_const(supported)) {
             text.append("<tr>");
             text.append("<td>");
             text.append(s.name());
@@ -81,7 +83,7 @@ void SystemInfoDialog::updateInfoText()
         text.append(tr("Required executable(s)"));
         text.append("</th>");
         text.append("</tr>");
-        foreach (ArchiverStatus s, unsupported) {
+        for (const ArchiverStatus &s : std::as_const(unsupported)) {
             text.append("<tr>");
             text.append("<td>");
             text.append(s.name());
@@ -101,7 +103,7 @@ void SystemInfoDialog::updateInfoText()
         text.append(tr("Hints"));
         text.append("</h2>");
         text.append("<table width=100% cellspacing=0 cellpadding=5 border=0>");
-        foreach (ArchiverHint h, hints) {
+        for (const ArchiverHint &h : hints) {
             text.append("<tr><td>");
             text.append("<img src=\":/icons/hint_");
             switch (h.getSeverity()) {

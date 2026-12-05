@@ -66,7 +66,7 @@ void ContinuousPageView::propsChanged()
         || (!props.twoPagesMode() && imgLabel.size() < numOfPages())) {
         recreateComicPageImages();
     }
-    foreach (ComicPageImage *p, imgLabel) {
+    for (ComicPageImage *p : std::as_const(imgLabel)) {
         p->redrawImages();
     }
     recalculatePageSizes();
@@ -79,7 +79,7 @@ void ContinuousPageView::propsChanged()
 void ContinuousPageView::jobCompleted(const ImageJobResult &result)
 {
     _DEBUG;
-    foreach (ComicPageImage *p, imgLabel) {
+    for (ComicPageImage *p : std::as_const(imgLabel)) {
         if (p->jobCompleted(result)) {
             updateSceneRect();
             break;
@@ -106,7 +106,7 @@ void ContinuousPageView::recreateComicPageImages()
 {
     _DEBUG;
     m_firstVisible = -1;
-    foreach (ComicPageImage *p, imgLabel) {
+    for (ComicPageImage *p : std::as_const(imgLabel)) {
         delete p;
     }
     imgLabel.clear();
@@ -260,7 +260,7 @@ void ContinuousPageView::recalculatePageSizes()
         int avgw = 0;
         int avgh = 0;
         int n = 0;
-        foreach (ComicPageImage *p, imgLabel) {
+        for (ComicPageImage *p : std::as_const(imgLabel)) {
             if (!p->isEstimated()) {
                 const QSize s(p->estimatedSize());
                 avgw += s.width();
@@ -352,7 +352,7 @@ void ContinuousPageView::resizeEvent(QResizeEvent *e)
 {
     _DEBUG;
 
-    foreach (ComicPageImage *w, imgLabel) {
+    for (ComicPageImage *w : std::as_const(imgLabel)) {
         w->redrawImages();
     }
 

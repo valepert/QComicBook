@@ -43,7 +43,7 @@ QStringList ArchiverStrategy::fillTemplateArguments(const QStringList &inargs,
                                                     const QString &filename)
 {
     QStringList args;
-    foreach (QString s, inargs) {
+    for (const QString &s : inargs) {
         if (s == "@F") {
             args << filename;
         } else {

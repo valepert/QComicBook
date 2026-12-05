@@ -50,7 +50,7 @@ void BookmarkManager::initBookmarkView()
     lview->clear();
     invalid.clear();
     QList<Bookmark> blist = bookmarks->get();
-    foreach (Bookmark bk, blist) {
+    for (const Bookmark &bk : std::as_const(blist)) {
         QTreeWidgetItem *item = new QTreeWidgetItem(lview);
         item->setText(0, bk.getName());
         item->setText(1, QString::number(bk.getPage() + 1));
@@ -79,7 +79,7 @@ void BookmarkManager::removeSelected()
         && QMessageBox::question(this, tr("Deleting bookmarks"), tr("Delete selected bookmarks?"),
                                  QMessageBox::Yes, QMessageBox::No)
                 == QMessageBox::Yes) {
-        foreach (QTreeWidgetItem *item, todel) {
+        for (QTreeWidgetItem *item : std::as_const(todel)) {
             bookmarks->remove(item->text(0));
             delete item;
         }
@@ -89,6 +89,6 @@ void BookmarkManager::removeSelected()
 
 void BookmarkManager::selectInvalid()
 {
-    foreach (QTreeWidgetItem *item, invalid)
+    for (QTreeWidgetItem *item : std::as_const(invalid))
         item->setSelected(true);
 }

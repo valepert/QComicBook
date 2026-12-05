@@ -81,7 +81,7 @@ void ImageTransformThread::cancel()
 {
     _DEBUG;
     m_jobmtx.lock();
-    foreach (ImageTransformJob *job, m_jobs) {
+    for (ImageTransformJob *job : std::as_const(m_jobs)) {
         delete job;
     }
     m_jobs.clear();

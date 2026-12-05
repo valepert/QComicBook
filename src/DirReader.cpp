@@ -29,7 +29,7 @@ void DirReader::recurseDir(const QString &path, int curDepth)
     QStringList files = dir.entryList();
     std::sort(files.begin(), files.end(), NaturalComparator());
 
-    foreach (QString f, files) {
+    for (const QString &f : std::as_const(files)) {
         if (f == "." || f == "..") //FIXME: use no-dot and no-dot-dot filter
             continue;
         QFileInfo finf(dir, f);

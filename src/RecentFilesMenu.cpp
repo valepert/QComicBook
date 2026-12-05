@@ -54,7 +54,8 @@ void RecentFilesMenu::add(const QString &fname)
     // remove actions if max number of actions is exceeded
     if (maxSize > 0) {
         int count = 0;
-        foreach (QAction *a, actions()) {
+        const QList<QAction *> acts = actions();
+        for (QAction *a : acts) {
             if (a != clearRecent && !a->isSeparator()) {
                 ++count;
                 if (count > maxSize) {
@@ -67,7 +68,8 @@ void RecentFilesMenu::add(const QString &fname)
 
 void RecentFilesMenu::remove(const QString &fname)
 {
-    foreach (QAction *a, actions()) {
+    const QList<QAction *> acts = actions();
+    for (QAction *a : acts) {
         if (a != clearRecent && !a->isSeparator()) {
             if (a->data().toString() == fname) {
                 a->deleteLater();
@@ -79,7 +81,8 @@ void RecentFilesMenu::remove(const QString &fname)
 
 void RecentFilesMenu::removeAll()
 {
-    foreach (QAction *a, actions()) {
+    const QList<QAction *> acts = actions();
+    for (QAction *a : acts) {
         if (a != clearRecent && !a->isSeparator()) {
             a->deleteLater();
         }
@@ -90,7 +93,7 @@ void RecentFilesMenu::set(const QStringList &files)
 {
     removeAll();
 
-    foreach (const QString &fname, files) {
+    for (const QString &fname : files) {
         QAction *a = new QAction(Utility::shortenPath(fname, "...", 64), this);
         a->setData(fname);
         insertAction(separator, a);
@@ -100,7 +103,8 @@ void RecentFilesMenu::set(const QStringList &files)
 QStringList RecentFilesMenu::get() const
 {
     QStringList list;
-    foreach (QAction *a, actions()) {
+    const QList<QAction *> acts = actions();
+    for (QAction *a : acts) {
         if (a != clearRecent && !a->isSeparator()) {
             const QString fname(a->data().toString());
             list.append(fname);

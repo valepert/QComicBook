@@ -38,14 +38,14 @@ ArchiversConfiguration::ArchiversConfiguration()
     archivers.append(new TarArchiverStrategy());
     archivers.append(new P7zipArchiverStrategy());
 
-    foreach (ArchiverStrategy *s, archivers) {
+    for (ArchiverStrategy *s : std::as_const(archivers)) {
         s->configure();
     }
 }
 
 ArchiversConfiguration::~ArchiversConfiguration()
 {
-    foreach (ArchiverStrategy *s, archivers) {
+    for (ArchiverStrategy *s : std::as_const(archivers)) {
         delete s;
     }
 }
@@ -54,15 +54,16 @@ ArchiverStrategy *ArchiversConfiguration::findStrategy(const QString &filename) 
 {
     QFile file(filename);
     if (file.open(QIODevice::ReadOnly)) {
-        foreach (ArchiverStrategy *s, archivers) {
+        for (ArchiverStrategy *s : archivers) {
             if (s->canOpen(&file)) {
                 file.close();
                 return s;
             }
         }
         file.close();
-        foreach (ArchiverStrategy *s, archivers) {
-            foreach (QString ext, s->getExtensions()) {
+        for (ArchiverStrategy *s : archivers) {
+            const QStringList exts = s->getExtensions();
+            for (const QString &ext : exts) {
                 if (filename.endsWith(ext, Qt::CaseInsensitive)) {
                     return s;
                 }
@@ -106,8 +107,9 @@ QStringList ArchiversConfiguration::getListArguments(const QString &filename) co
 QStringList ArchiversConfiguration::supportedOpenExtensions() const
 {
     QStringList extlist;
-    foreach (ArchiverStrategy *s, archivers) {
-        foreach (const QString ext, s->getExtensions()) {
+    for (ArchiverStrategy *s : archivers) {
+        const QStringList exts = s->getExtensions();
+        for (const QString &ext : exts) {
             extlist.append("*" + ext);
         }
     }
@@ -117,7 +119,7 @@ QStringList ArchiversConfiguration::supportedOpenExtensions() const
 QList<ArchiverStatus> ArchiversConfiguration::getArchiversStatus() const
 {
     QList<ArchiverStatus> status;
-    foreach (ArchiverStrategy *s, archivers) {
+    for (ArchiverStrategy *s : archivers) {
         status.append(ArchiverStatus(*s));
     }
     return status;
@@ -127,7 +129,7 @@ QList<ArchiverHint> ArchiversConfiguration::getHints() const
 {
     QList<ArchiverHint> hints;
     bool all_supported(true);
-    foreach (ArchiverStrategy *s, archivers) {
+    for (ArchiverStrategy *s : archivers) {
         hints.append(s->getHints());
         all_supported = all_supported && s->isSupported();
     }
