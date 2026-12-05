@@ -422,8 +422,8 @@ void ComicMainWindow::setupComicImageView()
         actionMangaMode->setDisabled(false);
         //
         // connect frame processing thread
-        connect(pageLoader, SIGNAL(pageLoaded(const Page &)), frameDetect,
-                SLOT(process(const Page &)));
+        connect(pageLoader, qOverload<const Page &>(&PageLoaderThread::pageLoaded), frameDetect,
+                &FrameDetectThread::process);
         connect(frameDetect, &FrameDetectThread::framesReady, frameView, &FrameView::setFrames);
     } break;
     default:
@@ -465,13 +465,16 @@ void ComicMainWindow::setupComicImageView()
 
     connect(view.data(), &PageViewBase::currentPageChanged, this,
             &ComicMainWindow::currentPageChanged);
-    connect(pageLoader, SIGNAL(pageLoaded(const Page &)), view, SLOT(setImage(const Page &)));
-    connect(pageLoader, SIGNAL(pageLoaded(const Page &, const Page &)), view,
-            SLOT(setImage(const Page &, const Page &)));
-    connect(view, SIGNAL(pageReady(const Page &)), this, SLOT(pageLoaded(const Page &)));
-    connect(view, SIGNAL(pageReady(const Page &, const Page &)), this,
-            SLOT(pageLoaded(const Page &, const Page &)));
-    connect(view, SIGNAL(requestPage(int)), pageLoader, SLOT(request(int)));
+    connect(pageLoader, qOverload<const Page &>(&PageLoaderThread::pageLoaded), view.data(),
+            qOverload<const Page &>(&PageViewBase::setImage));
+    connect(pageLoader, qOverload<const Page &, const Page &>(&PageLoaderThread::pageLoaded),
+            view.data(), qOverload<const Page &, const Page &>(&PageViewBase::setImage));
+    connect(view.data(), qOverload<const Page &>(&PageViewBase::pageReady), this,
+            qOverload<const Page &>(&ComicMainWindow::pageLoaded));
+    connect(view.data(), qOverload<const Page &, const Page &>(&PageViewBase::pageReady), this,
+            qOverload<const Page &, const Page &>(&ComicMainWindow::pageLoaded));
+    connect(view.data(), &PageViewBase::requestPage, pageLoader,
+            qOverload<int>(&LoaderThreadBase::request));
     connect(view.data(), &PageViewBase::requestTwoPages, pageLoader,
             &LoaderThreadBase::requestTwoPages);
     connect(view.data(), &PageViewBase::cancelPageRequest, pageLoader, &LoaderThreadBase::cancel);
