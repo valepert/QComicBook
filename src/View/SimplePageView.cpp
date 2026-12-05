@@ -143,11 +143,12 @@ void SimplePageView::gotoPage(int n)
 
         ComicBookSettings &cfg(ComicBookSettings::instance());
         if (cfg.preloadPages()) {
-            n = nextPage(n);
-            _DEBUG << "preloading" << n;
-            addRequest(n,
-                       props.twoPagesMode()
-                               && n < numOfPages()); // request two pages if not last page
+            n = nextPage(n); // -1 on the last page: nothing to preload
+            if (n >= 0) {
+                _DEBUG << "preloading" << n;
+                // request two pages if not last page
+                addRequest(n, props.twoPagesMode() && n + 1 < numOfPages());
+            }
         }
     }
 }
