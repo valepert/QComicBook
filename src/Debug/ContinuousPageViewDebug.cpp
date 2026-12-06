@@ -126,4 +126,4 @@ void ContinuousPageViewDebug::drawPageRectangles()
     }
 }
 
-}; // namespace QComicBook
+} // namespace QComicBook
