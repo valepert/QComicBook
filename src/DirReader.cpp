@@ -25,13 +25,11 @@ void DirReader::recurseDir(const QString &path, int curDepth)
 {
     QDir dir(path);
     dir.setSorting(flags);
-    dir.setFilter(QDir::AllDirs | QDir::Files);
+    dir.setFilter(QDir::AllDirs | QDir::Files | QDir::NoDotAndDotDot);
     QStringList files = dir.entryList();
     std::sort(files.begin(), files.end(), NaturalComparator());
 
     for (const QString &f : std::as_const(files)) {
-        if (f == "." || f == "..") //FIXME: use no-dot and no-dot-dot filter
-            continue;
         QFileInfo finf(dir, f);
         fileHandler(finf);
         if (finf.isDir()) // && (finf.absoluteFilePath() != path))
