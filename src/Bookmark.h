@@ -38,7 +38,7 @@ public:
     void setPage(int cbpage);
     void setId(QAction *n);
     bool isValid() const;
-    QString menuItemName();
+    QString menuItemName() const;
 };
 } // namespace QComicBook
 

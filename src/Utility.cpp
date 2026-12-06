@@ -20,14 +20,14 @@
 QString Utility::which(const QString &command)
 {
     const QString paths = QString(getenv("PATH"));
-#ifdef Q_WS_WIN
+#ifdef Q_OS_WIN
     QStringList plist = paths.split(";");
     plist.prepend(QCoreApplication::applicationDirPath());
 #else
     QStringList plist = paths.split(":");
 #endif
     for (const QString &dir : std::as_const(plist)) {
-#ifdef Q_WS_WIN
+#ifdef Q_OS_WIN
         QFileInfo finfo(dir + "/" + command + ".exe");
 #else
         QFileInfo finfo(dir + "/" + command);
