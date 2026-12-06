@@ -13,6 +13,7 @@
 #include <FrameDetect.h>
 #include <ComicFrame.h>
 #include <BinarizedImage.h>
+#include <QDir>
 #include <QImage>
 #include <stdexcept>
 #include <fstream>
@@ -93,8 +94,8 @@ ComicFrameList FrameDetect::process(int px, int py, int pw, int ph)
     }
 
 #ifdef QT_DEBUG
-    bimg->toImage().save("binimg-" + QString::number(page) + ".jpg");
-    labelToImage(&ldata).save("labels-" + QString::number(page) + ".jpg");
+    bimg->toImage().save(QDir::temp().filePath("binimg-" + QString::number(page) + ".jpg"));
+    labelToImage(&ldata).save(QDir::temp().filePath("labels-" + QString::number(page) + ".jpg"));
 #endif
 
     _DEBUG << label - 1 << "labels";

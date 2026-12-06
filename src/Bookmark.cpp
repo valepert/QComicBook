@@ -58,7 +58,7 @@ bool Bookmark::isValid() const
     return inf.exists();
 }
 
-QString Bookmark::menuItemName()
+QString Bookmark::menuItemName() const
 {
     return name + " [" + QString::number(page + 1) + "]";
 }
