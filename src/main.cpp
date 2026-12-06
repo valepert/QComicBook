@@ -26,6 +26,10 @@
 #include "Page.h"
 #include "config.h"
 
+#ifdef Q_OS_MACOS
+#  include <CoreFoundation/CoreFoundation.h>
+#endif
+
 //! directory with QComicBook translations
 static QString translationsDir()
 {
@@ -72,6 +76,11 @@ int main(int argc, char *argv[])
             path += QByteArray(":") + dir;
     }
     qputenv("PATH", path);
+
+    // macOS adds its own "Enter Full Screen" item to the View menu: hide it, as
+    // the View menu already has Full Screen, which also hides the bars
+    CFPreferencesSetAppValue(CFSTR("NSFullScreenMenuItemEverywhere"), kCFBooleanFalse,
+                             kCFPreferencesCurrentApplication);
 #endif
 
     QApplication app(argc, argv);
