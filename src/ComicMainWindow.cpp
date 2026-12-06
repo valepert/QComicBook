@@ -70,6 +70,8 @@ ComicMainWindow::ComicMainWindow(QWidget *parent)
 #endif
 {
     setupUi(this);
+    // each desktop's own full-screen keys, e.g. Ctrl+Cmd+F on macOS, F11 on KDE
+    actionFullscreen->setShortcuts(QKeySequence::FullScreen);
     updateCaption();
     setAttribute(Qt::WA_DeleteOnClose);
 
