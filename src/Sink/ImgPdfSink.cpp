@@ -64,6 +64,7 @@ QImage ImgPdfSink::image(unsigned int num, int &result)
             const qreal ratio = screen->devicePixelRatio();
             QImage img = pdfpage->renderToImage(screen->logicalDotsPerInchX() * ratio,
                                                 screen->logicalDotsPerInchY() * ratio);
+            img.setDevicePixelRatio(ratio);
             delete pdfpage;
             result = 0;
             return img;

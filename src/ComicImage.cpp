@@ -55,9 +55,10 @@ bool ComicImage::isInView(int vy1, int vy2) const
     return std::min(y1 + m_scaledSize.height(), vy2) > std::max(y1, vy1);
 }
 
-void ComicImage::setSourceSize(int w, int h)
+void ComicImage::setSourceSize(int w, int h, qreal ratio)
 {
     m_sourceSize = QSize(w, h);
+    m_sourceRatio = ratio;
     recalcScaledSize();
 }
 
@@ -112,8 +113,9 @@ void ComicImage::recalcScaledSize()
             size = FitHeight;
     }
     if (size == Original) {
-        pixmapWidth = totalWidth;
-        pixmapHeight = totalHeight;
+        // one source pixel per screen unit, unless rendered for a high-DPI screen
+        pixmapWidth = qRound(totalWidth / m_sourceRatio);
+        pixmapHeight = qRound(totalHeight / m_sourceRatio);
     } else if (size == FitWidth) {
         pixmapWidth = viewW;
         pixmapHeight = static_cast<int>(static_cast<double>(totalHeight) * wRatio);

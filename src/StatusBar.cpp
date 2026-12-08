@@ -120,11 +120,11 @@ void StatusBar::setImageInfo(const Page *img1, const Page *img2)
     }
     QString txt;
     if (img1)
-        txt = QString::number(img1->getImage().width()) + "x"
-                + QString::number(img1->getImage().height()) + " ";
+        txt = QString::number(img1->logicalSize().width()) + "x"
+                + QString::number(img1->logicalSize().height()) + " ";
     if (img2)
-        txt += QString::number(img2->getImage().width()) + "x"
-                + QString::number(img2->getImage().height());
+        txt += QString::number(img2->logicalSize().width()) + "x"
+                + QString::number(img2->logicalSize().height());
     imginfo->setText(txt);
 }
 

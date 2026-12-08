@@ -16,6 +16,7 @@
 #define __PAGE_H
 
 #include <QImage>
+#include <QSize>
 #include <QMetaType>
 
 namespace QComicBook {
@@ -29,12 +30,17 @@ public:
     int getNumber() const;
     int width() const;
     int height() const;
+    //! pixels per screen unit the page was rendered at, e.g. 2 for a PDF on a Retina screen
+    qreal ratio() const;
+    //! size in screen units: the pixel size divided by ratio()
+    QSize logicalSize() const;
 
     operator const QImage &() const { return m_image; }
     operator int() const { return m_number; }
 
 private:
     int m_number;
+    qreal m_ratio;
     QImage m_image;
 };
 } // namespace QComicBook
