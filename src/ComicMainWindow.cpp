@@ -860,6 +860,7 @@ void ComicMainWindow::open(const QString &path, int page)
 
     sink = ImgSinkFactory::instance().createImgSink(path);
     sink->setCacheSize(cfg->cacheSize() * 1024 * 1024, cfg->cacheAutoAdjust());
+    sink->setRenderScreen(screen()); // e.g. PDF pages for this window's screen
 
     pageLoader->setSink(sink);
     thumbnailLoader->setSink(sink);

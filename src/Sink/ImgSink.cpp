@@ -30,6 +30,11 @@ ImgSink::~ImgSink()
     delete cache;
 }
 
+bool ImgSink::setRenderScreen(const QScreen * /*screen*/)
+{
+    return false; // images from files don't depend on the screen
+}
+
 void ImgSink::setCacheSize(int cacheSize, bool autoAdjust)
 {
     cache->setSize(cacheSize, autoAdjust);
