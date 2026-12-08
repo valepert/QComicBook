@@ -106,6 +106,9 @@ void FrameView::gotoFrame(int n)
         m_frame->setFrame(m_page, f);
         center(m_frame);
         updateSceneRect();
+        emit frameShown(
+                m_page,
+                QSize(qRound(f.width() / m_page.ratio()), qRound(f.height() / m_page.ratio())));
     }
 }
 

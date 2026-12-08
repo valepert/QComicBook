@@ -128,6 +128,24 @@ void StatusBar::setImageInfo(const Page *img1, const Page *img2)
     imginfo->setText(txt);
 }
 
+void StatusBar::setFrameInfo(const Page &page, const QSize &frameSize)
+{
+    if (!imginfo) {
+        removeProgressBar();
+        createInfoElements();
+    }
+    const QSize pageSize = page.logicalSize();
+    if (frameSize == pageSize) {
+        imginfo->setText(QString("%1x%2").arg(pageSize.width()).arg(pageSize.height()));
+    } else {
+        imginfo->setText(QString("%1x%2 (%3x%4)")
+                                 .arg(frameSize.width())
+                                 .arg(frameSize.height())
+                                 .arg(pageSize.width())
+                                 .arg(pageSize.height()));
+    }
+}
+
 void StatusBar::setName(const QString &n)
 {
     if (!name) {
