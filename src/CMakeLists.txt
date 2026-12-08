@@ -79,6 +79,9 @@ ENDIF()
 TARGET_COMPILE_DEFINITIONS(qcomicbook PRIVATE QT_NO_FOREACH)
 
 IF(APPLE)
+	# main.cpp sets a preference with CoreFoundation
+	TARGET_LINK_LIBRARIES(qcomicbook "-framework CoreFoundation")
+
 	SET_TARGET_PROPERTIES(qcomicbook PROPERTIES
 		OUTPUT_NAME QComicBook
 		MACOSX_BUNDLE_INFO_PLIST ${CMAKE_SOURCE_DIR}/data/macos/Info.plist.in

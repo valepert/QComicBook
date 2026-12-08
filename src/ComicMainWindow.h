@@ -57,6 +57,7 @@ private:
     int currpage; //!<current page number
 
     bool savedToolbarState;
+    bool fullscreenSettingsApplied = false; //!<bars hidden for the current full screen
     RecentFilesMenu *menuRecentFiles;
     QAction *actionToggleThumbnails;
     QAction *actionExitFullScreen;
@@ -78,6 +79,7 @@ protected:
     void dropEvent(QDropEvent *e) override;
     void keyPressEvent(QKeyEvent *e) override;
     void closeEvent(QCloseEvent *e) override;
+    void changeEvent(QEvent *e) override;
 
     bool confirmExit();
     void enableComicBookActions(bool f = true);
@@ -86,6 +88,7 @@ protected:
     void setupContextMenu();
     void setupComicImageView();
     void applyFullscreenSettings();
+    void restoreAfterFullscreen();
 
 protected slots:
     void pageLoaded(const QComicBook::Page &page);

@@ -70,6 +70,8 @@ ComicMainWindow::ComicMainWindow(QWidget *parent)
 #endif
 {
     setupUi(this);
+    // each desktop's own full-screen keys, e.g. Ctrl+Cmd+F on macOS, F11 on KDE
+    actionFullscreen->setShortcuts(QKeySequence::FullScreen);
     updateCaption();
     setAttribute(Qt::WA_DeleteOnClose);
 
@@ -492,6 +494,10 @@ void ComicMainWindow::setupComicImageView()
 
 void ComicMainWindow::applyFullscreenSettings()
 {
+    if (fullscreenSettingsApplied) {
+        return;
+    }
+    fullscreenSettingsApplied = true;
     savedToolbarState = toolBar->toggleViewAction()->isChecked() || toolBar->isVisible();
 
     if (cfg->fullScreenHideMenu())
@@ -501,6 +507,22 @@ void ComicMainWindow::applyFullscreenSettings()
     if (cfg->fullScreenHideToolbar()) {
         toolBar->toggleViewAction()->setChecked(false);
         toolBar->hide();
+    }
+}
+
+void ComicMainWindow::restoreAfterFullscreen()
+{
+    if (!fullscreenSettingsApplied) {
+        return;
+    }
+    fullscreenSettingsApplied = false;
+    menuBar()->show();
+    if (actionToggleStatusbar->isChecked())
+        statusbar->show();
+    if (!toolBar->isVisible()) {
+        toolBar->toggleViewAction()->setChecked(savedToolbarState);
+        if (savedToolbarState)
+            toolBar->show();
     }
 }
 
@@ -576,6 +598,22 @@ void ComicMainWindow::keyPressEvent(QKeyEvent *e)
 void ComicMainWindow::closeEvent(QCloseEvent *e)
 {
     return (!cfg->confirmExit() || confirmExit()) ? e->accept() : e->ignore();
+}
+
+void ComicMainWindow::changeEvent(QEvent *e)
+{
+    QMainWindow::changeEvent(e);
+    //
+    // full screen can start from the menu, the shortcut, or the window system
+    // (e.g. the green title bar button on macOS): apply the settings for all
+    if (e->type() == QEvent::WindowStateChange) {
+        const Qt::WindowStates old = static_cast<QWindowStateChangeEvent *>(e)->oldState();
+        if (isFullScreen() && !(old & Qt::WindowFullScreen)) {
+            applyFullscreenSettings();
+        } else if (!isFullScreen() && (old & Qt::WindowFullScreen)) {
+            restoreAfterFullscreen();
+        }
+    }
 }
 
 bool ComicMainWindow::confirmExit()
@@ -859,10 +897,10 @@ void ComicMainWindow::openPrevious()
 
 void ComicMainWindow::toggleFullScreen()
 {
+    // changeEvent() hides and restores the bars
     if (isFullScreen()) {
         exitFullscreen();
     } else {
-        applyFullscreenSettings();
         showFullScreen();
     }
 }
@@ -870,14 +908,6 @@ void ComicMainWindow::toggleFullScreen()
 void ComicMainWindow::exitFullscreen()
 {
     if (isFullScreen()) {
-        menuBar()->show();
-        if (actionToggleStatusbar->isChecked())
-            statusbar->show();
-        if (!toolBar->isVisible()) {
-            toolBar->toggleViewAction()->setChecked(savedToolbarState);
-            if (savedToolbarState)
-                toolBar->show();
-        }
         showNormal();
     }
 }
