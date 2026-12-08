@@ -117,6 +117,10 @@ public:
 
     virtual QString getPrevious() const = 0;
 
+protected:
+    //! Drops cached pages, e.g. when they must be rendered again.
+    void clearCache();
+
 private:
     ImgCache *cache;
     QString cbname; //!< comic book name

@@ -43,6 +43,13 @@ void ImgCache::insertImage(int page, const QImage &img)
     mtx.unlock();
 }
 
+void ImgCache::clear()
+{
+    mtx.lock();
+    cache.clear();
+    mtx.unlock();
+}
+
 bool ImgCache::get(int num, QImage &img)
 {
     mtx.lock();

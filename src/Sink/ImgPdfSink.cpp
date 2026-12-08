@@ -81,6 +81,7 @@ bool ImgPdfSink::setRenderScreen(const QScreen *screen)
     dpiX = x;
     dpiY = y;
     ratio = r;
+    clearCache(); // pages rendered for the previous screen
     return true;
 }
 
