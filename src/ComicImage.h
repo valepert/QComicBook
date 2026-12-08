@@ -37,7 +37,7 @@ public:
     virtual bool isDisposed() const;
 
     bool isInView(int vy1, int vy2) const;
-    void setSourceSize(int w, int h);
+    void setSourceSize(int w, int h, qreal ratio = 1.0);
     QSize getSourceSize() const;
     QSize getScaledSize() const;
     const QPixmap *pixmap() const;
@@ -63,6 +63,7 @@ private:
     int xoff, yoff;
     QTransform rmtx;
     QSize m_sourceSize; //image size without scaling
+    qreal m_sourceRatio = 1.0; //source pixels per screen unit
     QSize m_scaledSize; //image size with scaling and rotation
 };
 } // namespace QComicBook

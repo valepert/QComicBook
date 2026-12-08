@@ -56,6 +56,8 @@
 #include <QPrinter>
 #include <QPrintDialog>
 #include <QApplication>
+#include <QScreen>
+#include <QWindow>
 #include "ComicBookDebug.h"
 
 using namespace QComicBook;
@@ -600,6 +602,25 @@ void ComicMainWindow::closeEvent(QCloseEvent *e)
     return (!cfg->confirmExit() || confirmExit()) ? e->accept() : e->ignore();
 }
 
+void ComicMainWindow::showEvent(QShowEvent *e)
+{
+    QMainWindow::showEvent(e);
+    // the native window exists from the first show: follow its screen from now on
+    if (QWindow *w = windowHandle()) {
+        connect(w, &QWindow::screenChanged, this, &ComicMainWindow::windowScreenChanged,
+                Qt::UniqueConnection);
+        windowScreenChanged(w->screen()); // a comic may have been opened before the first show
+    }
+}
+
+void ComicMainWindow::windowScreenChanged(QScreen *screen)
+{
+    // e.g. PDF pages: render them again for the new screen's resolution
+    if (sink && sink->setRenderScreen(screen)) {
+        reloadPage();
+    }
+}
+
 void ComicMainWindow::changeEvent(QEvent *e)
 {
     QMainWindow::changeEvent(e);
@@ -860,6 +881,7 @@ void ComicMainWindow::open(const QString &path, int page)
 
     sink = ImgSinkFactory::instance().createImgSink(path);
     sink->setCacheSize(cfg->cacheSize() * 1024 * 1024, cfg->cacheAutoAdjust());
+    sink->setRenderScreen(screen()); // e.g. PDF pages for this window's screen
 
     pageLoader->setSink(sink);
     thumbnailLoader->setSink(sink);

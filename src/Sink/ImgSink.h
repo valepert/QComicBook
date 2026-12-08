@@ -16,6 +16,7 @@
 #include <QObject>
 
 class QImage;
+class QScreen;
 
 namespace QComicBook {
 class Page;
@@ -53,6 +54,10 @@ public:
     ~ImgSink() override;
 
     virtual void setCacheSize(int cacheSize, bool autoAdjust);
+
+    //! Sets the screen pages are rendered for, e.g. PDF pages at its resolution.
+    /*! Called from the GUI thread. @return true if the rendering settings changed */
+    virtual bool setRenderScreen(const QScreen *screen);
 
     //! Opens this comic book sink with specified path.
     /*! @param path comic book location
@@ -111,6 +116,10 @@ public:
     virtual QString getNext() const = 0;
 
     virtual QString getPrevious() const = 0;
+
+protected:
+    //! Drops cached pages, e.g. when they must be rendered again.
+    void clearCache();
 
 private:
     ImgCache *cache;

@@ -162,7 +162,8 @@ void ComicPageImage::redrawImages()
         totalHeight = std::max(m_image[0]->height(), m_image[1]->height());
     }
 
-    setSourceSize(totalWidth, totalHeight);
+    // estimated sizes are already in screen units
+    setSourceSize(totalWidth, totalHeight, pages > 0 ? m_image[0]->ratio() : 1.0);
 }
 
 int ComicPageImage::numOfPages() const

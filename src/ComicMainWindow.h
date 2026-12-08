@@ -26,6 +26,8 @@ class QKeyEvent;
 class QAction;
 #include <QActionGroup>
 class QPrinter;
+class QScreen;
+class QShowEvent;
 
 namespace QComicBook {
 class ImgSink;
@@ -80,6 +82,7 @@ protected:
     void keyPressEvent(QKeyEvent *e) override;
     void closeEvent(QCloseEvent *e) override;
     void changeEvent(QEvent *e) override;
+    void showEvent(QShowEvent *e) override;
 
     bool confirmExit();
     void enableComicBookActions(bool f = true);
@@ -109,6 +112,7 @@ protected slots:
     void changeViewType(QAction *action);
     void printingFinished();
     void showAboutQt();
+    void windowScreenChanged(QScreen *screen);
 
 public slots:
     void firstPage();

@@ -35,6 +35,7 @@ public:
     virtual void setSize(int size, bool autoAdjust = false);
     void insertImage(int page, const QImage &img);
     bool get(int num, QImage &img);
+    void clear();
 };
 } // namespace QComicBook
 

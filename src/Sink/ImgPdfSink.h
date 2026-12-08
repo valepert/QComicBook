@@ -27,6 +27,7 @@ public:
 
     int open(const QString &path) override;
     void close() override;
+    bool setRenderScreen(const QScreen *screen) override;
     QImage image(unsigned int num, int &result) override;
     int numOfImages() const override;
     QString getName(int /*maxlen*/ = 50) { return ""; }
@@ -41,7 +42,9 @@ public:
 
 private:
     Poppler::Document *pdfdoc;
-    mutable QMutex docmtx; //!< mutex for pdf document
+    mutable QMutex docmtx; //!< mutex for pdf document and the rendering settings below
+    qreal dpiX = 72, dpiY = 72; //!< logical resolution of the screen pages are rendered for
+    qreal ratio = 1; //!< device pixel ratio of that screen
 };
 } // namespace QComicBook
 

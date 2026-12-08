@@ -12,7 +12,6 @@
 
 #include "ImgPdfSink.h"
 #include "../Page.h"
-#include <QGuiApplication>
 #include <QScreen>
 #include <QFileInfo>
 #include <QMutexLocker>
@@ -60,16 +59,30 @@ QImage ImgPdfSink::image(unsigned int num, int &result)
         Poppler::Page *pdfpage = pdfdoc->page(num).release();
         if (pdfpage) {
             // render at physical resolution, so pages stay sharp on high-DPI (e.g. Retina) screens
-            const QScreen *screen = QGuiApplication::primaryScreen();
-            const qreal ratio = screen->devicePixelRatio();
-            QImage img = pdfpage->renderToImage(screen->logicalDotsPerInchX() * ratio,
-                                                screen->logicalDotsPerInchY() * ratio);
+            QImage img = pdfpage->renderToImage(dpiX * ratio, dpiY * ratio);
+            img.setDevicePixelRatio(ratio);
             delete pdfpage;
             result = 0;
             return img;
         }
     }
     return QImage();
+}
+
+bool ImgPdfSink::setRenderScreen(const QScreen *screen)
+{
+    if (!screen)
+        return false;
+    QMutexLocker lock(&docmtx);
+    const qreal x = screen->logicalDotsPerInchX(), y = screen->logicalDotsPerInchY();
+    const qreal r = screen->devicePixelRatio();
+    if (x == dpiX && y == dpiY && r == ratio)
+        return false;
+    dpiX = x;
+    dpiY = y;
+    ratio = r;
+    clearCache(); // pages rendered for the previous screen
+    return true;
 }
 
 int ImgPdfSink::numOfImages() const
