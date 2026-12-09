@@ -429,6 +429,7 @@ void ComicMainWindow::setupComicImageView()
         connect(pageLoader, &PageLoaderThread::pageLoaded, frameDetect,
                 &FrameDetectThread::process);
         connect(frameDetect, &FrameDetectThread::framesReady, frameView, &FrameView::setFrames);
+        connect(frameView, &FrameView::frameShown, statusbar, &StatusBar::setFrameInfo);
     } break;
     default:
         break;

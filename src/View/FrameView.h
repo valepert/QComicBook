@@ -49,6 +49,10 @@ public Q_SLOTS:
     void propsChanged() override;
     void gotoFrame(int n);
 
+Q_SIGNALS:
+    //! a frame of page is shown; frameSize is in screen units, like Page::logicalSize()
+    void frameShown(const QComicBook::Page &page, const QSize &frameSize);
+
 protected Q_SLOTS:
     void jobCompleted(const QComicBook::ImageJobResult &result) override;
 

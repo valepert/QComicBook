@@ -54,6 +54,7 @@ void FrameView::setImage(const Page &img1)
     _DEBUG << img1.getNumber();
     if (img1.getNumber() == m_currentPage) {
         m_page = img1;
+        emit pageReady(img1);
     }
 }
 
@@ -62,6 +63,7 @@ void FrameView::setImage(const Page &img1, const Page & /*img2*/)
     _DEBUG << img1.getNumber();
     if (img1.getNumber() == m_currentPage) {
         m_page = img1;
+        emit pageReady(img1); // frames come from one page only
     }
 }
 
@@ -104,6 +106,9 @@ void FrameView::gotoFrame(int n)
         m_frame->setFrame(m_page, f);
         center(m_frame);
         updateSceneRect();
+        emit frameShown(
+                m_page,
+                QSize(qRound(f.width() / m_page.ratio()), qRound(f.height() / m_page.ratio())));
     }
 }
 

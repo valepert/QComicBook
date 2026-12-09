@@ -13,6 +13,7 @@
 #ifndef __STATUSBAR_H
 #define __STATUSBAR_H
 
+#include <QSize>
 #include <QStatusBar>
 
 class QLabel;
@@ -35,6 +36,7 @@ public slots:
     void setPage(int n, int total);
     void setName(const QString &n);
     void setImageInfo(const QComicBook::Page *img1, const QComicBook::Page *img2 = nullptr);
+    void setFrameInfo(const QComicBook::Page &page, const QSize &frameSize);
     void setProgress(int n, int total);
     void setShown(bool);
     void clear();
