@@ -796,6 +796,10 @@ void ComicMainWindow::sinkReady(const QString &path)
     updateCaption();
     statusbar->setName(sink->getFullName());
 
+    //
+    // laying out the new pages can scroll Continuous view and report
+    // another page as current, so keep the page the comic was opened at
+    const int startPage = currpage;
     view->setNumOfPages(sink->numOfImages()); //FIXME
     thumbswin->view()->setPages(sink->numOfImages());
 
@@ -805,7 +809,7 @@ void ComicMainWindow::sinkReady(const QString &path)
         thumbnailLoader->request(0, sink->numOfImages());
     }
 
-    jumpToPage(currpage, true);
+    jumpToPage(startPage, true);
 
     const bool hasdesc = (sink->getDescription().count() > 0);
     actionShowInfo->setDisabled(!hasdesc);
