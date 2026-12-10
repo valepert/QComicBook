@@ -319,7 +319,8 @@ void ContinuousPageView::setImage(const Page &img1)
     w->setImage(img1);
     recalculatePageSizes();
 
-    if (m_requestedPage >= 0) {
+    // scroll only for the requested page: pages requested before it can arrive first
+    if (m_requestedPage >= 0 && w == findComicPageImage(m_requestedPage)) {
         _DEBUG << "requested page =" << m_requestedPage << ", scrolling";
         verticalScrollBar()->setValue(w->y());
 
@@ -341,7 +342,8 @@ void ContinuousPageView::setImage(const Page &img1, const Page &img2)
     w->setImage(img1, img2);
     recalculatePageSizes();
 
-    if (m_requestedPage >= 0) {
+    // scroll only for the requested page: pages requested before it can arrive first
+    if (m_requestedPage >= 0 && w == findComicPageImage(m_requestedPage)) {
         _DEBUG << "requested page =" << m_requestedPage << ", scrolling";
         verticalScrollBar()->setValue(w->y());
         m_firstVisible = imgLabel.indexOf(findComicPageImage(m_requestedPage));
@@ -386,10 +388,9 @@ void ContinuousPageView::gotoPage(int n)
         //
         // set m_requestedPage only if page is not loaded already,
         // otherwise it won't be requested and setImage will scroll
-        // to wrong page.
-        if (w->isDisposed()) {
-            m_requestedPage = n;
-        }
+        // to wrong page. A loaded page also clears an older request,
+        // which would scroll away from it when its page arrives.
+        m_requestedPage = w->isDisposed() ? n : -1;
         disposeOrRequestPages();
         emit currentPageChanged(roundPageNumber(n));
     }
