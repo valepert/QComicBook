@@ -203,7 +203,8 @@ void ComicImage::redraw(const QImage &img)
         }
         update();
     } else {
-        qWarning() << "redraw() called with wrong size";
+        // expected while resizing: jobs for older sizes are still arriving
+        qDebug() << "redraw() called with wrong size";
     }
 }
 
