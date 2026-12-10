@@ -10,8 +10,6 @@
  * WITHOUT ANY WARRANTY. See GPL for more details.
  */
 
-/*! \file PageLoaderThread.h */
-
 #ifndef __PAGELOADERTHREAD_H
 #define __PAGELOADERTHREAD_H
 

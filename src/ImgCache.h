@@ -10,8 +10,6 @@
  * WITHOUT ANY WARRANTY. See GPL for more details.
  */
 
-/*! \file imgcache.h */
-
 #ifndef __IMGCACHE_H
 #define __IMGCACHE_H
 

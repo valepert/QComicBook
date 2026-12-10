@@ -13,8 +13,6 @@
 #ifndef __IMGSINKFACTORY_H
 #define __IMGSINKFACTORY_H
 
-/*! \file imgsinkfactory.h */
-
 #include <QSharedPointer>
 
 class QString;

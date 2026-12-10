@@ -10,8 +10,6 @@
  * WITHOUT ANY WARRANTY. See GPL for more details.
  */
 
-/*! \file bookmark.h */
-
 #ifndef __BOOKMARK_H
 #define __BOOKMARK_H
 

@@ -10,8 +10,6 @@
  * WITHOUT ANY WARRANTY. See GPL for more details.
  */
 
-/*! \file imgdirsink.h */
-
 #ifndef __IMGDIRSINK_H
 #define __IMGDIRSINK_H
 

@@ -13,8 +13,6 @@
 #ifndef __ICONVIEWTHUMBNAIL_H
 #define __ICONVIEWTHUMBNAIL_H
 
-/*! \file iconviewthumbnail.h */
-
 #include <QListWidgetItem>
 #include "ThumbnailItem.h"
 
