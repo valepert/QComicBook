@@ -10,8 +10,6 @@
  * WITHOUT ANY WARRANTY. See GPL for more details.
  */
 
-/*! \file BookmarkManager.h */
-
 #ifndef __BOOKMARKMANAGER_H
 #define __BOOKMARKMANAGER_H
 

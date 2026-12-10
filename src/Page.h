@@ -10,8 +10,6 @@
  * WITHOUT ANY WARRANTY. See GPL for more details.
  */
 
-/*! \file Page.h */
-
 #ifndef __PAGE_H
 #define __PAGE_H
 

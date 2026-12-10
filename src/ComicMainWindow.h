@@ -10,8 +10,6 @@
  * WITHOUT ANY WARRANTY. See GPL for more details.
  */
 
-/*! \file comicmain.h */
-
 #ifndef __COMIC_MAIN_H
 #define __COMIC_MAIN_H
 

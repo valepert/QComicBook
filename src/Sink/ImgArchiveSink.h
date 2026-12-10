@@ -10,8 +10,6 @@
  * WITHOUT ANY WARRANTY. See GPL for more details.
  */
 
-/*! \file imgarchivesink.h */
-
 #ifndef __IMGARCHIVESINK_H
 #define __IMGARCHIVESINK_H
 

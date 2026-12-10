@@ -10,8 +10,6 @@
  * WITHOUT ANY WARRANTY. See GPL for more details.
  */
 
-/*! \file ArchiverStrategy.h */
-
 #ifndef __ARCHIVER_STRATEGY
 #define __ARCHIVER_STRATEGY
 
