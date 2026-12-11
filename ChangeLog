@@ -1,3 +1,17 @@
+2026-12-11:  0.10.2  -- changed the full-screen shortcut to the platform's
+                        standard one; macOS shows a single full-screen menu
+                        item.
+                     -- fixed the menu bar, status bar and toolbar options not
+                        applying when full screen is entered from the window's
+                        title bar.
+                     -- fixed PDF pages shown at twice their size on
+                        high-resolution screens; pages are re-rendered when the
+                        window moves to another screen.
+                     -- added the page size, and the frame size when smaller,
+                        to the status bar in Frame view.
+                     -- fixed Continuous view opening comics near the last page.
+                     -- removed unused code and files.
+
 2026-12-06:  0.10.1  -- fixed a crash when switching to Continuous view on the
                         last page.
                      -- code cleanup; no other behavioral changes.
